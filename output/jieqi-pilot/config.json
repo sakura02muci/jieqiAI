@@ -1,0 +1,59 @@
+{
+  "cases": {
+    "cannon": {
+      "fen": "1n2k4/9/1c7/9/9/4P4/9/1C7/9/1N2K4 w",
+      "red": [
+        "b0",
+        "b2"
+      ],
+      "black": [
+        "b9",
+        "b7"
+      ],
+      "red_pool": "RP",
+      "black_pool": "rp",
+      "depth": 4,
+      "width": 3,
+      "layouts": 4,
+      "infos": 132,
+      "leaves": 276,
+      "nodes": 144
+    },
+    "flank": {
+      "fen": "4k4/9/1c7/p8/2N6/n3P4/2P6/9/9/R3K4 w",
+      "red": [
+        "a0",
+        "c3"
+      ],
+      "black": [
+        "a6",
+        "b7"
+      ],
+      "red_pool": "RC",
+      "black_pool": "rn",
+      "depth": 4,
+      "width": 3,
+      "layouts": 4,
+      "infos": 121,
+      "leaves": 300,
+      "nodes": 152
+    }
+  },
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "steps": [
+    0,
+    25,
+    100,
+    400
+  ],
+  "seconds": 0.5,
+  "python": "3.13.5",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel"
+}
