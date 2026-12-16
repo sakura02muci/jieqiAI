@@ -1,0 +1,68 @@
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { Match } from '../vendor/jieqi/arena/arbiter.js';
+import { modes } from './jep-ismcts.mjs';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const vendor = resolve(root,'vendor/jieqi');
+const args = process.argv.slice(2);
+function opt(k,fallback) {
+  const index=args.indexOf('--'+k);
+  if(index<0) return fallback;
+  if(!args[index+1]) throw new Error('missing value for '+k);
+  return args[index+1];
+}
+const games=+opt('games',4), timeMs=+opt('time',40), concurrency=+opt('jobs',2), maxMoves=+opt('max-moves',260);
+if (![games,timeMs,concurrency,maxMoves].every(n=>Number.isSafeInteger(n)&&n>0) || games%2 || maxMoves<2 || concurrency>64)
+  throw new Error('Use positive integers and an even game count.');
+const seed=opt('seed','course-1216'), id=opt('output','output/run-'+Date.now());
+const dir=resolve(root,id);
+const nets = {
+  jieqifish:['jnn','afe73992685888515c6b7c1f66d03225ddb8ae417b0c6cdc201cb132d0f2f722'],
+  jieqizero:['jzn','869a995d9ee38b1753f8a6b76267f7d318d43fd6e7777609dbf263b424a7c347']
+};
+function engine(name) {
+  let spec;
+  if (modes.includes(name)) spec={command:process.execPath,args:[resolve(root,'src/jep-ismcts.mjs'),name],cwd:root,env:{...process.env,JIEQI_STATS:resolve(dir,'usage-'+name+'.jsonl')}};
+  else if (name==='baseline') spec={command:process.execPath,args:[resolve(vendor,'standard/reference/engine/baseline.js')],cwd:vendor};
+  else if (Object.hasOwn(nets,name)) {
+    const [ext,digest]=nets[name], model=resolve(root,'external',name+'.'+ext);
+    if (createHash('sha256').update(readFileSync(model)).digest('hex')!==digest) throw new Error('invalid model');
+    const command=resolve(root,'external',name+(process.platform==='win32'?'.exe':''));
+    if(!existsSync(command)) throw new Error('missing '+command);
+    spec={command,args:[],cwd:resolve(root,'external'),env:{...process.env,JIEQI_NET:model}};
+  } else throw new Error('unknown engine '+name);
+  return {name,id:name,spec,options:Object.hasOwn(nets,name)?{threads:1,move_overhead_ms:2,hash_mb:32}:{}};
+}
+const engines=[engine(opt('a','v5')),engine(opt('b','v2'))];
+if(existsSync(dir)) throw new Error('choose a new output directory');
+mkdirSync(dir,{recursive:true});
+const match=new Match({engines,games,concurrency,openings:'paired',seed,rules:'jieqi',
+  limits:{kind:'time',timeMs},maxMoves},{dir,id});
+const timing={A:[],B:[]};
+match.on('move',({move})=>timing[move.engine].push(move.timeMs));
+await match.start();
+const r=match.results;
+const pairs=new Map();
+for (const g of r) pairs.set(g.pair,(pairs.get(g.pair)??0)+g.scoreA/2);
+const scores=[...pairs.values()],n=scores.length;
+const mean=scores.reduce((a,b)=>a+b,0)/n;
+const se=Math.sqrt(scores.reduce((a,b)=>a+(b-mean)**2,0)/(n*(n-1)));
+const summary={engines:engines.map(e=>e.name),games:r.length,seed,timeMs,maxMoves,
+  wins:r.filter(g=>g.winner==='A').length,draws:r.filter(g=>!g.winner).length,losses:r.filter(g=>g.winner==='B').length,
+  pairs:n,score:mean,approx95:n>=20?[Math.max(0,mean-1.96*se),Math.min(1,mean+1.96*se)]:null,
+  reasons:r.reduce((a,g)=>{a[g.reason]=(a[g.reason]??0)+1;return a},{}),
+  verified:r.filter(g=>g.verified).length,error:match.error,errors:r.filter(g=>g.errors?.length).slice(0,2),
+  timing:Object.values(timing).map(t=>{t.sort((a,b)=>a-b);return {count:t.length,mean:t.reduce((a,b)=>a+b,0)/t.length,p95:t[Math.floor(.95*t.length)]}})};
+summary.usage=engines.map(({name})=>{
+  const file=resolve(dir,'usage-'+name+'.jsonl');
+  if(!existsSync(file)) return null;
+  const rows=readFileSync(file,'utf8').trim().split('\n').map(s=>JSON.parse(s));
+  return {name,reports:rows.length,maxRSSKiB:Math.max(...rows.map(r=>r.rssKiB)),
+    ...Object.fromEntries(['decisions','rounds','localMoves','alphaBeta'].map(k=>[k,rows.reduce((a,r)=>a+r[k],0)]))};
+});
+console.log(JSON.stringify(summary));
+writeFileSync(resolve(dir,'summary.json'),JSON.stringify(summary,null,2)+'\n');
+if(match.error || r.length!==games || summary.verified!==games || summary.errors.length || summary.reasons.forfeit || summary.reasons.time) process.exitCode=1;

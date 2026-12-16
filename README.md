@@ -1,6 +1,36 @@
 # 揭棋 AI
 
-独立的揭棋实验工作区。用 Python 3.10 或更新版本在根目录运行，只依赖标准库。首轮实验使用 Python 3.13.5。
+[全盘评测与 v0 对照](output/全盘评测.md) · [搜索引擎](src/jep-ismcts.mjs) · [局部遗憾匹配](src/regret.mjs) · [网页服务](src/server.mjs)
+
+## 本地对弈
+
+需要 Node.js 22.12 或更高版本，测试使用 24.20.0。解压后在项目目录运行 `npm start`，打开 [本地棋盘](http://127.0.0.1:8787/)。网页对弈只需随项目提供的规则代码。Windows 也可双击 `play.cmd` 后打开上述地址。保持终端运行，按 Ctrl+C 停止。
+
+默认执红对 v5。先选棋子，再点绿色落点。深色和朱红色棋背上的小字表示首次走法，揭开后变成浅色明子。点击「新对局」可换边、选择 v2、v3、v4、v5d、v5 或调整单步时间。这里的版本指算法，未标定等级。悔棋保留原布局，可能记住已经看过的暗子，仅用于练习。导出棋谱保存己方可见的 JSON 记录。对局存于本地服务内存，重启、长时间闲置或超出会话上限会丢失。
+
+## 复现与测试
+
+新解压的项目，在跑赛场和测试前执行一次 `npm run setup`，让 npm 连接四个本地子包。残局复现实验需要 Python 3.10+ 标准库。每次跑比赛换一个新的输出目录。
+
+```powershell
+npm run setup
+npm test
+npm run conformance
+npm run test:rules
+node scripts/check-records.mjs
+python -B src/compare_local.py --output output/adaptive-replay.json
+npm run match -- --a v5 --b v4 --games 200 --time 16 --jobs 3 --seed holdout-a-1216 --output output/replay-v4
+```
+
+对手可换成 v2、v3、v5d、上游 baseline、jieqifish 或 jieqizero。默认每局 260 个半回合，比赛脚本按时间和局数设置，若出现违规或超时将保留结果并返回非零状态。不同引擎的搜索计数定义不同，应比较耗时、配对得分和终局原因。网页使用更高的搜索上限，时间预算与快棋实验不同。
+
+本机 external 目录已备好两款公开引擎及其权重。源码包不含可执行文件、权重、Rust 工具链或 ONNX Runtime。其他电脑若要另跑外部对局，需从 [上游 v0.1.0](https://github.com/jun-cui/jieqi/releases/tag/v0.1.0) 分别构建 jieqifish 和 jieqizero，将程序及同名 .jnn 和 .jzn 放到 external 目录，Zero 需配套 ONNX Runtime。该目录的文件名和 SHA-256 在 [比赛脚本](src/tournament.mjs) 中定义。本机采用 GNU Rust，在纯英文目录构建，借助 ORT_LIB_LOCATION 和 ORT_PREFER_DYNAMIC_LINK=1 链接 CPU 运行库。
+
+附加工具可用 `npm run gui` 开启上游分析界面，或用 `npm run arena` 开启上游赛场。二者都注册了五种自研引擎模式。分析界面可操作裁判布局，正常人机对局请使用 8787 端口的中文网页。
+
+## 来源
+
+[上游 jieqi v0.1.0](https://github.com/jun-cui/jieqi/tree/v0.1.0) 的 JavaScript 规则、JEP、裁判、附加界面和测试保留于 vendor/jieqi。未改动所选上游文件的实现。代码沿用 [MIT](vendor/jieqi/LICENSE) 及 [标准实现许可](vendor/jieqi/standard/LICENSE)，规范文档与 schema 按 [CC BY 4.0](vendor/jieqi/standard/LICENSE-DOCS.md) 署名。自研部分包括 src 中的搜索、遗憾更新、试验与服务，web 中的中文对弈页和 scripts 中的启动与核验程序。
 
 ## v1 与 v0 对局
 

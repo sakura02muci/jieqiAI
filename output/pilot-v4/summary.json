@@ -1,0 +1,39 @@
+{
+  "engines": [
+    "v5",
+    "v4"
+  ],
+  "games": 40,
+  "seed": "pilot-1216",
+  "timeMs": 16,
+  "maxMoves": 260,
+  "wins": 24,
+  "draws": 1,
+  "losses": 15,
+  "pairs": 20,
+  "score": 0.6125,
+  "approx95": [
+    0.4439731397326262,
+    0.7810268602673739
+  ],
+  "reasons": {
+    "kill": 35,
+    "trap": 4,
+    "repetition": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1962,
+      "mean": 20.091233435270134,
+      "p95": 29
+    },
+    {
+      "count": 1958,
+      "mean": 19.97650663942799,
+      "p95": 30
+    }
+  ]
+}

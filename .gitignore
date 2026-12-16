@@ -1,2 +1,12 @@
 __pycache__/
 *.pyc
+external/
+vendor/jieqi/.cargo/
+vendor/jieqi/.github/
+vendor/jieqi/core/
+vendor/jieqi/engine/
+vendor/jieqi/train/
+vendor/jieqi/Cargo.*
+vendor/jieqi/rustfmt.toml
+vendor/jieqi/*.cmd
+/jieqi-ai-v5.zip

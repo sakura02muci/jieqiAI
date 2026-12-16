@@ -1,0 +1,60 @@
+{
+  "engines": [
+    "v5",
+    "v4"
+  ],
+  "games": 200,
+  "seed": "holdout-a-1216",
+  "timeMs": 16,
+  "maxMoves": 260,
+  "wins": 97,
+  "draws": 6,
+  "losses": 97,
+  "pairs": 100,
+  "score": 0.5,
+  "approx95": [
+    0.4307035354437183,
+    0.5692964645562817
+  ],
+  "reasons": {
+    "kill": 184,
+    "repetition": 2,
+    "adjudication": 4,
+    "trap": 10
+  },
+  "verified": 200,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 7940,
+      "mean": 18.625566750629723,
+      "p95": 24
+    },
+    {
+      "count": 7940,
+      "mean": 18.593954659949624,
+      "p95": 24
+    }
+  ],
+  "usage": [
+    {
+      "name": "v5",
+      "reports": 200,
+      "maxRSSKiB": 94476,
+      "decisions": 7940,
+      "rounds": 64391,
+      "localMoves": 6853,
+      "alphaBeta": 946
+    },
+    {
+      "name": "v4",
+      "reports": 200,
+      "maxRSSKiB": 92172,
+      "decisions": 7940,
+      "rounds": 69711,
+      "localMoves": 6868,
+      "alphaBeta": 944
+    }
+  ]
+}

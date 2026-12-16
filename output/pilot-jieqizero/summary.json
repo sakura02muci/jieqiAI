@@ -1,0 +1,34 @@
+{
+  "engines": [
+    "v5",
+    "jieqizero"
+  ],
+  "games": 6,
+  "seed": "pilot-1216",
+  "timeMs": 100,
+  "maxMoves": 260,
+  "wins": 0,
+  "draws": 0,
+  "losses": 6,
+  "pairs": 3,
+  "score": 0,
+  "approx95": null,
+  "reasons": {
+    "kill": 6
+  },
+  "verified": 6,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 116,
+      "mean": 103.73275862068965,
+      "p95": 111
+    },
+    {
+      "count": 119,
+      "mean": 427.52100840336135,
+      "p95": 572
+    }
+  ]
+}

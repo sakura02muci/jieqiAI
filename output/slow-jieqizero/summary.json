@@ -1,0 +1,47 @@
+{
+  "engines": [
+    "v5",
+    "jieqizero"
+  ],
+  "games": 4,
+  "seed": "slow-1216",
+  "timeMs": 500,
+  "maxMoves": 260,
+  "wins": 1,
+  "draws": 0,
+  "losses": 3,
+  "pairs": 2,
+  "score": 0.25,
+  "approx95": null,
+  "reasons": {
+    "kill": 3,
+    "time": 1
+  },
+  "verified": 4,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 53,
+      "mean": 185.8679245283019,
+      "p95": 264
+    },
+    {
+      "count": 54,
+      "mean": 687.4814814814815,
+      "p95": 1100
+    }
+  ],
+  "usage": [
+    {
+      "name": "v5",
+      "reports": 4,
+      "maxRSSKiB": 125136,
+      "decisions": 53,
+      "rounds": 11700,
+      "localMoves": 52,
+      "alphaBeta": 0
+    },
+    null
+  ]
+}

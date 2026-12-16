@@ -1,0 +1,387 @@
+#!/usr/bin/env node
+/**
+ * Information-set MCTS for complete Jieqi, speaking the public JEP protocol.
+ * Rules and observation projection come from the vendored jieqi-standard reference.
+ */
+import { appendFileSync } from 'node:fs';
+import { randomInt } from 'node:crypto';
+import { createInterface } from 'node:readline';
+import { stdin, stdout } from 'node:process';
+import {
+  BLACK, DARK, Game, Position, RED, POOL_TYPES, sideName, UNKNOWN,
+  decisionCode, moveTo, moveFrom, uniformInt,
+} from '../vendor/jieqi/standard/reference/src/index.js';
+
+export const ENGINE = 'jieqi-ismcts';
+import { pathToFileURL } from 'node:url';
+import { solveLocal } from './regret.mjs';
+export const modes = ['v2','v3','v4','v5','v5d'];
+const VALUE = [0, 0, 230, 230, 420, 900, 450, 100, 0];
+
+function rngFor(seed) {
+  let state = seed >>> 0 || 1;
+  return {
+    nextUint32() {
+      state ^= state << 13;
+      state ^= state >>> 17;
+      state ^= state << 5;
+      return state >>> 0;
+    },
+  };
+}
+
+
+// Copy-on-write history. Existing stretch snapshots are read-only in the reference Game.
+function fork(base) {
+  return Object.assign(Object.create(Game.prototype),base,{
+    position:base.position.clone(),history:base.history.slice(),
+    _keys:base._keys.slice(),_stretch:base._stretch.slice(),_forbidden:null,
+  });
+}
+
+export function viewOf(arbiter, side) {
+  const start = arbiter.start.clone();
+  start.layout = null;
+  const moves = arbiter.history.map(e=>arbiter.codeFor(e,sideName(side)));
+  return Game.fromMoves(start,moves,{rules:arbiter.rules.id});
+}
+
+// Dark pieces never move without revealing. Sample the current pools without
+// replacement, including identities of previously captured unknown pieces.
+export function determinize(base, observedMoves, seed) {
+  if (base.position.layout || base.start.layout || base.history.length !== observedMoves.length)
+    throw new Error('expected a projected game');
+  const rng = rngFor(seed);
+  const game = fork(base);
+  const pos = game.position;
+  pos.layout = new Int8Array(90);
+  for (const side of [RED, BLACK]) {
+    const pool = pos.pools[side === RED ? 0 : 1];
+    const bag = [];
+    for (const type of POOL_TYPES) for (let j=0;j<pool[type];j++) bag.push(type);
+    for (let j=bag.length-1;j>0;j--) {
+      const k = uniformInt(rng,j+1);
+      [bag[j],bag[k]] = [bag[k],bag[j]];
+    }
+    for (let p=0;p<90;p++) if (pos.board[p]===side*DARK) pos.layout[p]=bag.pop();
+    for (const e of base.history) if (e.captured===UNKNOWN && e.side===-side) {
+      const captured = bag.pop();
+      if (!captured) throw new Error('inconsistent capture pool');
+      pool[captured]--;
+      game.history[e.index] = {...e,captured};
+    }
+  }
+  // Repetition keys contain pools. A private capture precedes the entire
+  // reversible stretch, so the same pool correction applies to every key.
+  if (base.history.some(e=>e.captured===UNKNOWN)) {
+    const suffix = pos.key().split(' ').slice(2).join(' ');
+    game._keys = base._keys.map(k=>k.split(' ').slice(0,2).join(' ')+' '+suffix);
+  }
+  return game;
+}
+
+/** Information key contains only the acting player's observed move history. */
+export function informationKey(game, side) {
+  return `${side}|${game.history.map((entry) => game.codeFor(entry, sideName(side))).join(',')}`;
+}
+
+function evaluate(position) {
+  let score = 0;
+  const redGeneral = position.generalPoint(RED);
+  const blackGeneral = position.generalPoint(BLACK);
+  const poolValue = (side) => {
+    const pool = position.pools[side === RED ? 0 : 1];
+    let count = 0;
+    let material = 0;
+    for (const type of POOL_TYPES) {
+      count += pool[type];
+      material += pool[type] * VALUE[type];
+    }
+    return count ? material / count : 0;
+  };
+  const darkAverage = [poolValue(RED), poolValue(BLACK)];
+  for (let p = 0; p < position.board.length; p++) {
+    const piece = position.board[p];
+    if (!piece) continue;
+    const side = Math.sign(piece);
+    const isDark = Math.abs(piece) === DARK;
+    const type = isDark && position.layout ? position.layout[p] : Math.abs(piece);
+    let value = isDark && !position.layout ? darkAverage[side === RED ? 0 : 1] : VALUE[type] || 0;
+    if (!isDark && type === 7) {
+      const row = Math.floor(p / 9);
+      const crossed = side === RED ? row >= 5 : row <= 4;
+      value += crossed ? 50 : 0;
+    }
+    if (!isDark && type >= 2 && type <= 7) {
+      const col = p % 9;
+      const row = Math.floor(p / 9);
+      const enemy = side === RED ? blackGeneral : redGeneral;
+      const distance = Math.abs(col - (enemy % 9)) + Math.abs(row - Math.floor(enemy / 9));
+      value += Math.max(0, 10 - distance) * (type === 5 ? 3 : type === 4 ? 2 : 1);
+    }
+    score += side * value;
+  }
+  return Math.tanh(score / 1800);
+}
+
+function resultValue(game) {
+  if (game.result.outcome === 'draw') return 0;
+  return game.result.outcome === 'red-win' ? 1 : -1;
+}
+
+// Move ordering never inspects sampled identities. Dark targets have a fixed prior.
+function priority(board,m) {
+  const target = Math.abs(board[moveTo(m)]), piece = Math.abs(board[moveFrom(m)]);
+  return (target===DARK?340:VALUE[target]) + (piece===DARK?30:0)
+    - (target?VALUE[piece]*0.06:0) + (4-Math.abs(moveTo(m)%9-4));
+}
+function ordered(game) {
+  const b = game.position.board;
+  return game.legalMoves().sort((a,c)=>priority(b,c)-priority(b,a));
+}
+function after(game,move) {
+  const next = fork(game);
+  next.play(move);
+  return next;
+}
+function value(game) {
+  return game.result ? resultValue(game) : evaluate(game.position);
+}
+
+// Iterative deepening once the board is fully revealed. Complete iterations only.
+async function solvedBoard(game,stop,limit) {
+  let nodes=0,depth=0,best=decisionCode(ordered(game)[0]),score=game.turn*value(game);
+  const abort = Symbol();
+  function visit(g,d,alpha,beta) {
+    if (nodes>=limit || stop()) throw abort;
+    nodes++;
+    if (g.result || !d) return {score:g.turn*value(g)};
+    const moves = ordered(g).map(decisionCode);
+    if (g===game) moves.unshift(...moves.splice(moves.indexOf(best),1));
+    let high=-Infinity, move;
+    for (const m of moves) {
+      const s = -visit(after(g,m),d-1,-beta,-alpha).score;
+      if (s>high) { high=s; move=m; }
+      alpha=Math.max(alpha,s);
+      if (alpha>=beta) break;
+    }
+    return {score:high,move};
+  }
+  for (let d=1;d<=8;d++) {
+    try {
+      const result = visit(game,d,-2,2);
+      depth=d; best=result.move; score=result.score;
+      if (score===1) break;
+    } catch (e) { if (e===abort) break; throw e; }
+    await new Promise(r=>setImmediate(r));
+  }
+  return {move:best,score,depth,simulations:nodes,informationSets:0,root:[],algorithm:'alpha-beta'};
+}
+
+export async function search(base,observedMoves,{mode='v3',simulations=1500,maxPlies=8,
+  seed=randomInt(1,0x7fffffff),deadline=Infinity,shouldStop=()=>false}={}) {
+  if (base.result) return null;
+  if (base.position.layout || base.start.layout || !modes.includes(mode)) throw new Error('invalid view or mode');
+  const side=base.turn;
+  const start=Date.now();
+  const stop=()=>shouldStop() || Date.now()>=deadline;
+  const rng=rngFor(seed);
+  const sample=()=>determinize(base,observedMoves,rng.nextUint32());
+  const moves=ordered(base);
+  const fallback={move:decisionCode(moves[0]),score:side*value(base),depth:0,simulations:0,informationSets:0,root:[]};
+  if (stop()) return fallback;
+  const dark=base.position.board.some(v=>Math.abs(v)===DARK);
+  if (!dark && mode!=='v2') return solvedBoard(base,stop,simulations);
+  // v2 evaluates each legal action over the same sequence of sampled deals.
+  if (mode==='v2') {
+    const totals=moves.map(()=>0);
+    let n=0;
+    while (n<simulations && !stop()) {
+      const world=sample();
+      for (let i=0;i<moves.length;i++) totals[i]+=side*value(after(world,decisionCode(moves[i])));
+      if (++n%4===0) await new Promise(r=>setImmediate(r));
+    }
+    if (!n) return fallback;
+    const i=totals.indexOf(Math.max(...totals));
+    return {...fallback,move:decisionCode(moves[i]),depth:1,score:totals[i]/n,simulations:n};
+  }
+  const tree=new Map();
+  const rootKey=informationKey(base,side);
+  const hybrid=mode!=='v3' && moves.length>1;
+  const cut=hybrid && deadline!==Infinity ? start+0.60*(deadline-start) : deadline;
+  const count=hybrid ? Math.ceil(simulations*0.7) : simulations;
+  let done=0,depth=0;
+  while (done<count && !stop() && Date.now()<cut) {
+    const game=sample(),path=[];
+    let expanded=false;
+    while (!game.result && path.length<maxPlies && !expanded) {
+      const key=path.length?informationKey(game,game.turn):rootKey;
+      let node=tree.get(key);
+      if (!node) {
+        const legal=path.length?ordered(game):moves;
+        node={n:0,edges:legal.map(m=>({move:decisionCode(m),n:0,total:0,prior:priority(game.position.board,m)/500}))};
+        tree.set(key,node);
+      }
+      // Progressive widening gives forcing moves early visits.
+      const width=Math.min(node.edges.length,3+Math.floor(2*Math.sqrt(node.n)));
+      let chosen,high=-Infinity;
+      for (let i=0;i<width;i++) {
+        const edge=node.edges[i];
+        if (!edge.n) {chosen=edge; expanded=true; break;}
+        const u=edge.total/edge.n+0.38*Math.sqrt(Math.log(node.n+1)/edge.n)+0.25*edge.prior/(edge.n+1);
+        if (u>high) {high=u; chosen=edge;}
+      }
+      path.push([node,chosen,game.turn]);
+      game.play(chosen.move);
+    }
+    depth=Math.max(depth,path.length);
+    for (let ply=path.length;ply<maxPlies && !game.result;ply++) {
+      const legal=ordered(game);
+      const k=rng.nextUint32()%10 ? 0 : uniformInt(rng,Math.min(4,legal.length));
+      game.play(decisionCode(legal[k]));
+    }
+    const v=value(game);
+    for (const [node,edge,player] of path) {
+      node.n++; edge.n++; edge.total+=player*v;
+    }
+    if (++done%8===0) await new Promise(r=>setImmediate(r));
+  }
+  const root=tree.get(rootKey);
+  if (!root) return fallback;
+  const ranked=root.edges.map(e=>({move:e.move,visits:e.n,value:e.n?e.total/e.n:null}))
+    .sort((a,b)=>b.visits-a.visits || b.value-a.value);
+  let best=ranked[0],local=null;
+  if (hybrid && done>=2 && !stop()) {
+    const actions=ranked.filter(x=>x.visits).slice(0,4).map(e=>e.move);
+    local=await solveLocal({
+      method:mode==='v4'?'C':mode==='v5d'?'D':'E', actions,sample,play:after,
+      replies:g=>ordered(g).slice(0,3).map(decisionCode), key:g=>informationKey(g,g.turn),
+      payoff:g=>side*value(g),stop,iterations:Math.floor((simulations-done)/2)
+    });
+    if (local.rounds>=2) {
+      const weights=local.policy.map((p,i)=>p*0.65+0.35*ranked[i].visits/ranked[0].visits);
+      best=ranked[weights.indexOf(Math.max(...weights))];
+    }
+  }
+  return {move:best.move,score:best.value,depth:Math.max(depth,local?.rounds?2:0),
+    simulations:done+2*(local?.rounds??0),informationSets:tree.size,root:ranked,local};
+}
+
+function protocol(mode='v5') {
+  if (!modes.includes(mode)) throw new Error('invalid engine version');
+  const state = { start: null, moves: [], rules: 'jieqi', view: 'public', options: { simulations: 1500, max_plies: 8 }, searching: null };
+  const send = (message) => stdout.write(JSON.stringify(message) + '\n');
+  const fail = (code, message) => send({ type: 'error', code, message });
+  const stats={decisions:0,localMoves:0,rounds:0,alphaBeta:0};
+  const handlers = {
+    hello() {
+      send({ type: 'hello', protocol: 'jep', engine: { name: ENGINE+'-'+mode, author: 'Course project', version: mode },
+        rules: ['jieqi', 'jieqi+open-capture', 'jieqi+confined', 'jieqi+open-capture+confined', 'jieqi+confined+open-capture'],
+        views: ['red', 'black', 'public'], features: ['line'],
+        options: [
+          { name: 'simulations', kind: 'integer', default: 1500, min: 1, max: 1000000 },
+          { name: 'max_plies', kind: 'integer', default: 8, min: 4, max: 120 },
+        ] });
+    },
+    option(message) {
+      if (!Number.isInteger(message.value) || !Object.hasOwn(state.options,message.name)
+        || message.value < (message.name==='max_plies'?4:1) || message.value > (message.name==='max_plies'?120:1000000)) return fail('bad-option', 'unknown or invalid option');
+      state.options[message.name] = message.value;
+    },
+    newgame(message) {
+      state.start = null;
+      state.moves = [];
+      state.rules = message.rules || 'jieqi';
+    },
+    position(message) {
+      try {
+        state.rules = message.rules || state.rules;
+        state.start = message.start;
+        state.moves = [...(message.moves || [])];
+        state.view = message.view || 'public';
+        const start = Position.parse(state.start);
+        if (start.layout || !['public','red','black'].includes(state.view)) throw new Error('invalid view or layout');
+        const check = Game.fromMoves(start,state.moves,{rules:state.rules});
+        if (check.history.some((e,i)=>check.codeFor(e,state.view)!==state.moves[i])) throw new Error('private disclosure');
+      } catch (error) {
+        state.start = null;
+        fail('bad-position', error.message);
+      }
+    },
+    play(message) {
+      if (!state.start) return fail('bad-position', 'no position has been set');
+      try {
+        state.moves.push(message.move);
+        const check = Game.fromMoves(Position.parse(state.start),state.moves,{rules:state.rules});
+        if(check.codeFor(check.history.at(-1),state.view)!==message.move) throw new Error('private disclosure');
+      } catch (error) {
+        state.moves.pop();
+        fail('illegal-move', error.message);
+      }
+    },
+    go(message) {
+      if (!state.start) return fail('bad-position', 'no position has been set');
+      if (state.searching) return fail('busy', 'search is already running');
+      let base;
+      try {
+        base = Game.fromMoves(Position.parse(state.start), state.moves, { rules: state.rules });
+      } catch (error) {
+        return fail('bad-position', error.message);
+      }
+      if (base.result) return fail('bad-position', `game is over (${base.result.reason})`);
+      const id = message.id;
+      const limits = message.limits || {};
+      const simulations = Math.max(1, Math.min(limits.nodes ?? state.options.simulations, 1000000));
+      const timeMs = limits.time_ms ?? 2000;
+      const deadline = Date.now() + Math.max(1, timeMs);
+      const token = { stop: false };
+      state.searching = token;
+      const maxPlies = limits.depth
+        ? Math.min(state.options.max_plies, Math.max(4, limits.depth * 2)) : state.options.max_plies;
+      const started = Date.now();
+      search(base, state.moves, { mode, simulations, maxPlies, deadline, shouldStop: () => token.stop })
+        .then((result) => {
+          state.searching = null;
+          if (!result) return send({ type: 'resign', ...(id === undefined ? {} : { id }) });
+          stats.decisions++;
+          if (result.local?.rounds>=2) stats.localMoves++;
+          stats.rounds+=result.local?.rounds??0;
+          if (result.algorithm==='alpha-beta') stats.alphaBeta++;
+          const score = { ev: (result.score + 1) / 2 };
+          send({ type: 'info', depth: result.depth, nodes: result.simulations,
+            time_ms: Date.now() - started, score, line: [result.move], ...(id === undefined ? {} : { id }) });
+          send({ type: 'move', move: result.move, score, ...(id === undefined ? {} : { id }) });
+        })
+        .catch((error) => {
+          state.searching = null;
+          fail('internal', error.stack || error.message);
+        });
+    },
+    stop() {
+      if (state.searching) state.searching.stop = true;
+    },
+    ping(message) {
+      send({ type: 'pong', ...(message.id === undefined ? {} : { id: message.id }) });
+    },
+    result() {
+      if (process.env.JIEQI_STATS) appendFileSync(process.env.JIEQI_STATS,
+        JSON.stringify({mode,rssKiB:process.resourceUsage().maxRSS,...stats})+'\n');
+    },
+    offer() { send({ type: 'reply', kind: 'draw', accept: false }); },
+    quit() { process.exit(0); },
+  };
+  const input = createInterface({ input: stdin });
+  input.on('line', (line) => {
+    try {
+      const message = JSON.parse(line);
+      const handler = Object.hasOwn(handlers,message.type) && handlers[message.type];
+      if (!handler) return fail('unknown-type', `unknown message type ${message.type}`);
+      if (state.searching && !['stop', 'ping', 'quit'].includes(message.type)) return fail('busy', `cannot handle ${message.type} while searching`);
+      handler(message);
+    } catch (error) {
+      fail('bad-message', error.message);
+    }
+  });
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) protocol(process.argv[2]);
