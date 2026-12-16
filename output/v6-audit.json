@@ -1,0 +1,53 @@
+{
+  "v6": {
+    "moves": 20242,
+    "opportunities": 380,
+    "missed": 0,
+    "checks": 2515,
+    "recaptured": 1902,
+    "examples": []
+  },
+  "v5": {
+    "moves": 5436,
+    "opportunities": 14,
+    "missed": 2,
+    "checks": 162,
+    "recaptured": 365,
+    "examples": [
+      {
+        "dir": "q6-main-v6-v5",
+        "round": "121",
+        "ply": 36,
+        "played": "f0f6",
+        "wins": [
+          "f7f1"
+        ]
+      },
+      {
+        "dir": "q6-main-v6-v5",
+        "round": "157",
+        "ply": 22,
+        "played": "b7b3=A",
+        "wins": [
+          "g4e4"
+        ]
+      }
+    ]
+  },
+  "v6always": {
+    "moves": 6881,
+    "opportunities": 88,
+    "missed": 0,
+    "checks": 886,
+    "recaptured": 634,
+    "examples": []
+  },
+  "v6plain": {
+    "moves": 7828,
+    "opportunities": 90,
+    "missed": 0,
+    "checks": 929,
+    "recaptured": 641,
+    "examples": []
+  }
+}

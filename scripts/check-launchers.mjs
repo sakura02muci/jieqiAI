@@ -12,11 +12,11 @@ for (const [mode,port] of [['gui',7700],['arena',7701]]) {
     }
     assert.ok(ready);
     const registry=new EngineRegistry();
-    for(const version of ['v2','v3','v4','v5d','v5']) {
+    for(const version of ['v2','v3','v4','v5d','v5','v6','v6plain','v6always','v6eval','v6mate']) {
       const info=await registry.hello('course/'+version);
       assert.equal(info.version,version);
     }
-    console.log(mode,'ready with five engines');
+    console.log(mode,'ready with ten engines');
   } finally {
     child.kill();
   }

@@ -17,6 +17,8 @@ function opt(k,fallback) {
 const games=+opt('games',4), timeMs=+opt('time',40), concurrency=+opt('jobs',2), maxMoves=+opt('max-moves',260);
 if (![games,timeMs,concurrency,maxMoves].every(n=>Number.isSafeInteger(n)&&n>0) || games%2 || maxMoves<2 || concurrency>64)
   throw new Error('Use positive integers and an even game count.');
+const graceMs=+opt('grace',1000);
+if(!Number.isSafeInteger(graceMs)||graceMs<0||graceMs>600000) throw Error('invalid grace period');
 const seed=opt('seed','course-1216'), id=opt('output','output/run-'+Date.now());
 const dir=resolve(root,id);
 const nets = {
@@ -39,7 +41,7 @@ function engine(name) {
 const engines=[engine(opt('a','v5')),engine(opt('b','v2'))];
 if(existsSync(dir)) throw new Error('choose a new output directory');
 mkdirSync(dir,{recursive:true});
-const match=new Match({engines,games,concurrency,openings:'paired',seed,rules:'jieqi',
+const match=new Match({engines,games,concurrency,graceMs,openings:'paired',seed,rules:'jieqi',
   limits:{kind:'time',timeMs},maxMoves},{dir,id});
 const timing={A:[],B:[]};
 match.on('move',({move})=>timing[move.engine].push(move.timeMs));
@@ -50,7 +52,7 @@ for (const g of r) pairs.set(g.pair,(pairs.get(g.pair)??0)+g.scoreA/2);
 const scores=[...pairs.values()],n=scores.length;
 const mean=scores.reduce((a,b)=>a+b,0)/n;
 const se=Math.sqrt(scores.reduce((a,b)=>a+(b-mean)**2,0)/(n*(n-1)));
-const summary={engines:engines.map(e=>e.name),games:r.length,seed,timeMs,maxMoves,
+const summary={engines:engines.map(e=>e.name),games:r.length,seed,timeMs,maxMoves,graceMs,
   wins:r.filter(g=>g.winner==='A').length,draws:r.filter(g=>!g.winner).length,losses:r.filter(g=>g.winner==='B').length,
   pairs:n,score:mean,approx95:n>=20?[Math.max(0,mean-1.96*se),Math.min(1,mean+1.96*se)]:null,
   reasons:r.reduce((a,g)=>{a[g.reason]=(a[g.reason]??0)+1;return a},{}),
@@ -61,7 +63,7 @@ summary.usage=engines.map(({name})=>{
   if(!existsSync(file)) return null;
   const rows=readFileSync(file,'utf8').trim().split('\n').map(s=>JSON.parse(s));
   return {name,reports:rows.length,maxRSSKiB:Math.max(...rows.map(r=>r.rssKiB)),
-    ...Object.fromEntries(['decisions','rounds','localMoves','alphaBeta'].map(k=>[k,rows.reduce((a,r)=>a+r[k],0)]))};
+    ...Object.fromEntries(['decisions','rounds','localMoves','alphaBeta','immediate','prior','changed'].map(k=>[k,rows.reduce((a,r)=>a+r[k],0)]))};
 });
 console.log(JSON.stringify(summary));
 writeFileSync(resolve(dir,'summary.json'),JSON.stringify(summary,null,2)+'\n');

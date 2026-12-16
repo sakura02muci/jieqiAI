@@ -1,0 +1,64 @@
+{
+  "engines": [
+    "v6",
+    "v5"
+  ],
+  "games": 200,
+  "seed": "q6-main",
+  "timeMs": 16,
+  "maxMoves": 260,
+  "wins": 188,
+  "draws": 0,
+  "losses": 12,
+  "pairs": 100,
+  "score": 0.94,
+  "approx95": [
+    0.907993334027633,
+    0.9720066659723668
+  ],
+  "reasons": {
+    "kill": 185,
+    "trap": 15
+  },
+  "verified": 200,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 5524,
+      "mean": 21.366220130340334,
+      "p95": 31
+    },
+    {
+      "count": 5436,
+      "mean": 21.98767476085357,
+      "p95": 31
+    }
+  ],
+  "usage": [
+    {
+      "name": "v6",
+      "reports": 200,
+      "maxRSSKiB": 105052,
+      "decisions": 5524,
+      "rounds": 3438,
+      "localMoves": 936,
+      "alphaBeta": 435,
+      "immediate": 185,
+      "prior": 510,
+      "changed": 34
+    },
+    {
+      "name": "v5",
+      "reports": 200,
+      "maxRSSKiB": 106528,
+      "decisions": 5436,
+      "rounds": 19943,
+      "localMoves": 4133,
+      "alphaBeta": 449,
+      "immediate": 0,
+      "prior": 0,
+      "changed": 0
+    }
+  ]
+}

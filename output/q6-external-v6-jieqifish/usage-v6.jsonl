@@ -1,0 +1,10 @@
+{"mode":"v6","rssKiB":94396,"decisions":6,"localMoves":1,"rounds":12,"alphaBeta":0,"immediate":0,"prior":1,"changed":1}
+{"mode":"v6","rssKiB":103752,"decisions":20,"localMoves":9,"rounds":160,"alphaBeta":0,"immediate":0,"prior":1,"changed":1}
+{"mode":"v6","rssKiB":121532,"decisions":46,"localMoves":19,"rounds":406,"alphaBeta":0,"immediate":1,"prior":1,"changed":3}
+{"mode":"v6","rssKiB":121596,"decisions":37,"localMoves":12,"rounds":288,"alphaBeta":0,"immediate":1,"prior":1,"changed":0}
+{"mode":"v6","rssKiB":97764,"decisions":8,"localMoves":5,"rounds":85,"alphaBeta":0,"immediate":0,"prior":0,"changed":0}
+{"mode":"v6","rssKiB":107188,"decisions":14,"localMoves":5,"rounds":71,"alphaBeta":0,"immediate":0,"prior":2,"changed":1}
+{"mode":"v6","rssKiB":106088,"decisions":23,"localMoves":15,"rounds":304,"alphaBeta":0,"immediate":0,"prior":1,"changed":2}
+{"mode":"v6","rssKiB":104148,"decisions":12,"localMoves":6,"rounds":99,"alphaBeta":0,"immediate":0,"prior":2,"changed":2}
+{"mode":"v6","rssKiB":103904,"decisions":14,"localMoves":4,"rounds":58,"alphaBeta":0,"immediate":0,"prior":3,"changed":0}
+{"mode":"v6","rssKiB":121928,"decisions":38,"localMoves":13,"rounds":340,"alphaBeta":0,"immediate":0,"prior":8,"changed":0}

@@ -1,0 +1,65 @@
+{
+  "engines": [
+    "v6",
+    "v6plain"
+  ],
+  "games": 40,
+  "seed": "q6-pilot",
+  "timeMs": 16,
+  "maxMoves": 260,
+  "wins": 19,
+  "draws": 3,
+  "losses": 18,
+  "pairs": 20,
+  "score": 0.5125,
+  "approx95": [
+    0.38200806639166496,
+    0.642991933608335
+  ],
+  "reasons": {
+    "kill": 35,
+    "repetition": 3,
+    "trap": 2
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1239,
+      "mean": 21.64406779661017,
+      "p95": 33
+    },
+    {
+      "count": 1237,
+      "mean": 21.675020210185934,
+      "p95": 35
+    }
+  ],
+  "usage": [
+    {
+      "name": "v6",
+      "reports": 40,
+      "maxRSSKiB": 105168,
+      "decisions": 1239,
+      "rounds": 655,
+      "localMoves": 183,
+      "alphaBeta": 64,
+      "immediate": 18,
+      "prior": 151,
+      "changed": 11
+    },
+    {
+      "name": "v6plain",
+      "reports": 40,
+      "maxRSSKiB": 104592,
+      "decisions": 1237,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 62,
+      "immediate": 18,
+      "prior": 137,
+      "changed": 0
+    }
+  ]
+}

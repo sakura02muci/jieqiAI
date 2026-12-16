@@ -2,6 +2,21 @@ const $ = id => document.getElementById(id);
 const coordinate = p => 'abcdefghi'[p%9]+Math.floor(p/9);
 const color = side => side===1?'红方':'黑方';
 let game, selected=null, busy=false;
+const extraModes={v6:'v6 · 战术混合搜索',v6plain:'v6 · 关闭局部求解',v6always:'v6 · 常开局部求解',v6eval:'v6 · 估值实验',v6mate:'v6 · 一步胜实验'};
+const versions=await fetch('/modes').then(r=>r.ok?r.json():[]).catch(()=>[]);
+for(const [mode,label] of Object.entries(extraModes).reverse()){
+  if(versions.includes(mode)) $('mode').prepend(new Option(label,mode));
+}
+if(versions.includes('v6')) $('mode').value='v6';
+
+function describe(stats) {
+  if (!stats) return '暗子首次移动后揭晓，棋背小字提示首步走法。';
+  if (stats.algorithm==='immediate') return '发现一步取胜的走法';
+  if (stats.algorithm==='prior') return '按战术评估选着';
+  const method=stats.algorithm==='alpha-beta'?'明子搜索':stats.algorithm==='ismcts'?'信息集搜索':'搜索';
+  return method+'计数 '+stats.nodes.toLocaleString()+
+    (stats.rounds?' · 局部迭代 '+stats.rounds+' 轮'+(stats.changed?'，已调整首选着':''):'');
+}
 const choices = () => selected===null?[]:game.legal.filter(m=>m.startsWith(coordinate(selected)));
 const buttons=[];
 for (let i=0;i<90;i++) {
@@ -47,7 +62,7 @@ function render(){
   $('save').disabled=!history.length;
   $('model').textContent=[...$('mode').options].find(o=>o.value===mode).text;
   $('elapsed').textContent=stats?stats.ms+' ms':'等待走子';
-  $('stats').textContent=stats?'搜索计数 '+stats.nodes.toLocaleString()+'　局部迭代 '+stats.rounds+' 轮':'暗子首次移动后揭晓，棋背小字提示首步走法。';
+  $('stats').textContent=describe(stats);
   $('taken').textContent=history.filter(e=>e.code.includes(':')&&e.capture!=='暗子').map(e=>e.capture).join(' · ')||'暂无';
   $('log').replaceChildren();
   if (!history.length) $('log').innerHTML='<li class="empty">红方先行，落子后显示棋谱</li>';

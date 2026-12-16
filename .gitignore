@@ -10,3 +10,4 @@ vendor/jieqi/Cargo.*
 vendor/jieqi/rustfmt.toml
 vendor/jieqi/*.cmd
 /jieqi-ai-v5.zip
+/jieqi-ai-v6.zip

@@ -60,7 +60,7 @@ export async function action(data) {
       const t=Date.now();
       const r=await search(view,view.history.map(e=>e.code),{mode:s.mode,deadline:t+s.ms,simulations:100000});
       game.play(r.move);
-      s.stats={ms:Date.now()-t,nodes:r.simulations,rounds:r.local?.rounds??0};
+      s.stats={ms:Date.now()-t,nodes:r.simulations,rounds:r.local?.rounds??0,algorithm:r.algorithm,changed:r.changed};
     } finally { s.busy=false; }
   } else throw Error('未知操作');
   return state(s);
@@ -68,6 +68,10 @@ export async function action(data) {
 export const server=createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
+  if (req.method==='GET' && req.url==='/modes') {
+    res.setHeader('Content-Type','application/json; charset=utf-8');
+    return res.end(JSON.stringify(modes));
+  }
   if (req.method==='GET' && assets.has(req.url)) {
     const [file,type]=assets.get(req.url);
     res.setHeader('Content-Type',type+'; charset=utf-8');
@@ -91,4 +95,4 @@ export const server=createServer(async(req,res)=>{
   }
 });
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)
-  server.listen(Number(process.env.PORT||8787),'127.0.0.1',()=>console.log('揭棋  http://127.0.0.1:'+server.address().port));
+  server.listen(Number(process.env.PORT||8788),'127.0.0.1',()=>console.log('揭棋  http://127.0.0.1:'+server.address().port));

@@ -1,0 +1,50 @@
+{
+  "engines": [
+    "v6",
+    "jieqizero"
+  ],
+  "games": 10,
+  "seed": "q6-external",
+  "timeMs": 100,
+  "maxMoves": 260,
+  "wins": 8,
+  "draws": 0,
+  "losses": 2,
+  "pairs": 5,
+  "score": 0.8,
+  "approx95": null,
+  "reasons": {
+    "time": 7,
+    "kill": 3
+  },
+  "verified": 10,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 76,
+      "mean": 139.73684210526315,
+      "p95": 182
+    },
+    {
+      "count": 73,
+      "mean": 653.0958904109589,
+      "p95": 1022
+    }
+  ],
+  "usage": [
+    {
+      "name": "v6",
+      "reports": 10,
+      "maxRSSKiB": 108276,
+      "decisions": 76,
+      "rounds": 593,
+      "localMoves": 35,
+      "alphaBeta": 0,
+      "immediate": 0,
+      "prior": 4,
+      "changed": 9
+    },
+    null
+  ]
+}

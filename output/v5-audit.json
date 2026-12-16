@@ -1,0 +1,149 @@
+{
+  "v5": {
+    "moves": 25392,
+    "opportunities": 670,
+    "missed": 372,
+    "checks": 1378,
+    "recaptured": 1270,
+    "examples": [
+      {
+        "dir": "holdout-v3",
+        "round": "1",
+        "ply": 19,
+        "played": "g3g4=E",
+        "wins": [
+          "c4c9"
+        ]
+      },
+      {
+        "dir": "holdout-v3",
+        "round": "1",
+        "ply": 21,
+        "played": "e3e4=S",
+        "wins": [
+          "c4c9"
+        ]
+      },
+      {
+        "dir": "holdout-v3",
+        "round": "1",
+        "ply": 23,
+        "played": "g0i2=H",
+        "wins": [
+          "c4c9"
+        ]
+      }
+    ],
+    "rechecked": 670,
+    "solved": 670,
+    "recovered": 372
+  },
+  "v3": {
+    "moves": 8725,
+    "opportunities": 145,
+    "missed": 54,
+    "checks": 336,
+    "recaptured": 403,
+    "examples": [
+      {
+        "dir": "holdout-v3",
+        "round": "5",
+        "ply": 52,
+        "played": "i4h4",
+        "wins": [
+          "i4i0"
+        ]
+      },
+      {
+        "dir": "holdout-v3",
+        "round": "16",
+        "ply": 31,
+        "played": "d3d6",
+        "wins": [
+          "d3f3"
+        ]
+      },
+      {
+        "dir": "holdout-v3",
+        "round": "16",
+        "ply": 33,
+        "played": "g0e2=S",
+        "wins": [
+          "d6f6"
+        ]
+      }
+    ]
+  },
+  "v4": {
+    "moves": 7940,
+    "opportunities": 159,
+    "missed": 63,
+    "checks": 473,
+    "recaptured": 403,
+    "examples": [
+      {
+        "dir": "holdout-v4",
+        "round": "14",
+        "ply": 41,
+        "played": "d5c7",
+        "wins": [
+          "h0h9"
+        ]
+      },
+      {
+        "dir": "holdout-v4",
+        "round": "14",
+        "ply": 45,
+        "played": "e0d0",
+        "wins": [
+          "h0h9"
+        ]
+      },
+      {
+        "dir": "holdout-v4",
+        "round": "14",
+        "ply": 47,
+        "played": "c5e6",
+        "wins": [
+          "h0h9"
+        ]
+      }
+    ]
+  },
+  "v5d": {
+    "moves": 8720,
+    "opportunities": 183,
+    "missed": 92,
+    "checks": 450,
+    "recaptured": 437,
+    "examples": [
+      {
+        "dir": "holdout-v5d",
+        "round": "3",
+        "ply": 56,
+        "played": "f0f3",
+        "wins": [
+          "e5g3"
+        ]
+      },
+      {
+        "dir": "holdout-v5d",
+        "round": "3",
+        "ply": 58,
+        "played": "f3e3",
+        "wins": [
+          "e5g3"
+        ]
+      },
+      {
+        "dir": "holdout-v5d",
+        "round": "8",
+        "ply": 25,
+        "played": "e0f0",
+        "wins": [
+          "g4g9"
+        ]
+      }
+    ]
+  }
+}

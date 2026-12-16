@@ -15,7 +15,8 @@ import {
 export const ENGINE = 'jieqi-ismcts';
 import { pathToFileURL } from 'node:url';
 import { solveLocal } from './regret.mjs';
-export const modes = ['v2','v3','v4','v5','v5d'];
+import { immediate, rootPlan, gate, tacticalValue, tacticalOrder } from './tactics.mjs';
+export const modes = ['v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
 const VALUE = [0, 0, 230, 230, 420, 900, 450, 100, 0];
 
 function rngFor(seed) {
@@ -149,13 +150,13 @@ function value(game) {
 }
 
 // Iterative deepening once the board is fully revealed. Complete iterations only.
-async function solvedBoard(game,stop,limit) {
+async function solvedBoard(game,stop,limit,assess=value) {
   let nodes=0,depth=0,best=decisionCode(ordered(game)[0]),score=game.turn*value(game);
   const abort = Symbol();
   function visit(g,d,alpha,beta) {
     if (nodes>=limit || stop()) throw abort;
     nodes++;
-    if (g.result || !d) return {score:g.turn*value(g)};
+    if (g.result || !d) return {score:g.turn*assess(g)};
     const moves = ordered(g).map(decisionCode);
     if (g===game) moves.unshift(...moves.splice(moves.indexOf(best),1));
     let high=-Infinity, move;
@@ -187,11 +188,27 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
   const stop=()=>shouldStop() || Date.now()>=deadline;
   const rng=rngFor(seed);
   const sample=()=>determinize(base,observedMoves,rng.nextUint32());
-  const moves=ordered(base);
+  const v6=mode.startsWith('v6');
+  const enhanced=v6 && mode!=='v6mate';
+  const planRoot=enhanced && mode!=='v6eval';
+  const assess=enhanced ? g=>g.result?resultValue(g):tacticalValue(g.position) : value;
+  const order=enhanced?tacticalOrder:ordered;
+  let moves=ordered(base);
   const fallback={move:decisionCode(moves[0]),score:side*value(base),depth:0,simulations:0,informationSets:0,root:[]};
   if (stop()) return fallback;
   const dark=base.position.board.some(v=>Math.abs(v)===DARK);
-  if (!dark && mode!=='v2') return solvedBoard(base,stop,simulations);
+  if (v6) {
+    const win=immediate(base.position,moves);
+    if (win!==null) return {...fallback,move:decisionCode(win),algorithm:'immediate',depth:1,score:1};
+  }
+  if (!dark && mode!=='v2') return solvedBoard(base,stop,simulations,assess);
+  const plan=planRoot?rootPlan(base,moves,stop):null;
+  if(plan) {
+    moves=plan.map(r=>r.m);
+    fallback.move=decisionCode(moves[0]);
+    fallback.algorithm='prior';
+    if(moves.length===1 || stop()) return fallback;
+  }
   // v2 evaluates each legal action over the same sequence of sampled deals.
   if (mode==='v2') {
     const totals=moves.map(()=>0);
@@ -207,8 +224,9 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
   }
   const tree=new Map();
   const rootKey=informationKey(base,side);
-  const hybrid=mode!=='v3' && moves.length>1;
-  const cut=hybrid && deadline!==Infinity ? start+0.60*(deadline-start) : deadline;
+  const hybrid=plan?gate(plan,mode):mode!=='v3' && moves.length>1;
+  const begin=plan?Date.now():start;
+  const cut=hybrid && deadline!==Infinity ? begin+0.60*(deadline-begin) : deadline;
   const count=hybrid ? Math.ceil(simulations*0.7) : simulations;
   let done=0,depth=0;
   while (done<count && !stop() && Date.now()<cut) {
@@ -218,8 +236,9 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
       const key=path.length?informationKey(game,game.turn):rootKey;
       let node=tree.get(key);
       if (!node) {
-        const legal=path.length?ordered(game):moves;
-        node={n:0,edges:legal.map(m=>({move:decisionCode(m),n:0,total:0,prior:priority(game.position.board,m)/500}))};
+        const legal=path.length?order(game):moves;
+        node={n:0,edges:legal.map((m,i)=>({move:decisionCode(m),n:0,total:0,
+          prior:!path.length && plan ? Math.tanh((plan[i].prior-plan[0].prior)/420) : priority(game.position.board,m)/500}))};
         tree.set(key,node);
       }
       // Progressive widening gives forcing moves early visits.
@@ -236,11 +255,11 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
     }
     depth=Math.max(depth,path.length);
     for (let ply=path.length;ply<maxPlies && !game.result;ply++) {
-      const legal=ordered(game);
+      const legal=order(game);
       const k=rng.nextUint32()%10 ? 0 : uniformInt(rng,Math.min(4,legal.length));
       game.play(decisionCode(legal[k]));
     }
-    const v=value(game);
+    const v=assess(game);
     for (const [node,edge,player] of path) {
       node.n++; edge.n++; edge.total+=player*v;
     }
@@ -248,22 +267,23 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
   }
   const root=tree.get(rootKey);
   if (!root) return fallback;
-  const ranked=root.edges.map(e=>({move:e.move,visits:e.n,value:e.n?e.total/e.n:null}))
-    .sort((a,b)=>b.visits-a.visits || b.value-a.value);
+  const ranked=root.edges.map(e=>({move:e.move,visits:e.n,value:e.n?e.total/e.n:null,
+    ...(plan?{merit:e.n?e.total/(e.n+5)+e.prior*0.86:-Infinity}:{})}))
+    .sort((a,b)=>plan ? b.merit-a.merit : b.visits-a.visits || b.value-a.value);
   let best=ranked[0],local=null;
   if (hybrid && done>=2 && !stop()) {
     const actions=ranked.filter(x=>x.visits).slice(0,4).map(e=>e.move);
     local=await solveLocal({
       method:mode==='v4'?'C':mode==='v5d'?'D':'E', actions,sample,play:after,
-      replies:g=>ordered(g).slice(0,3).map(decisionCode), key:g=>informationKey(g,g.turn),
-      payoff:g=>side*value(g),stop,iterations:Math.floor((simulations-done)/2)
+      replies:g=>order(g).slice(0,3).map(decisionCode), key:g=>informationKey(g,g.turn),
+      payoff:g=>side*assess(g),stop,iterations:Math.floor((simulations-done)/2)
     });
     if (local.rounds>=2) {
-      const weights=local.policy.map((p,i)=>p*0.65+0.35*ranked[i].visits/ranked[0].visits);
+      const weights=local.policy.map((p,i)=>plan?ranked[i].merit+0.24*p:p*0.65+0.35*ranked[i].visits/ranked[0].visits);
       best=ranked[weights.indexOf(Math.max(...weights))];
     }
   }
-  return {move:best.move,score:best.value,depth:Math.max(depth,local?.rounds?2:0),
+  return {move:best.move,score:best.value, ...(plan?{algorithm:hybrid?'hybrid':'ismcts',changed:best!==ranked[0]}:{}),depth:Math.max(depth,local?.rounds?2:0),
     simulations:done+2*(local?.rounds??0),informationSets:tree.size,root:ranked,local};
 }
 
@@ -272,7 +292,7 @@ function protocol(mode='v5') {
   const state = { start: null, moves: [], rules: 'jieqi', view: 'public', options: { simulations: 1500, max_plies: 8 }, searching: null };
   const send = (message) => stdout.write(JSON.stringify(message) + '\n');
   const fail = (code, message) => send({ type: 'error', code, message });
-  const stats={decisions:0,localMoves:0,rounds:0,alphaBeta:0};
+  const stats={decisions:0,localMoves:0,rounds:0,alphaBeta:0,immediate:0,prior:0,changed:0};
   const handlers = {
     hello() {
       send({ type: 'hello', protocol: 'jep', engine: { name: ENGINE+'-'+mode, author: 'Course project', version: mode },
@@ -344,6 +364,9 @@ function protocol(mode='v5') {
           state.searching = null;
           if (!result) return send({ type: 'resign', ...(id === undefined ? {} : { id }) });
           stats.decisions++;
+          if (result.algorithm==='immediate') stats.immediate++;
+          if (result.algorithm==='prior') stats.prior++;
+          if (result.changed) stats.changed++;
           if (result.local?.rounds>=2) stats.localMoves++;
           stats.rounds+=result.local?.rounds??0;
           if (result.algorithm==='alpha-beta') stats.alphaBeta++;

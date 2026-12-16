@@ -1,0 +1,50 @@
+{
+  "engines": [
+    "v5",
+    "jieqifish"
+  ],
+  "games": 10,
+  "seed": "q6-external",
+  "timeMs": 100,
+  "maxMoves": 260,
+  "graceMs": 5000,
+  "wins": 0,
+  "draws": 0,
+  "losses": 10,
+  "pairs": 5,
+  "score": 0,
+  "approx95": null,
+  "reasons": {
+    "kill": 10
+  },
+  "verified": 10,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 150,
+      "mean": 100.38666666666667,
+      "p95": 101
+    },
+    {
+      "count": 155,
+      "mean": 79.49677419354839,
+      "p95": 100
+    }
+  ],
+  "usage": [
+    {
+      "name": "v5",
+      "reports": 10,
+      "maxRSSKiB": 157120,
+      "decisions": 150,
+      "rounds": 22633,
+      "localMoves": 139,
+      "alphaBeta": 0,
+      "immediate": 0,
+      "prior": 0,
+      "changed": 0
+    },
+    null
+  ]
+}
