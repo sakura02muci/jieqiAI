@@ -1,0 +1,54 @@
+{
+  "cannon": {
+    "fen": "1n2k4/9/1c7/9/9/4P4/9/1C7/9/1N2K4 w",
+    "red": [
+      "b0",
+      "b2"
+    ],
+    "black": [
+      "b9",
+      "b7"
+    ],
+    "red_pool": "RP",
+    "black_pool": "rp"
+  },
+  "flank": {
+    "fen": "4k4/9/1c7/p8/2N6/n3P4/2P6/9/9/R3K4 w",
+    "red": [
+      "a0",
+      "c3"
+    ],
+    "black": [
+      "a6",
+      "b7"
+    ],
+    "red_pool": "RC",
+    "black_pool": "rn"
+  },
+  "file": {
+    "fen": "r3k4/9/2c6/2p6/9/4P4/2P6/2C6/9/R3K4 w",
+    "red": [
+      "a0",
+      "c3"
+    ],
+    "black": [
+      "a9",
+      "c6"
+    ],
+    "red_pool": "NP",
+    "black_pool": "rc"
+  },
+  "wing": {
+    "fen": "4k2n1/9/6rc1/9/9/4P4/9/6NC1/9/4K2N1 w",
+    "red": [
+      "h0",
+      "h2"
+    ],
+    "black": [
+      "h9",
+      "h7"
+    ],
+    "red_pool": "RC",
+    "black_pool": "np"
+  }
+}
