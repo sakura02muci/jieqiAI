@@ -27,7 +27,7 @@ const nets = {
 };
 function engine(name) {
   let spec;
-  if (modes.includes(name)) spec={command:process.execPath,args:[resolve(root,'src/jep-ismcts.mjs'),name],cwd:root,env:{...process.env,JIEQI_STATS:resolve(dir,'usage-'+name+'.jsonl')}};
+  if (modes.includes(name)||name==='expert') spec={command:process.execPath,args:[resolve(root,'src/jep-ismcts.mjs'),name],cwd:root,env:{...process.env,JIEQI_STATS:resolve(dir,'usage-'+name+'.jsonl')}};
   else if (name==='baseline') spec={command:process.execPath,args:[resolve(vendor,'standard/reference/engine/baseline.js')],cwd:vendor};
   else if (Object.hasOwn(nets,name)) {
     const [ext,digest]=nets[name], model=resolve(root,'external',name+'.'+ext);

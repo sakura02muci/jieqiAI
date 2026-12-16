@@ -11,3 +11,5 @@ vendor/jieqi/rustfmt.toml
 vendor/jieqi/*.cmd
 /jieqi-ai-v5.zip
 /jieqi-ai-v6.zip
+/jieqi-ai-v10.zip
+/output/v9-tests.log

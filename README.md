@@ -1,12 +1,12 @@
 # 揭棋 AI
 
-[v6 棋力与消融实验](output/v6评测.md) · [战术估值与筛选](src/tactics.mjs) · [v5 全盘评测与 v0 对照](output/全盘评测.md) · [搜索引擎](src/jep-ismcts.mjs) · [局部遗憾匹配](src/regret.mjs) · [网页服务](src/server.mjs)
+[v10 发布与实测](output/v10评测.md) · [v7–v9 训练记录](output/v9实验记录.md) · [v6 棋力与消融实验](output/v6评测.md) · [战术估值与筛选](src/tactics.mjs) · [v5 全盘评测与 v0 对照](output/全盘评测.md) · [搜索引擎](src/jep-ismcts.mjs) · [局部遗憾匹配](src/regret.mjs) · [网页服务](src/server.mjs)
 
 ## 本地对弈
 
-需要 Node.js 22.12 或更高版本，测试使用 24.20.0。解压后在项目目录运行 `npm start`，打开 [本地棋盘](http://127.0.0.1:8788/)。网页对弈只需随项目提供的规则代码。Windows 也可双击 `play.cmd` 后打开上述地址。保持终端运行，按 Ctrl+C 停止。
+需要 Node.js 22.12 或更高版本，测试使用 24.20.0。解压后在项目目录运行 `npm start`，打开 [本地棋盘](http://127.0.0.1:8790/)。v10 网页对弈使用随附规则和自训练权重，无需安装 Python 或外部引擎。Windows 也可双击 `play.cmd` 后打开上述地址。保持终端运行，按 Ctrl+C 停止。
 
-默认执红对 v6。先选棋子，再点绿色落点。深色和朱红色棋背上的小字表示首次走法，揭开后变成浅色明子。点击「新对局」可换边、选择 v2 到 v6 以及消融实验版本，也可以调整单步时间。这里的版本指算法，未标定等级。悔棋保留原布局，可能记住已经看过的暗子，仅用于练习。导出棋谱保存己方可见的 JSON 记录。对局存于本地服务内存，重启、长时间闲置或超出会话上限会丢失。
+默认执红对 v10。安装了 Jieqifish gen 172 时，「新对局」还可选择原版引擎练棋或联合实验模式。两种模式均依赖外部引擎。先选棋子，再点绿色落点。深色和朱红色棋背上的小字表示首次走法，揭开后变成浅色明子。点击「新对局」可换边、选择 v2 到 v10 以及消融实验版本，也可以调整单步时间。这里的版本指算法，未标定等级。悔棋保留原布局，可能记住已经看过的暗子，仅用于练习。导出棋谱保存己方可见的 JSON 记录。对局存于本地服务内存，重启、长时间闲置或超出会话上限会丢失。
 
 ## 复现与测试
 
@@ -19,16 +19,16 @@ npm run conformance
 npm run test:rules
 node scripts/check-records.mjs
 python -B src/compare_local.py --output output/adaptive-replay.json
-npm run match -- --a v6 --b v5 --games 200 --time 16 --jobs 2 --seed q6-main --output output/replay-v6
+npm run match -- --a v10 --b v6 --games 160 --time 25 --jobs 4 --seed q10-main --grace 5000 --output output/replay-v10
 node scripts/audit.mjs --recheck-v5 holdout-v3 holdout-v4 holdout-v5d
 node scripts/audit.mjs q6-main-v6-v5 q6-main-v6-v6always q6-main-v6-v6plain
 ```
 
-对手可换成 v6mate、v6eval、v6plain、v6always、旧版引擎、上游 baseline、jieqifish 或 jieqizero。默认每局 260 个半回合，比赛脚本按时间和局数设置，若出现违规或超时将保留结果并返回非零状态。不同引擎的搜索计数定义不同，应比较耗时、配对得分和终局原因。网页使用更高的搜索上限，时间预算与快棋实验不同。
+对手可换成 v6mate、v6eval、v6plain、v6always、旧版引擎、上游 baseline、jieqifish 或 jieqizero。默认每局 260 个半回合，比赛脚本按时间和局数设置，若出现违规或超时将保留结果并返回非零状态。不同引擎的搜索计数定义不同，应比较耗时、配对得分和终局原因。网页每步思考时间和快棋实验不同。
 
-本机 external 目录已备好两款公开引擎及其权重。源码包不含可执行文件、权重、Rust 工具链或 ONNX Runtime。其他电脑若要另跑外部对局，需从 [上游 v0.1.0](https://github.com/jun-cui/jieqi/releases/tag/v0.1.0) 分别构建 jieqifish 和 jieqizero，将程序及同名 .jnn 和 .jzn 放到 external 目录，Zero 需配套 ONNX Runtime。该目录的文件名和 SHA-256 在 [比赛脚本](src/tournament.mjs) 中定义。本机采用 GNU Rust，在纯英文目录构建，借助 ORT_LIB_LOCATION 和 ORT_PREFER_DYNAMIC_LINK=1 链接 CPU 运行库。
+本机 external 目录已备好两款公开引擎及其权重。源码包不含外部可执行文件、第三方权重、Rust 工具链或 ONNX Runtime。其他电脑若要另跑外部对局，需从 [上游 v0.1.0](https://github.com/jun-cui/jieqi/releases/tag/v0.1.0) 分别构建 jieqifish 和 jieqizero，将程序及同名 .jnn 和 .jzn 放到 external 目录，Zero 需配套 ONNX Runtime。该目录的文件名和 SHA-256 在 [比赛脚本](src/tournament.mjs) 中定义。本机采用 GNU Rust，在纯英文目录构建，借助 ORT_LIB_LOCATION 和 ORT_PREFER_DYNAMIC_LINK=1 链接 CPU 运行库。
 
-附加工具可用 `npm run gui` 开启上游分析界面，或用 `npm run arena` 开启上游赛场。二者都注册了十种自研引擎模式。分析界面可操作裁判布局，正常人机对局请使用 8788 端口的中文网页。
+附加工具可用 `npm run gui` 开启上游分析界面，或用 `npm run arena` 开启上游赛场。二者都注册了十六种自研引擎模式。分析界面可操作裁判布局，正常人机对局请使用 8790 端口的中文网页。
 
 ## 来源
 

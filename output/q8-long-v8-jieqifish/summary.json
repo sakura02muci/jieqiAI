@@ -1,0 +1,55 @@
+{
+  "engines": [
+    "v8",
+    "jieqifish"
+  ],
+  "games": 40,
+  "seed": "q8-long",
+  "timeMs": 100,
+  "maxMoves": 260,
+  "graceMs": 5000,
+  "wins": 3,
+  "draws": 1,
+  "losses": 36,
+  "pairs": 20,
+  "score": 0.0875,
+  "approx95": [
+    0.0058548273899410724,
+    0.1691451726100589
+  ],
+  "reasons": {
+    "kill": 38,
+    "trap": 1,
+    "repetition": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1200,
+      "mean": 92.23583333333333,
+      "p95": 104
+    },
+    {
+      "count": 1217,
+      "mean": 79.65488907148726,
+      "p95": 101
+    }
+  ],
+  "usage": [
+    {
+      "name": "v8",
+      "reports": 40,
+      "maxRSSKiB": 297392,
+      "decisions": 1200,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 3,
+      "prior": 0,
+      "changed": 0
+    },
+    null
+  ]
+}

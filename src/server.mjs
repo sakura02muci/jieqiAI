@@ -5,6 +5,8 @@ import { pathToFileURL } from 'node:url';
 import { Game, Position, randomLayout, sideName, displayMove, chineseName, DARK } from '../vendor/jieqi/standard/reference/src/index.js';
 import { search, viewOf, modes } from './jep-ismcts.mjs';
 
+import {Expert,installed} from './expert.mjs';
+const available=installed()?[...modes,'expert','fish']:modes;
 const assets = new Map([['/', ['index.html','text/html']], ['/app.js',['app.js','text/javascript']], ['/style.css',['style.css','text/css']]]);
 const sessions = new Map();
 const labels = {kill:'将死',trap:'困毙','perpetual-jiang':'长将','perpetual-chase':'长捉',repetition:'重复局面','move-limit':'达到自然限着','bare-generals':'仅剩将帅'};
@@ -29,7 +31,7 @@ export async function action(data) {
   const now = Date.now();
   for (const [id,s] of sessions) if (!s.busy && now-s.active>7200000) sessions.delete(id);
   if (data.action==='new') {
-    if (![1,-1].includes(data.human) || !modes.includes(data.mode) || ![150,600,1800].includes(data.ms)) throw Error('设置不正确');
+    if (![1,-1].includes(data.human) || !available.includes(data.mode) || ![150,600,1800].includes(data.ms)) throw Error('设置不正确');
     const start=Position.start();
     start.setLayout(randomLayout(start));
     const id=randomUUID(),session={id,human:data.human,mode:data.mode,ms:data.ms,game:new Game(start),active:now,stats:null};
@@ -58,9 +60,16 @@ export async function action(data) {
     try {
       const view=viewOf(game,-human);
       const t=Date.now();
-      const r=await search(view,view.history.map(e=>e.code),{mode:s.mode,deadline:t+s.ms,simulations:100000});
+      let r;
+      if(s.mode==='expert'||s.mode==='fish') {
+        const adviser=new Expert();
+        try {
+          await adviser.open();
+          r=await adviser.think(view,s.ms,{},s.mode==='fish');
+        } finally { await adviser.close(); }
+      } else r=await search(view,view.history.map(e=>e.code),{mode:s.mode,deadline:t+s.ms,simulations:100000});
       game.play(r.move);
-      s.stats={ms:Date.now()-t,nodes:r.simulations,rounds:r.local?.rounds??0,algorithm:r.algorithm,changed:r.changed};
+      s.stats={ms:Date.now()-t,nodes:r.simulations,depth:r.depth,rounds:r.local?.rounds??0,algorithm:r.algorithm,changed:r.changed};
     } finally { s.busy=false; }
   } else throw Error('未知操作');
   return state(s);
@@ -70,7 +79,7 @@ export const server=createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');
   if (req.method==='GET' && req.url==='/modes') {
     res.setHeader('Content-Type','application/json; charset=utf-8');
-    return res.end(JSON.stringify(modes));
+    return res.end(JSON.stringify(available));
   }
   if (req.method==='GET' && assets.has(req.url)) {
     const [file,type]=assets.get(req.url);
@@ -95,4 +104,4 @@ export const server=createServer(async(req,res)=>{
   }
 });
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)
-  server.listen(Number(process.env.PORT||8788),'127.0.0.1',()=>console.log('揭棋  http://127.0.0.1:'+server.address().port));
+  server.listen(Number(process.env.PORT||8790),'127.0.0.1',()=>console.log('揭棋  http://127.0.0.1:'+server.address().port));

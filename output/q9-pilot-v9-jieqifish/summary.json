@@ -1,0 +1,53 @@
+{
+  "engines": [
+    "v9",
+    "jieqifish"
+  ],
+  "games": 40,
+  "seed": "q9-pilot",
+  "timeMs": 100,
+  "maxMoves": 260,
+  "graceMs": 5000,
+  "wins": 1,
+  "draws": 0,
+  "losses": 39,
+  "pairs": 20,
+  "score": 0.025,
+  "approx95": [
+    0,
+    0.07399999999999998
+  ],
+  "reasons": {
+    "kill": 40
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 659,
+      "mean": 100.6176024279211,
+      "p95": 102
+    },
+    {
+      "count": 678,
+      "mean": 82.28466076696165,
+      "p95": 101
+    }
+  ],
+  "usage": [
+    {
+      "name": "v9",
+      "reports": 40,
+      "maxRSSKiB": 282444,
+      "decisions": 659,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 1,
+      "prior": 0,
+      "changed": 0
+    },
+    null
+  ]
+}

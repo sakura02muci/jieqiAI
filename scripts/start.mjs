@@ -1,3 +1,4 @@
+import {modes} from '../src/jep-ismcts.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -17,7 +18,7 @@ try {
   registry = JSON.parse(readFileSync(registryPath, 'utf8'));
 } catch {}
 const added = Array.isArray(registry.added) ? registry.added : [];
-for (const version of ['v2','v3','v4','v5d','v5','v6','v6plain','v6always','v6eval','v6mate']) {
+for (const version of modes) {
   const args = '"{root}/../../src/jep-ismcts.mjs" '+version;
   const entry = { id: 'course/'+version, name: '揭棋 AI '+version, command: '{node}', args, cwd: vendor };
   const index = added.findIndex((item) => item.id === entry.id);

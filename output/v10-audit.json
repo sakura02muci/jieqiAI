@@ -1,0 +1,50 @@
+{
+  "v6": {
+    "moves": 6272,
+    "opportunities": 30,
+    "missed": 0,
+    "checks": 595,
+    "recaptured": 284,
+    "examples": []
+  },
+  "v10": {
+    "moves": 18370,
+    "opportunities": 279,
+    "missed": 0,
+    "checks": 2428,
+    "recaptured": 1189,
+    "examples": []
+  },
+  "v8": {
+    "moves": 6295,
+    "opportunities": 80,
+    "missed": 0,
+    "checks": 832,
+    "recaptured": 298,
+    "examples": []
+  },
+  "v9": {
+    "moves": 1652,
+    "opportunities": 5,
+    "missed": 0,
+    "checks": 202,
+    "recaptured": 73,
+    "examples": []
+  },
+  "jieqifish": {
+    "moves": 2871,
+    "opportunities": 94,
+    "missed": 0,
+    "checks": 471,
+    "recaptured": 195,
+    "examples": []
+  },
+  "expert": {
+    "moves": 1269,
+    "opportunities": 33,
+    "missed": 0,
+    "checks": 191,
+    "recaptured": 74,
+    "examples": []
+  }
+}

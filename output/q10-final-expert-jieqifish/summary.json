@@ -1,0 +1,56 @@
+{
+  "engines": [
+    "expert",
+    "jieqifish"
+  ],
+  "games": 60,
+  "seed": "q10-final",
+  "timeMs": 40,
+  "maxMoves": 260,
+  "graceMs": 5000,
+  "wins": 19,
+  "draws": 2,
+  "losses": 39,
+  "pairs": 30,
+  "score": 0.3333333333333333,
+  "approx95": [
+    0.20827855606349982,
+    0.4583881106031668
+  ],
+  "reasons": {
+    "kill": 57,
+    "trap": 1,
+    "repetition": 1,
+    "adjudication": 1
+  },
+  "verified": 60,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 2557,
+      "mean": 36.919827923347675,
+      "p95": 46
+    },
+    {
+      "count": 2568,
+      "mean": 33.18107476635514,
+      "p95": 43
+    }
+  ],
+  "usage": [
+    {
+      "name": "expert",
+      "reports": 60,
+      "maxRSSKiB": 121884,
+      "decisions": 2557,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 0,
+      "prior": 0,
+      "changed": 206
+    },
+    null
+  ]
+}

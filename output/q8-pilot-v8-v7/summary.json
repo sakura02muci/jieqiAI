@@ -1,0 +1,65 @@
+{
+  "engines": [
+    "v8",
+    "v7"
+  ],
+  "games": 40,
+  "seed": "q8-pilot",
+  "timeMs": 20,
+  "maxMoves": 260,
+  "graceMs": 5000,
+  "wins": 28,
+  "draws": 1,
+  "losses": 11,
+  "pairs": 20,
+  "score": 0.7125,
+  "approx95": [
+    0.5829800868795194,
+    0.8420199131204806
+  ],
+  "reasons": {
+    "kill": 39,
+    "repetition": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1334,
+      "mean": 19.2023988005997,
+      "p95": 25
+    },
+    {
+      "count": 1326,
+      "mean": 21.04901960784314,
+      "p95": 25
+    }
+  ],
+  "usage": [
+    {
+      "name": "v8",
+      "reports": 40,
+      "maxRSSKiB": 228332,
+      "decisions": 1334,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 28,
+      "prior": 0,
+      "changed": 0
+    },
+    {
+      "name": "v7",
+      "reports": 40,
+      "maxRSSKiB": 123548,
+      "decisions": 1326,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 11,
+      "prior": 0,
+      "changed": 0
+    }
+  ]
+}

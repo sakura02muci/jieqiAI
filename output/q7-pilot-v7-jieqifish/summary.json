@@ -1,0 +1,55 @@
+{
+  "engines": [
+    "v7",
+    "jieqifish"
+  ],
+  "games": 40,
+  "seed": "q7-pilot",
+  "timeMs": 20,
+  "maxMoves": 260,
+  "graceMs": 5000,
+  "wins": 2,
+  "draws": 1,
+  "losses": 37,
+  "pairs": 20,
+  "score": 0.0625,
+  "approx95": [
+    0,
+    0.13247696989574123
+  ],
+  "reasons": {
+    "kill": 38,
+    "repetition": 1,
+    "trap": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 986,
+      "mean": 21.087221095334687,
+      "p95": 23
+    },
+    {
+      "count": 1004,
+      "mean": 16.98804780876494,
+      "p95": 23
+    }
+  ],
+  "usage": [
+    {
+      "name": "v7",
+      "reports": 40,
+      "maxRSSKiB": 101024,
+      "decisions": 986,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 1,
+      "prior": 0,
+      "changed": 0
+    },
+    null
+  ]
+}

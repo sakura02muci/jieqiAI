@@ -1,0 +1,55 @@
+{
+  "engines": [
+    "v10",
+    "jieqifish"
+  ],
+  "games": 40,
+  "seed": "q10-check",
+  "timeMs": 100,
+  "maxMoves": 260,
+  "graceMs": 5000,
+  "wins": 2,
+  "draws": 1,
+  "losses": 37,
+  "pairs": 20,
+  "score": 0.0625,
+  "approx95": [
+    0,
+    0.13247696989574123
+  ],
+  "reasons": {
+    "kill": 36,
+    "trap": 3,
+    "repetition": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1232,
+      "mean": 86.84740259740259,
+      "p95": 104
+    },
+    {
+      "count": 1250,
+      "mean": 81.4744,
+      "p95": 102
+    }
+  ],
+  "usage": [
+    {
+      "name": "v10",
+      "reports": 40,
+      "maxRSSKiB": 275892,
+      "decisions": 1232,
+      "rounds": 15429,
+      "localMoves": 695,
+      "alphaBeta": 0,
+      "immediate": 2,
+      "prior": 0,
+      "changed": 104
+    },
+    null
+  ]
+}

@@ -2,17 +2,19 @@ const $ = id => document.getElementById(id);
 const coordinate = p => 'abcdefghi'[p%9]+Math.floor(p/9);
 const color = side => side===1?'红方':'黑方';
 let game, selected=null, busy=false;
-const extraModes={v6:'v6 · 战术混合搜索',v6plain:'v6 · 关闭局部求解',v6always:'v6 · 常开局部求解',v6eval:'v6 · 估值实验',v6mate:'v6 · 一步胜实验'};
+const extraModes={v10:'v10 · 神经估值与局部 MCCFR',fish:'Jieqifish · 原版引擎',expert:'Jieqifish · 联合实验',v9:'v9 · 隐藏状态信息集搜索',v8:'v8 · 揭子期望搜索',v7:'v7 · 期望搜索实验',v6:'v6 · 战术混合搜索',v6plain:'v6 · 关闭局部求解',v6always:'v6 · 常开局部求解',v6eval:'v6 · 估值实验',v6mate:'v6 · 一步胜实验'};
 const versions=await fetch('/modes').then(r=>r.ok?r.json():[]).catch(()=>[]);
 for(const [mode,label] of Object.entries(extraModes).reverse()){
   if(versions.includes(mode)) $('mode').prepend(new Option(label,mode));
 }
-if(versions.includes('v6')) $('mode').value='v6';
+if(versions.includes('v10')) $('mode').value='v10';else if(versions.includes('v6')) $('mode').value='v6';
 
 function describe(stats) {
   if (!stats) return '暗子首次移动后揭晓，棋背小字提示首步走法。';
   if (stats.algorithm==='immediate') return '发现一步取胜的走法';
   if (stats.algorithm==='prior') return '按战术评估选着';
+  if(['expert','fish'].includes(stats.algorithm)) return 'Jieqifish · 深度 '+stats.depth+(stats.changed?' · 联合调整':'');
+  if(['belief','focus','chance','ismcts-puct'].includes(stats.algorithm)) return '深度 '+stats.depth+' · '+stats.nodes.toLocaleString()+' 次搜索'+(stats.rounds?' · 局部 '+stats.rounds+' 轮':'');
   const method=stats.algorithm==='alpha-beta'?'明子搜索':stats.algorithm==='ismcts'?'信息集搜索':'搜索';
   return method+'计数 '+stats.nodes.toLocaleString()+
     (stats.rounds?' · 局部迭代 '+stats.rounds+' 轮'+(stats.changed?'，已调整首选着':''):'');

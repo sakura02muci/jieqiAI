@@ -1,0 +1,54 @@
+{
+  "engines": [
+    "v8",
+    "jieqifish"
+  ],
+  "games": 40,
+  "seed": "q8-pilot",
+  "timeMs": 20,
+  "maxMoves": 260,
+  "graceMs": 5000,
+  "wins": 1,
+  "draws": 1,
+  "losses": 38,
+  "pairs": 20,
+  "score": 0.0375,
+  "approx95": [
+    0,
+    0.09111792218043673
+  ],
+  "reasons": {
+    "kill": 39,
+    "repetition": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1199,
+      "mean": 19.99249374478732,
+      "p95": 24
+    },
+    {
+      "count": 1218,
+      "mean": 16.45648604269294,
+      "p95": 22
+    }
+  ],
+  "usage": [
+    {
+      "name": "v8",
+      "reports": 40,
+      "maxRSSKiB": 165876,
+      "decisions": 1199,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 1,
+      "prior": 0,
+      "changed": 0
+    },
+    null
+  ]
+}

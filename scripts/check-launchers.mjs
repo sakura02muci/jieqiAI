@@ -1,3 +1,4 @@
+import {modes} from '../src/jep-ismcts.mjs';
 import {spawn} from 'node:child_process';
 import {EngineRegistry} from '../vendor/jieqi/shared/server/engines.js';
 import assert from 'node:assert/strict';
@@ -12,11 +13,11 @@ for (const [mode,port] of [['gui',7700],['arena',7701]]) {
     }
     assert.ok(ready);
     const registry=new EngineRegistry();
-    for(const version of ['v2','v3','v4','v5d','v5','v6','v6plain','v6always','v6eval','v6mate']) {
+    for(const version of modes) {
       const info=await registry.hello('course/'+version);
       assert.equal(info.version,version);
     }
-    console.log(mode,'ready with ten engines');
+    console.log(mode,'ready with',modes.length,'engines');
   } finally {
     child.kill();
   }

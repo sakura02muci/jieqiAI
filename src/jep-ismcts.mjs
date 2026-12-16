@@ -16,7 +16,12 @@ export const ENGINE = 'jieqi-ismcts';
 import { pathToFileURL } from 'node:url';
 import { solveLocal } from './regret.mjs';
 import { immediate, rootPlan, gate, tacticalValue, tacticalOrder } from './tactics.mjs';
-export const modes = ['v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
+import {chanceSearch} from './chance.mjs';
+import {Expert} from './expert.mjs';
+import {neural} from './neural.mjs';
+import {focusSearch,prior} from './focus.mjs';
+import {searchV9} from './ismcts-v9.mjs';
+export const modes = ['v10','v9','v8','v8flat','v7','v7lite','v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
 const VALUE = [0, 0, 230, 230, 420, 900, 450, 100, 0];
 
 function rngFor(seed) {
@@ -84,6 +89,18 @@ export function determinize(base, observedMoves, seed) {
 /** Information key contains only the acting player's observed move history. */
 export function informationKey(game, side) {
   return `${side}|${game.history.map((entry) => game.codeFor(entry, sideName(side))).join(',')}`;
+}
+
+// For a sampled game the arbiter pool has already dropped both sides'
+// captures. Restore the hidden identities for the owner of each lost piece.
+export function actorPosition(game,side) {
+  if(!game.position.layout) throw Error('sampled position required');
+  const pos=game.position.clone();
+  pos.layout=null;
+  if(!game.rules.modifiers.has('open-capture')) {
+    for(const e of game.history) if(e.side===-side && e.captured>0) pos.pools[side===RED?0:1][e.captured]++;
+  }
+  return pos;
 }
 
 function evaluate(position) {
@@ -186,8 +203,40 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
   const side=base.turn;
   const start=Date.now();
   const stop=()=>shouldStop() || Date.now()>=deadline;
+  if(mode==='v9') return searchV9(base,observedMoves,{stop,limit:simulations,maxPlies,seed,determinize,viewOf,informationKey});
+  if(mode.startsWith('v8')) return focusSearch(base,{mode,stop,limit:simulations,maxPlies});
+  if(mode.startsWith('v7')) return chanceSearch(base,{mode,stop,limit:simulations,maxPlies});
   const rng=rngFor(seed);
   const sample=()=>determinize(base,observedMoves,rng.nextUint32());
+  if(mode==='v10') {
+    const hidden=base.position.board.includes(DARK)||base.position.board.includes(-DARK);
+    if(!hidden) return chanceSearch(base,{mode,stop,limit:simulations,maxPlies});
+    const cut=start+0.82*(deadline-start);
+    const plan=await focusSearch(base,{mode,stop:()=>stop()||Date.now()>=cut,
+      limit:Math.max(1,Math.floor(simulations*0.82)),maxPlies});
+    if(plan.root.length<2 || stop() || plan.root[0].merit-plan.root[1].merit>0.16
+       || Math.abs(plan.score)>0.98) return plan;
+    const rows=plan.root.slice(0,3).filter(r=>r.merit>=plan.root[0].merit-0.16);
+    const actions=rows.map(r=>r.move);
+    if(actions.length<2) return plan;
+    // Recheck close decisions using two independent deals per regret update.
+    // We recover the leaf actor's own pool by restoring their unknown losses.
+    const local=await solveLocal({method:'E',actions,sample,play:after,
+      replies:g=>{
+        const moves=g.legalMoves(), mate=immediate(g.position,moves);
+        return mate!==null?[decisionCode(mate)]:prior(g.position,moves).slice(0,3).map(r=>decisionCode(r.m));
+      },
+      key:g=>informationKey(g,g.turn),
+      payoff:g=>g.result?side*resultValue(g):side*g.turn*neural(actorPosition(g,g.turn)),
+      stop,iterations:Math.max(0,Math.floor((simulations-plan.simulations)/2))});
+    let pick=0;
+    if(local.rounds>=4) {
+      const merit=rows.map((r,i)=>r.merit+0.085*local.policy[i]);
+      pick=merit.indexOf(Math.max(...merit));
+    }
+    return {...plan,algorithm:'belief',local,changed:pick!==0,move:rows[pick].move,score:rows[pick].value,
+      simulations:plan.simulations+2*local.rounds};
+  }
   const v6=mode.startsWith('v6');
   const enhanced=v6 && mode!=='v6mate';
   const planRoot=enhanced && mode!=='v6eval';
@@ -287,9 +336,12 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
     simulations:done+2*(local?.rounds??0),informationSets:tree.size,root:ranked,local};
 }
 
-function protocol(mode='v5') {
-  if (!modes.includes(mode)) throw new Error('invalid engine version');
-  const state = { start: null, moves: [], rules: 'jieqi', view: 'public', options: { simulations: 1500, max_plies: 8 }, searching: null };
+async function protocol(mode='v10') {
+  const expert=mode==='expert'?new Expert():null;
+  if(expert) await expert.open();
+  if (!expert && !modes.includes(mode)) throw new Error('invalid engine version');
+  const defaultNodes=/^v(7|8|9|10)/.test(mode)?100000:1500;
+  const state = { start: null, moves: [], rules: 'jieqi', view: 'public', options: { simulations: defaultNodes, max_plies: 8 }, searching: null };
   const send = (message) => stdout.write(JSON.stringify(message) + '\n');
   const fail = (code, message) => send({ type: 'error', code, message });
   const stats={decisions:0,localMoves:0,rounds:0,alphaBeta:0,immediate:0,prior:0,changed:0};
@@ -299,7 +351,7 @@ function protocol(mode='v5') {
         rules: ['jieqi', 'jieqi+open-capture', 'jieqi+confined', 'jieqi+open-capture+confined', 'jieqi+confined+open-capture'],
         views: ['red', 'black', 'public'], features: ['line'],
         options: [
-          { name: 'simulations', kind: 'integer', default: 1500, min: 1, max: 1000000 },
+          { name: 'simulations', kind: 'integer', default: defaultNodes, min: 1, max: 1000000 },
           { name: 'max_plies', kind: 'integer', default: 8, min: 4, max: 120 },
         ] });
     },
@@ -359,7 +411,7 @@ function protocol(mode='v5') {
       const maxPlies = limits.depth
         ? Math.min(state.options.max_plies, Math.max(4, limits.depth * 2)) : state.options.max_plies;
       const started = Date.now();
-      search(base, state.moves, { mode, simulations, maxPlies, deadline, shouldStop: () => token.stop })
+      (expert?expert.think(base,timeMs,limits):search(base, state.moves, { mode, simulations, maxPlies, deadline, shouldStop: () => token.stop }))
         .then((result) => {
           state.searching = null;
           if (!result) return send({ type: 'resign', ...(id === undefined ? {} : { id }) });
@@ -391,9 +443,10 @@ function protocol(mode='v5') {
         JSON.stringify({mode,rssKiB:process.resourceUsage().maxRSS,...stats})+'\n');
     },
     offer() { send({ type: 'reply', kind: 'draw', accept: false }); },
-    quit() { process.exit(0); },
+    quit() { expert?.engine.send({type:'quit'}); process.exit(0); },
   };
   const input = createInterface({ input: stdin });
+  input.on('close',()=>expert?.close());
   input.on('line', (line) => {
     try {
       const message = JSON.parse(line);
@@ -407,4 +460,4 @@ function protocol(mode='v5') {
   });
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) protocol(process.argv[2]);
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await protocol(process.argv[2]);
