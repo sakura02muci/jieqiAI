@@ -1,5 +1,7 @@
 # 揭棋 AI
 
+[v15 搜索预算与独立复核](output/v15研究报告.md) · [442 题主验证](output/fish15-validation/analysis.json) · [590 题新布局复核](output/fish15-replication/analysis.json)。目前未确认棋力提升，默认版本不变。
+
 [v14 对手视角、节点分配与整局计时研究](output/v14研究报告.md) · [复核数据](output/fish14-validation/analysis.json) · [120 局实战](output/fish14-clock/summary.json)
 
 [私有信息研究计划](docs/plans/2026-12-17-fish-belief.md) · [v11–v13 实验、结论与复现](output/fish11研究报告.md) · [Rust 研究引擎](research/fish/src/main.rs)。研究分支依赖公开 Jieqifish，网页继续使用独立版 v10。

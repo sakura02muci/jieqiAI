@@ -1,0 +1,13 @@
+{
+  "source": "output/fish15-replica",
+  "games": 160,
+  "seed": "fish15-replica",
+  "pairs": 80,
+  "priorLayouts": 260,
+  "counts": {
+    "dark": 295,
+    "other": 51,
+    "quiet": 244
+  },
+  "timeout": []
+}
