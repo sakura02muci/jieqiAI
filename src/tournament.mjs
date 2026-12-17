@@ -27,7 +27,7 @@ const nets = {
 };
 function engine(name) {
   let spec;
-  const variant=['fish-off','fish-sham','fish-v11'].includes(name);
+  const variant=['fish-off','fish-sham','fish-v11','fish-v14'].includes(name);
   const base=variant?'jieqifish':name;
   if (modes.includes(name)||name==='expert') spec={command:process.execPath,args:[resolve(root,'src/jep-ismcts.mjs'),name],cwd:root,env:{...process.env,JIEQI_STATS:resolve(dir,'usage-'+name+'.jsonl')}};
   else if (name==='baseline') spec={command:process.execPath,args:[resolve(vendor,'standard/reference/engine/baseline.js')],cwd:vendor};
@@ -36,15 +36,19 @@ function engine(name) {
     if (createHash('sha256').update(readFileSync(model)).digest('hex')!==digest) throw new Error('invalid model');
     const command=resolve(root,'external',(variant?'fish-belief':name)+(process.platform==='win32'?'.exe':''));
     if(!existsSync(command)) throw new Error('missing '+command);
-    spec={command,args:[],cwd:resolve(root,'external'),env:{...process.env,JIEQI_NET:model,...(variant?{BELIEF_MODE:name.slice(5),BELIEF_TRACE:resolve(dir,name+'.jsonl')}:{})}};
+    spec={command,args:[],cwd:resolve(root,'external'),env:{...process.env,JIEQI_NET:model,...(variant?{BELIEF_MODE:name.slice(5),...(name==='fish-off'?{}:{BELIEF_TRACE:resolve(dir,name+'.jsonl')})}:{})}};
   } else throw new Error('unknown engine '+name);
   return {name,id:name,spec,options:Object.hasOwn(nets,base)?{threads:1,move_overhead_ms:2,hash_mb:32}:{}};
 }
+const limits=args.includes('--clock')?{kind:'clock',baseMs:+opt('clock',1000),incMs:+opt('inc',0)}:{kind:'time',timeMs};
+if(limits.kind==='clock'&&(!Number.isSafeInteger(limits.baseMs)||limits.baseMs<100||limits.baseMs>36000000||
+    !Number.isSafeInteger(limits.incMs)||limits.incMs<0||limits.incMs>3600000||args.includes('--time')))
+  throw Error('use --clock <base ms> --inc <increment ms> without --time');
 const engines=[engine(opt('a','v5')),engine(opt('b','v2'))];
 if(existsSync(dir)) throw new Error('choose a new output directory');
 mkdirSync(dir,{recursive:true});
 const match=new Match({engines,games,concurrency,graceMs,openings:'paired',seed,rules:'jieqi',
-  limits:{kind:'time',timeMs},maxMoves},{dir,id});
+  limits,maxMoves},{dir,id});
 const timing={A:[],B:[]};
 match.on('move',({move})=>timing[move.engine].push(move.timeMs));
 await match.start();
@@ -54,7 +58,7 @@ for (const g of r) pairs.set(g.pair,(pairs.get(g.pair)??0)+g.scoreA/2);
 const scores=[...pairs.values()],n=scores.length;
 const mean=scores.reduce((a,b)=>a+b,0)/n;
 const se=Math.sqrt(scores.reduce((a,b)=>a+(b-mean)**2,0)/(n*(n-1)));
-const summary={engines:engines.map(e=>e.name),games:r.length,seed,timeMs,maxMoves,graceMs,
+const summary={engines:engines.map(e=>e.name),games:r.length,seed,...(limits.kind==='clock'?{clock:limits}:{timeMs}),maxMoves,graceMs,
   wins:r.filter(g=>g.winner==='A').length,draws:r.filter(g=>!g.winner).length,losses:r.filter(g=>g.winner==='B').length,
   pairs:n,score:mean,approx95:n>=20?[Math.max(0,mean-1.96*se),Math.min(1,mean+1.96*se)]:null,
   reasons:r.reduce((a,g)=>{a[g.reason]=(a[g.reason]??0)+1;return a},{}),
@@ -68,10 +72,16 @@ summary.usage=engines.map(({name})=>{
     ...Object.fromEntries(['decisions','rounds','localMoves','alphaBeta','immediate','prior','changed'].map(k=>[k,rows.reduce((a,r)=>a+r[k],0)]))};
 });
 for (const [index,{name}] of engines.entries()) {
+  if(name==='fish-off') continue;
   const file=resolve(dir,name+'.jsonl');
   if (!existsSync(file)) continue;
   const rows=readFileSync(file,'utf8').trim().split('\n').map(x=>JSON.parse(x));
   if(rows.length!==summary.timing[index].count) throw Error('incomplete trace');
+  if(name==='fish-v14'){
+    (summary.belief??={})[name]={moves:rows.length,eligible:rows.filter(r=>r.eligible).length,
+      stop:rows.filter(r=>r.stop===true).length,extend:rows.filter(r=>r.stop===false).length};
+    continue;
+  }
   const complete=rows.filter(r=>r.complete);
   (summary.belief??={})[name]={moves:rows.length,eligible:rows.filter(r=>r.eligible).length,
     attempted:rows.filter(r=>r.attempted).length,complete:complete.length,

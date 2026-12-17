@@ -1,0 +1,46 @@
+{
+  "engines": [
+    "fish-off",
+    "jieqifish"
+  ],
+  "games": 120,
+  "seed": "fish14-budget",
+  "timeMs": 40,
+  "maxMoves": 260,
+  "graceMs": 100,
+  "wins": 58,
+  "draws": 8,
+  "losses": 54,
+  "pairs": 60,
+  "score": 0.5166666666666667,
+  "approx95": [
+    0.4519592125834162,
+    0.5813741207499172
+  ],
+  "reasons": {
+    "kill": 104,
+    "trap": 5,
+    "repetition": 7,
+    "time": 3,
+    "adjudication": 1
+  },
+  "verified": 120,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 5713,
+      "mean": 32.417468930509365,
+      "p95": 41
+    },
+    {
+      "count": 5713,
+      "mean": 32.40504113425521,
+      "p95": 41
+    }
+  ],
+  "usage": [
+    null,
+    null
+  ]
+}

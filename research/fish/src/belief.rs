@@ -39,6 +39,10 @@ fn draw(pool: &mut Pool, rng: &mut Rng) -> PieceType {
 // Undo ALL earlier private disclosures to the mover when modelling the opponent.
 // Their knowledge of our past losses is latent. Sample once after public reveals.
 fn opponent(g: &Game, after: &Pos) -> Pos {
+    sampled_opponent(g, after, 0)
+}
+
+pub(super) fn sampled_opponent(g: &Game, after: &Pos, sample: u64) -> Pos {
     let them = after.turn();
     let us = them.opponent();
     let mut pools = after.pools();
@@ -49,7 +53,7 @@ fn opponent(g: &Game, after: &Pos) -> Pos {
             pools[them.index()].add(id);
         }
     }
-    let mut rng = Rng::new(after.board().key());
+    let mut rng = Rng::new(after.board().key() ^ jieqi_engine_kit::rng::mix64(sample));
     while pools[us.index()].size() > after.dark_count(us) {
         draw(&mut pools[us.index()], &mut rng);
     }
@@ -89,7 +93,7 @@ pub struct Local<'a> {
 impl Local<'_> {
     // EV for the mover. Average the moving piece's public reveal. Stop at
     // the horizon without any further private disclosure, identical in both arms.
-    fn score(&mut self, p: &Pos, mv: Move) -> Option<f64> {
+    pub(super) fn score(&mut self, p: &Pos, mv: Move) -> Option<f64> {
         if self.deadline.is_some_and(|d| Instant::now() >= d) {
             return None;
         }

@@ -1,4 +1,5 @@
 mod belief;
+mod response;
 
 use belief::Local;
 use jieqi_core::Move;
@@ -67,6 +68,43 @@ impl Engine for Experiment {
             return self.base.search(root, limits, report);
         }
         let start = Instant::now();
+        if self.mode == "v14" {
+            // Only bank time where it carries over. Fixed-time and fixed-node
+            // requests keep the unmodified upstream policy.
+            let soft = limits.soft_ms.unwrap_or(0);
+            let eligible = !limits.fixed_time
+                && soft >= 6
+                && !limits.infinite
+                && limits.candidates == 0
+                && root
+                    .game
+                    .unwrap()
+                    .moves()
+                    .last()
+                    .is_some_and(|m| m.code.disclosure.is_some());
+            if eligible {
+                limits.soft_ms = Some((soft * 17 / 10).min(limits.hard_ms.unwrap_or(soft)));
+            }
+            let mut gate = response::Gate::default();
+            let control = self.base.control();
+            let mut depth = 0;
+            let best = self.base.search(root, limits, &mut |r| {
+                depth = r.depth;
+                if eligible
+                    && let Some(&mv) = r.line.first()
+                    && gate.observe(r.time_ms, soft / 3, mv)
+                {
+                    control.stop();
+                }
+                report(r)
+            })?;
+            if let Some(f) = &mut self.trace {
+                let row = json!({"eligible":eligible,"stop":gate.decision,"depth":depth,"us":start.elapsed().as_micros()});
+                f.write_all(format!("{row}\n").as_bytes())
+                    .expect("write v14 trace");
+            }
+            return Some(best);
+        }
         let probe = self.mode == "probe";
         let p = root.position;
         let hard = limits.hard_ms.unwrap_or_default();
@@ -140,7 +178,8 @@ impl Engine for Experiment {
             let row = json!({"eligible":eligible,"attempted":attempted,"complete":complete,"close":close,
                 "gain":bonuses,"gap":gap,"depth":depth,"base":best.0.to_string(),
                 "pick":pick.0.to_string(),"us":start.elapsed().as_micros(),"cases":local.cases});
-            f.write_all(format!("{row}\n").as_bytes()).expect("write research trace");
+            f.write_all(format!("{row}\n").as_bytes())
+                .expect("write research trace");
         }
         Some(pick)
     }
@@ -148,7 +187,7 @@ impl Engine for Experiment {
 
 fn main() -> Result<(), String> {
     let mode = env::var("BELIEF_MODE").unwrap_or("off".into());
-    if !matches!(mode.as_str(), "off" | "sham" | "v11" | "probe") {
+    if !matches!(mode.as_str(), "off" | "sham" | "v11" | "probe" | "v14") {
         return Err("bad mode".into());
     }
     let net = Arc::new(
@@ -157,6 +196,9 @@ fn main() -> Result<(), String> {
     );
     if net.id() != "91958c17" {
         return Err("expected gen 172".into());
+    }
+    if let Some(command) = env::args().nth(1) {
+        return response::batch(&command, net);
     }
     let trace = env::var_os("BELIEF_TRACE").map(|path| {
         OpenOptions::new()

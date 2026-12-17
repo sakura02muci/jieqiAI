@@ -1,0 +1,57 @@
+{
+  "engines": [
+    "fish-v14",
+    "jieqifish"
+  ],
+  "games": 120,
+  "seed": "fish14-clock",
+  "clock": {
+    "kind": "clock",
+    "baseMs": 1000,
+    "incMs": 12
+  },
+  "maxMoves": 260,
+  "graceMs": 300,
+  "wins": 60,
+  "draws": 2,
+  "losses": 58,
+  "pairs": 60,
+  "score": 0.5083333333333333,
+  "approx95": [
+    0.42518518882024225,
+    0.5914814778464244
+  ],
+  "reasons": {
+    "kill": 112,
+    "trap": 6,
+    "adjudication": 1,
+    "repetition": 1
+  },
+  "verified": 120,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 5366,
+      "mean": 27.74524785687663,
+      "p95": 75
+    },
+    {
+      "count": 5366,
+      "mean": 27.774506149832277,
+      "p95": 73
+    }
+  ],
+  "usage": [
+    null,
+    null
+  ],
+  "belief": {
+    "fish-v14": {
+      "moves": 5366,
+      "eligible": 193,
+      "stop": 134,
+      "extend": 54
+    }
+  }
+}

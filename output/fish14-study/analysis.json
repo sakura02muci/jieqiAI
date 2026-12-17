@@ -1,0 +1,158 @@
+{
+  "positions": 249,
+  "layouts": 40,
+  "red": 119,
+  "accuracy": {
+    "n": 249,
+    "baseStatic": 104,
+    "based1": 134,
+    "based3": 138,
+    "basefixed": 151,
+    "oppStatic": 100,
+    "oppd1": 141,
+    "oppd3": 151,
+    "oppfixed": 154,
+    "vote": 153,
+    "player": 155,
+    "deep": 181
+  },
+  "unique": {
+    "n": 235,
+    "baseStatic": 95,
+    "based1": 124,
+    "based3": 129,
+    "basefixed": 141,
+    "oppStatic": 93,
+    "oppd1": 131,
+    "oppd3": 139,
+    "oppfixed": 144,
+    "vote": 143,
+    "player": 146,
+    "deep": 173
+  },
+  "unknown": {
+    "n": 128,
+    "baseStatic": 48,
+    "based1": 69,
+    "based3": 75,
+    "basefixed": 81,
+    "oppStatic": 47,
+    "oppd1": 72,
+    "oppd3": 83,
+    "oppfixed": 80,
+    "vote": 79,
+    "player": 81,
+    "deep": 93
+  },
+  "forced": 13,
+  "nodes": {
+    "d1": 150.01606425702812,
+    "d3": 1977.44578313253,
+    "fixed": 7923.839357429719,
+    "vote": 31676.87951807229
+  },
+  "effects": {
+    "viewD3": {
+      "estimate": 0.05220883534136546,
+      "approx95": [
+        -0.004672897196261682,
+        0.11160714285714286
+      ],
+      "draws": 10000,
+      "gain": 29,
+      "loss": 16
+    },
+    "depthOpp": {
+      "estimate": 0.040160642570281124,
+      "approx95": [
+        -0.012345679012345678,
+        0.09293680297397769
+      ],
+      "draws": 10000,
+      "gain": 39,
+      "loss": 29
+    },
+    "depthBase": {
+      "estimate": 0.01606425702811245,
+      "approx95": [
+        -0.05952380952380952,
+        0.09166666666666666
+      ],
+      "draws": 10000,
+      "gain": 37,
+      "loss": 33
+    },
+    "viewFixed": {
+      "estimate": 0.012048192771084338,
+      "approx95": [
+        -0.055793991416309016,
+        0.07755102040816327
+      ],
+      "draws": 10000,
+      "gain": 29,
+      "loss": 26
+    },
+    "voting": {
+      "estimate": -0.004016064257028112,
+      "approx95": [
+        -0.026217228464419477,
+        0.0149812734082397
+      ],
+      "draws": 10000,
+      "gain": 2,
+      "loss": 3
+    },
+    "searchVsStatic": {
+      "estimate": 0.21686746987951808,
+      "approx95": [
+        0.13553113553113552,
+        0.2987551867219917
+      ],
+      "draws": 10000,
+      "gain": 77,
+      "loss": 23
+    }
+  },
+  "stability": {
+    "all": {
+      "n": 249,
+      "differ": 94,
+      "rate": 0.37751004016064255,
+      "previousSupported": 150,
+      "otherAvailable": 48,
+      "otherSupported": 15
+    },
+    "stable": {
+      "n": 192,
+      "differ": 61,
+      "rate": 0.3177083333333333,
+      "previousSupported": 131,
+      "otherAvailable": 1,
+      "otherSupported": 0
+    },
+    "unstable": {
+      "n": 57,
+      "differ": 33,
+      "rate": 0.5789473684210527,
+      "previousSupported": 19,
+      "otherAvailable": 47,
+      "otherSupported": 15
+    },
+    "insufficient": {
+      "n": 0,
+      "differ": 0,
+      "rate": null,
+      "previousSupported": 0,
+      "otherAvailable": 0,
+      "otherSupported": 0
+    },
+    "gap": {
+      "estimate": 0.26123903508771934,
+      "approx95": [
+        0.13780663780663777,
+        0.3972774869109948
+      ],
+      "draws": 10000
+    }
+  }
+}
