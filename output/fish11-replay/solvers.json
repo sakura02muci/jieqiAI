@@ -1,0 +1,33 @@
+{
+  "cases": 46,
+  "seeds": 8,
+  "results": [
+    {
+      "iterations": 8,
+      "meanLossC": 0.009879938304979803,
+      "meanLossE": 0.029366294895410143,
+      "betterE": 92,
+      "betterC": 276,
+      "meanMsC": 0.19592499999999924,
+      "meanMsE": 0.4779230978260866
+    },
+    {
+      "iterations": 32,
+      "meanLossC": 0.004847546647887677,
+      "meanLossE": 0.020353453196222362,
+      "betterE": 64,
+      "betterC": 304,
+      "meanMsC": 0.5806804347826092,
+      "meanMsE": 1.800388858695652
+    },
+    {
+      "iterations": 128,
+      "meanLossC": 0.0018728899298966605,
+      "meanLossE": 0.016372035713331474,
+      "betterE": 40,
+      "betterC": 328,
+      "meanMsC": 2.0969336956521794,
+      "meanMsE": 7.20680679347826
+    }
+  ]
+}

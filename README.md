@@ -1,5 +1,7 @@
 # 揭棋 AI
 
+[私有信息研究计划](docs/plans/2026-12-17-fish-belief.md) · [v11–v13 实验、结论与复现](output/fish11研究报告.md) · [Rust 研究引擎](research/fish/src/main.rs)。研究分支依赖公开 Jieqifish，网页继续使用独立版 v10。
+
 [v10 发布与实测](output/v10评测.md) · [v7–v9 训练记录](output/v9实验记录.md) · [v6 棋力与消融实验](output/v6评测.md) · [战术估值与筛选](src/tactics.mjs) · [v5 全盘评测与 v0 对照](output/全盘评测.md) · [搜索引擎](src/jep-ismcts.mjs) · [局部遗憾匹配](src/regret.mjs) · [网页服务](src/server.mjs)
 
 ## 本地对弈

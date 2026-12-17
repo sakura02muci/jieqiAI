@@ -1,0 +1,55 @@
+{
+  "engines": [
+    "fish-v11",
+    "jieqifish"
+  ],
+  "games": 40,
+  "seed": "fish11-pilot",
+  "timeMs": 40,
+  "maxMoves": 260,
+  "graceMs": 100,
+  "wins": 19,
+  "draws": 1,
+  "losses": 20,
+  "pairs": 20,
+  "score": 0.4875,
+  "approx95": [
+    0.384012205143744,
+    0.590987794856256
+  ],
+  "reasons": {
+    "kill": 37,
+    "trap": 2,
+    "repetition": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1697,
+      "mean": 31.514437242192102,
+      "p95": 40
+    },
+    {
+      "count": 1697,
+      "mean": 31.85916322922805,
+      "p95": 40
+    }
+  ],
+  "usage": [
+    null,
+    null
+  ],
+  "belief": {
+    "fish-v11": {
+      "moves": 1697,
+      "eligible": 745,
+      "attempted": 62,
+      "complete": 40,
+      "positive": 5,
+      "maxGain": 0.01218784824348318,
+      "changed": 0
+    }
+  }
+}

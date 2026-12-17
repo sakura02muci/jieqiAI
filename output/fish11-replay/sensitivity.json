@@ -1,0 +1,287 @@
+{
+  "summary": {
+    "twoReplies": 46,
+    "positive": 28,
+    "meanGain": 0.0008940478646114445,
+    "sensitive": 10,
+    "meanReplySensitivity": 0.022708210538496094
+  },
+  "pairs": [
+    {
+      "i": 1,
+      "capture": "h7h0",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 2,
+      "capture": "e4e6",
+      "gain": 0,
+      "replySensitivity": 0.20957738299358575
+    },
+    {
+      "i": 7,
+      "capture": "g4h2",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 12,
+      "capture": "a9c9",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 17,
+      "capture": "h7h0",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 19,
+      "capture": "h3h2",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 27,
+      "capture": "i9i0",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 30,
+      "capture": "a0a9",
+      "gain": 0.0003102075024591644,
+      "replySensitivity": 0.002135110382831401
+    },
+    {
+      "i": 34,
+      "capture": "g4i6",
+      "gain": 0.009566644588565376,
+      "replySensitivity": 0
+    },
+    {
+      "i": 43,
+      "capture": "h7h0",
+      "gain": 0.0015913670352674103,
+      "replySensitivity": 0
+    },
+    {
+      "i": 49,
+      "capture": "b7b2",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 52,
+      "capture": "b2b9",
+      "gain": 0.00016393126033564798,
+      "replySensitivity": 0
+    },
+    {
+      "i": 56,
+      "capture": "d7b7",
+      "gain": 0.00004061146018474737,
+      "replySensitivity": 0.08302890811384267
+    },
+    {
+      "i": 61,
+      "capture": "b7b0",
+      "gain": 0.0014654587810440933,
+      "replySensitivity": 0
+    },
+    {
+      "i": 67,
+      "capture": "b2b9",
+      "gain": 0.0003090989651722831,
+      "replySensitivity": 0
+    },
+    {
+      "i": 73,
+      "capture": "b2b9",
+      "gain": 0.00007633150992458759,
+      "replySensitivity": 0.07689952641893405
+    },
+    {
+      "i": 86,
+      "capture": "i9i0",
+      "gain": 0.00008815323066285741,
+      "replySensitivity": 0.002598576707909823
+    },
+    {
+      "i": 90,
+      "capture": "c4b2",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 91,
+      "capture": "g9d9",
+      "gain": 0.0012511809459879175,
+      "replySensitivity": 0
+    },
+    {
+      "i": 96,
+      "capture": "c4b2",
+      "gain": 0.005168153694502187,
+      "replySensitivity": 0
+    },
+    {
+      "i": 101,
+      "capture": "b2b7",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 128,
+      "capture": "b7b0",
+      "gain": 0.002819693330692985,
+      "replySensitivity": 0
+    },
+    {
+      "i": 140,
+      "capture": "a0a9",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 140,
+      "capture": "b2b7",
+      "gain": 0.000507732768229463,
+      "replySensitivity": 0
+    },
+    {
+      "i": 141,
+      "capture": "b2c3",
+      "gain": 0,
+      "replySensitivity": 0.005882726797728166
+    },
+    {
+      "i": 142,
+      "capture": "a9b9",
+      "gain": 0.0018189546660655753,
+      "replySensitivity": 0
+    },
+    {
+      "i": 163,
+      "capture": "h2h9",
+      "gain": 0.00017298311323243887,
+      "replySensitivity": 0
+    },
+    {
+      "i": 192,
+      "capture": "a3b2",
+      "gain": 0.00001692988294799136,
+      "replySensitivity": 0
+    },
+    {
+      "i": 194,
+      "capture": "b2b9",
+      "gain": 0.0015282025244660602,
+      "replySensitivity": 0
+    },
+    {
+      "i": 209,
+      "capture": "h2h9",
+      "gain": 0.0003681347546271585,
+      "replySensitivity": 0.03210520350298263
+    },
+    {
+      "i": 210,
+      "capture": "b7b2",
+      "gain": 0.000926196932747203,
+      "replySensitivity": 0
+    },
+    {
+      "i": 212,
+      "capture": "c5c3",
+      "gain": 0.0005170322445179343,
+      "replySensitivity": 0
+    },
+    {
+      "i": 217,
+      "capture": "b2b9",
+      "gain": 0.0012063381731429734,
+      "replySensitivity": 0
+    },
+    {
+      "i": 225,
+      "capture": "c5c3",
+      "gain": 0.00016223294964823332,
+      "replySensitivity": 0
+    },
+    {
+      "i": 232,
+      "capture": "b6b7",
+      "gain": 0,
+      "replySensitivity": 0.4668621962230255
+    },
+    {
+      "i": 237,
+      "capture": "h7h0",
+      "gain": 0.000041682616238269965,
+      "replySensitivity": 0
+    },
+    {
+      "i": 239,
+      "capture": "h7h0",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 252,
+      "capture": "b7b2",
+      "gain": 0.0025830019162653706,
+      "replySensitivity": 0
+    },
+    {
+      "i": 254,
+      "capture": "e5e3",
+      "gain": 0.0004941233251454236,
+      "replySensitivity": 0.11230035638639968
+    },
+    {
+      "i": 256,
+      "capture": "i4i9",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 265,
+      "capture": "g3e3",
+      "gain": 0.0049153242610591175,
+      "replySensitivity": 0.053187697243580745
+    },
+    {
+      "i": 266,
+      "capture": "b2b9",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 272,
+      "capture": "i4i9",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 273,
+      "capture": "b7b0",
+      "gain": 0,
+      "replySensitivity": 0
+    },
+    {
+      "i": 275,
+      "capture": "d7d0",
+      "gain": 0.0030155027089782127,
+      "replySensitivity": 0
+    },
+    {
+      "i": 278,
+      "capture": "c2c9",
+      "gain": 9.966300157667309e-7,
+      "replySensitivity": 0
+    }
+  ]
+}

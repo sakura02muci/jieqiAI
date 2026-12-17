@@ -1,0 +1,7406 @@
+{
+  "summary": {
+    "source": "output/q10-check-v10-jieqifish/games.jgrl",
+    "nodes": 8000,
+    "disagreements": 42,
+    "deepNodes": 80000,
+    "supportsBase": 23,
+    "supportsProbe": 11,
+    "close": 19,
+    "closePositive": 8,
+    "matched": 293,
+    "red": 151,
+    "private": 162,
+    "hidden": 170,
+    "eligible": 183,
+    "attempts": 47,
+    "captures": 49,
+    "positive": 24,
+    "changed": 0,
+    "meanGain": 0.0007408045311259524,
+    "maxGain": 0.009566644588565387,
+    "example": {
+      "round": "5",
+      "ply": 16,
+      "view": "red",
+      "capture": "g4i6",
+      "reveal": null,
+      "reply": "h9g7",
+      "public": "H",
+      "gain": 0.012985802450147521,
+      "decisions": [
+        [
+          "A",
+          0.1111111111111111,
+          "a4c6"
+        ],
+        [
+          "H",
+          0.1111111111111111,
+          "a4c6"
+        ],
+        [
+          "R",
+          0.2222222222222222,
+          "g2g5"
+        ],
+        [
+          "C",
+          0.1111111111111111,
+          "a4c6"
+        ],
+        [
+          "S",
+          0.4444444444444444,
+          "a4c6"
+        ]
+      ]
+    }
+  },
+  "checks": [
+    {
+      "deep": null,
+      "round": "1",
+      "ply": 6,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a6a7",
+        "score": {
+          "ev": 0.4323
+        },
+        "depth": 2,
+        "nodes": 722
+      },
+      "probe": {
+        "move": "a6a7",
+        "score": {
+          "ev": 0.4323
+        },
+        "depth": 2,
+        "nodes": 1838
+      }
+    },
+    {
+      "deep": null,
+      "round": "1",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.5225
+        },
+        "depth": 2,
+        "nodes": 1265
+      },
+      "probe": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.5225
+        },
+        "depth": 2,
+        "nodes": 5152
+      }
+    },
+    {
+      "deep": null,
+      "round": "1",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e4e6",
+        "score": {
+          "ev": 0.4526
+        },
+        "depth": 2,
+        "nodes": 2361
+      },
+      "probe": {
+        "move": "e4e6",
+        "score": {
+          "ev": 0.4526
+        },
+        "depth": 2,
+        "nodes": 6785
+      }
+    },
+    {
+      "deep": null,
+      "round": "1",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a7a4",
+        "score": {
+          "ev": 0.5702
+        },
+        "depth": 4,
+        "nodes": 2170
+      },
+      "probe": {
+        "move": "a7a4",
+        "score": {
+          "ev": 0.5659
+        },
+        "depth": 3,
+        "nodes": 2426
+      }
+    },
+    {
+      "deep": null,
+      "round": "1",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g6c6",
+        "score": {
+          "ev": 0.4682
+        },
+        "depth": 4,
+        "nodes": 6487
+      },
+      "probe": {
+        "move": "g6c6",
+        "score": {
+          "ev": 0.4682
+        },
+        "depth": 4,
+        "nodes": 6487
+      }
+    },
+    {
+      "deep": null,
+      "round": "1",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.1787
+        },
+        "depth": 4,
+        "nodes": 2997
+      },
+      "probe": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.1787
+        },
+        "depth": 4,
+        "nodes": 2997
+      }
+    },
+    {
+      "deep": null,
+      "round": "1",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g4g5",
+        "score": {
+          "ev": 0.6341
+        },
+        "depth": 5,
+        "nodes": 3347
+      },
+      "probe": {
+        "move": "g4g5",
+        "score": {
+          "ev": 0.6341
+        },
+        "depth": 5,
+        "nodes": 3347
+      }
+    },
+    {
+      "deep": null,
+      "round": "1",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g4h2",
+        "score": {
+          "ev": 0.5517
+        },
+        "depth": 6,
+        "nodes": 6822
+      },
+      "probe": {
+        "move": "g4h2",
+        "score": {
+          "ev": 0.5665
+        },
+        "depth": 4,
+        "nodes": 4470
+      }
+    },
+    {
+      "deep": null,
+      "round": "2",
+      "ply": 6,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.6318
+        },
+        "depth": 2,
+        "nodes": 969
+      },
+      "probe": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.6318
+        },
+        "depth": 2,
+        "nodes": 3014
+      }
+    },
+    {
+      "deep": null,
+      "round": "2",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c7e7",
+        "score": {
+          "ev": 0.2704
+        },
+        "depth": 4,
+        "nodes": 2492
+      },
+      "probe": {
+        "move": "c7e7",
+        "score": {
+          "ev": 0.2704
+        },
+        "depth": 4,
+        "nodes": 2492
+      }
+    },
+    {
+      "deep": null,
+      "round": "2",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.6306
+        },
+        "depth": 3,
+        "nodes": 2221
+      },
+      "probe": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.6306
+        },
+        "depth": 3,
+        "nodes": 6600
+      }
+    },
+    {
+      "deep": {
+        "move": "d8b8",
+        "score": {
+          "ev": 0.1232
+        },
+        "depth": 6,
+        "nodes": 40335
+      },
+      "round": "2",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.0883
+        },
+        "depth": 4,
+        "nodes": 3425
+      },
+      "probe": {
+        "move": "d8b8",
+        "score": {
+          "ev": 0.1065
+        },
+        "depth": 4,
+        "nodes": 6501
+      }
+    },
+    {
+      "deep": null,
+      "round": "2",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a9c9",
+        "score": {
+          "ev": 0.996
+        },
+        "depth": 6,
+        "nodes": 3932
+      },
+      "probe": {
+        "move": "a9c9",
+        "score": {
+          "ev": 0.995
+        },
+        "depth": 5,
+        "nodes": 5346
+      }
+    },
+    {
+      "deep": null,
+      "round": "2",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "d7h7",
+        "score": {
+          "ev": 0.002
+        },
+        "depth": 5,
+        "nodes": 2184
+      },
+      "probe": {
+        "move": "d7h7",
+        "score": {
+          "ev": 0.0017
+        },
+        "depth": 4,
+        "nodes": 1888
+      }
+    },
+    {
+      "deep": null,
+      "round": "2",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g5g8",
+        "score": {
+          "ev": 0.9995
+        },
+        "depth": 7,
+        "nodes": 6066
+      },
+      "probe": {
+        "move": "g5g8",
+        "score": {
+          "ev": 0.9995
+        },
+        "depth": 7,
+        "nodes": 6066
+      }
+    },
+    {
+      "deep": null,
+      "round": "2",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "d5d3",
+        "score": {
+          "ev": 0.0003
+        },
+        "depth": 4,
+        "nodes": 4465
+      },
+      "probe": {
+        "move": "d5d3",
+        "score": {
+          "ev": 0.0003
+        },
+        "depth": 4,
+        "nodes": 4465
+      }
+    },
+    {
+      "deep": null,
+      "round": "3",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "i4g6",
+        "score": {
+          "ev": 0.4975
+        },
+        "depth": 4,
+        "nodes": 6182
+      },
+      "probe": {
+        "move": "i4g6",
+        "score": {
+          "ev": 0.4794
+        },
+        "depth": 3,
+        "nodes": 4053
+      }
+    },
+    {
+      "deep": null,
+      "round": "3",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.7125
+        },
+        "depth": 2,
+        "nodes": 562
+      },
+      "probe": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.7125
+        },
+        "depth": 2,
+        "nodes": 2563
+      }
+    },
+    {
+      "deep": null,
+      "round": "3",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b2b6",
+        "score": {
+          "ev": 0.4744
+        },
+        "depth": 4,
+        "nodes": 7656
+      },
+      "probe": {
+        "move": "b2b6",
+        "score": {
+          "ev": 0.4744
+        },
+        "depth": 4,
+        "nodes": 7656
+      }
+    },
+    {
+      "deep": {
+        "move": "h3h2",
+        "score": {
+          "ev": 0.4707
+        },
+        "depth": 6,
+        "nodes": 38347
+      },
+      "round": "3",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "h3h2",
+        "score": {
+          "ev": 0.5268
+        },
+        "depth": 4,
+        "nodes": 2526
+      },
+      "probe": {
+        "move": "e8a8",
+        "score": {
+          "ev": 0.5119
+        },
+        "depth": 4,
+        "nodes": 5046
+      }
+    },
+    {
+      "deep": null,
+      "round": "3",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "d5c6",
+        "score": {
+          "ev": 0.7084
+        },
+        "depth": 4,
+        "nodes": 2428
+      },
+      "probe": {
+        "move": "d5c6",
+        "score": {
+          "ev": 0.7084
+        },
+        "depth": 4,
+        "nodes": 2428
+      }
+    },
+    {
+      "deep": null,
+      "round": "3",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g9i7",
+        "score": {
+          "ev": 0.5511
+        },
+        "depth": 5,
+        "nodes": 5788
+      },
+      "probe": {
+        "move": "g9i7",
+        "score": {
+          "ev": 0.5511
+        },
+        "depth": 5,
+        "nodes": 5788
+      }
+    },
+    {
+      "deep": null,
+      "round": "3",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "f1e1",
+        "score": {
+          "ev": 0.4744
+        },
+        "depth": 5,
+        "nodes": 7071
+      },
+      "probe": {
+        "move": "f1e1",
+        "score": {
+          "ev": 0.4744
+        },
+        "depth": 5,
+        "nodes": 7071
+      }
+    },
+    {
+      "deep": null,
+      "round": "3",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "d4b3",
+        "score": {
+          "ev": 0.5169
+        },
+        "depth": 5,
+        "nodes": 7261
+      },
+      "probe": {
+        "move": "d4b3",
+        "score": {
+          "ev": 0.5169
+        },
+        "depth": 5,
+        "nodes": 7261
+      }
+    },
+    {
+      "deep": null,
+      "round": "4",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "i4g6",
+        "score": {
+          "ev": 0.5872
+        },
+        "depth": 4,
+        "nodes": 4649
+      },
+      "probe": {
+        "move": "i4g6",
+        "score": {
+          "ev": 0.583
+        },
+        "depth": 2,
+        "nodes": 2471
+      }
+    },
+    {
+      "deep": null,
+      "round": "4",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.4085
+        },
+        "depth": 3,
+        "nodes": 4745
+      },
+      "probe": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.4085
+        },
+        "depth": 2,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": null,
+      "round": "4",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "i0i3",
+        "score": {
+          "ev": 0.4055
+        },
+        "depth": 2,
+        "nodes": 793
+      },
+      "probe": {
+        "move": "i0i3",
+        "score": {
+          "ev": 0.4055
+        },
+        "depth": 2,
+        "nodes": 793
+      }
+    },
+    {
+      "deep": null,
+      "round": "4",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "b4c4",
+        "score": {
+          "ev": 0.8821
+        },
+        "depth": 5,
+        "nodes": 4190
+      },
+      "probe": {
+        "move": "b4c4",
+        "score": {
+          "ev": 0.8821
+        },
+        "depth": 4,
+        "nodes": 4387
+      }
+    },
+    {
+      "deep": null,
+      "round": "4",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e0e1",
+        "score": {
+          "ev": 0.0977
+        },
+        "depth": 6,
+        "nodes": 5807
+      },
+      "probe": {
+        "move": "e0e1",
+        "score": {
+          "ev": 0.0977
+        },
+        "depth": 6,
+        "nodes": 5807
+      }
+    },
+    {
+      "deep": null,
+      "round": "4",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a5c4",
+        "score": {
+          "ev": 0.8921
+        },
+        "depth": 5,
+        "nodes": 3433
+      },
+      "probe": {
+        "move": "a5c4",
+        "score": {
+          "ev": 0.8982
+        },
+        "depth": 4,
+        "nodes": 2757
+      }
+    },
+    {
+      "deep": null,
+      "round": "4",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a0a9",
+        "score": {
+          "ev": 0.2324
+        },
+        "depth": 5,
+        "nodes": 3351
+      },
+      "probe": {
+        "move": "a0a9",
+        "score": {
+          "ev": 0.2171
+        },
+        "depth": 4,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.3734
+        },
+        "depth": 9,
+        "nodes": 62109
+      },
+      "round": "4",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.4128
+        },
+        "depth": 4,
+        "nodes": 3489
+      },
+      "probe": {
+        "move": "h0i0",
+        "score": {
+          "ev": 0.4409
+        },
+        "depth": 4,
+        "nodes": 5386
+      }
+    },
+    {
+      "deep": null,
+      "round": "5",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.4403
+        },
+        "depth": 3,
+        "nodes": 4532
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.4403
+        },
+        "depth": 2,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": null,
+      "round": "5",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.48
+        },
+        "depth": 3,
+        "nodes": 4413
+      },
+      "probe": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.4607
+        },
+        "depth": 2,
+        "nodes": 1721
+      }
+    },
+    {
+      "deep": null,
+      "round": "5",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g4i6",
+        "score": {
+          "ev": 0.4925
+        },
+        "depth": 2,
+        "nodes": 792
+      },
+      "probe": {
+        "move": "g4i6",
+        "score": {
+          "ev": 0.4925
+        },
+        "depth": 2,
+        "nodes": 1446
+      }
+    },
+    {
+      "deep": null,
+      "round": "5",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a9c9",
+        "score": {
+          "ev": 0.3419
+        },
+        "depth": 5,
+        "nodes": 7213
+      },
+      "probe": {
+        "move": "a9c9",
+        "score": {
+          "ev": 0.3419
+        },
+        "depth": 5,
+        "nodes": 7213
+      }
+    },
+    {
+      "deep": null,
+      "round": "5",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e2f3",
+        "score": {
+          "ev": 0.5548
+        },
+        "depth": 4,
+        "nodes": 4574
+      },
+      "probe": {
+        "move": "e2f3",
+        "score": {
+          "ev": 0.5548
+        },
+        "depth": 4,
+        "nodes": 6009
+      }
+    },
+    {
+      "deep": {
+        "move": "e4e3",
+        "score": {
+          "ev": 0.8165
+        },
+        "depth": 8,
+        "nodes": 39322
+      },
+      "round": "5",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b2b6",
+        "score": {
+          "ev": 0.7998
+        },
+        "depth": 5,
+        "nodes": 1914
+      },
+      "probe": {
+        "move": "e4e3",
+        "score": {
+          "ev": 0.799
+        },
+        "depth": 5,
+        "nodes": 7877
+      }
+    },
+    {
+      "deep": null,
+      "round": "5",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g4e2",
+        "score": {
+          "ev": 0.1649
+        },
+        "depth": 5,
+        "nodes": 4438
+      },
+      "probe": {
+        "move": "g4e2",
+        "score": {
+          "ev": 0.1726
+        },
+        "depth": 4,
+        "nodes": 5668
+      }
+    },
+    {
+      "deep": {
+        "move": "h1f0",
+        "score": {
+          "ev": 0.9931
+        },
+        "depth": 10,
+        "nodes": 73879
+      },
+      "round": "5",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h1f0",
+        "score": {
+          "ev": 0.9796
+        },
+        "depth": 5,
+        "nodes": 6665
+      },
+      "probe": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.9698
+        },
+        "depth": 4,
+        "nodes": 7278
+      }
+    },
+    {
+      "deep": null,
+      "round": "6",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "e1d1",
+        "score": {
+          "ev": 0.6621
+        },
+        "depth": 3,
+        "nodes": 2474
+      },
+      "probe": {
+        "move": "e1d1",
+        "score": {
+          "ev": 0.6621
+        },
+        "depth": 3,
+        "nodes": 5823
+      }
+    },
+    {
+      "deep": null,
+      "round": "6",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.4856
+        },
+        "depth": 3,
+        "nodes": 5235
+      },
+      "probe": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.4856
+        },
+        "depth": 2,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "6",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "e1f1",
+        "score": {
+          "ev": 0.5062
+        },
+        "depth": 4,
+        "nodes": 4469
+      },
+      "probe": {
+        "move": "e1f1",
+        "score": {
+          "ev": 0.5062
+        },
+        "depth": 4,
+        "nodes": 6382
+      }
+    },
+    {
+      "deep": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.3274
+        },
+        "depth": 5,
+        "nodes": 73238
+      },
+      "round": "6",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.3413
+        },
+        "depth": 3,
+        "nodes": 7927
+      },
+      "probe": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.3268
+        },
+        "depth": 2,
+        "nodes": 2306
+      }
+    },
+    {
+      "deep": null,
+      "round": "6",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c3b3",
+        "score": {
+          "ev": 0.8306
+        },
+        "depth": 4,
+        "nodes": 3110
+      },
+      "probe": {
+        "move": "c3b3",
+        "score": {
+          "ev": 0.8306
+        },
+        "depth": 4,
+        "nodes": 3110
+      }
+    },
+    {
+      "deep": {
+        "move": "d7d4",
+        "score": {
+          "ev": 0.0153
+        },
+        "depth": 8,
+        "nodes": 75549
+      },
+      "round": "6",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g7g6",
+        "score": {
+          "ev": 0.016
+        },
+        "depth": 5,
+        "nodes": 3036
+      },
+      "probe": {
+        "move": "d7d4",
+        "score": {
+          "ev": 0.0201
+        },
+        "depth": 5,
+        "nodes": 5181
+      }
+    },
+    {
+      "deep": null,
+      "round": "6",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g7d7",
+        "score": {
+          "ev": 0.9998
+        },
+        "depth": 5,
+        "nodes": 4570
+      },
+      "probe": {
+        "move": "g7d7",
+        "score": {
+          "ev": 0.9998
+        },
+        "depth": 5,
+        "nodes": 4570
+      }
+    },
+    {
+      "deep": null,
+      "round": "6",
+      "ply": 41,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g6f4",
+        "score": {
+          "ev": 0.0001
+        },
+        "depth": 4,
+        "nodes": 5184
+      },
+      "probe": {
+        "move": "g6f4",
+        "score": {
+          "ev": 0.0001
+        },
+        "depth": 4,
+        "nodes": 5184
+      }
+    },
+    {
+      "deep": null,
+      "round": "7",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "a4b6",
+        "score": {
+          "ev": 0.1877
+        },
+        "depth": 3,
+        "nodes": 7169
+      },
+      "probe": {
+        "move": "a4b6",
+        "score": {
+          "ev": 0.1974
+        },
+        "depth": 2,
+        "nodes": 2144
+      }
+    },
+    {
+      "deep": {
+        "move": "b7b2",
+        "score": {
+          "ev": 0.9456
+        },
+        "depth": 5,
+        "nodes": 49255
+      },
+      "round": "7",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b7b2",
+        "score": {
+          "ev": 0.9582
+        },
+        "depth": 3,
+        "nodes": 2683
+      },
+      "probe": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.959
+        },
+        "depth": 3,
+        "nodes": 7126
+      }
+    },
+    {
+      "deep": {
+        "move": "f0e1",
+        "score": {
+          "ev": 0.0182
+        },
+        "depth": 6,
+        "nodes": 42466
+      },
+      "round": "7",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "f0e1",
+        "score": {
+          "ev": 0.0134
+        },
+        "depth": 4,
+        "nodes": 4439
+      },
+      "probe": {
+        "move": "e4c2",
+        "score": {
+          "ev": 0.0148
+        },
+        "depth": 3,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "7",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b0d0",
+        "score": {
+          "ev": 1,
+          "kill": 1
+        },
+        "depth": 6,
+        "nodes": 333
+      },
+      "probe": {
+        "move": "b0d0",
+        "score": {
+          "ev": 1,
+          "kill": 1
+        },
+        "depth": 6,
+        "nodes": 2294
+      }
+    },
+    {
+      "deep": null,
+      "round": "8",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b2b9",
+        "score": {
+          "ev": 0.5769
+        },
+        "depth": 3,
+        "nodes": 3915
+      },
+      "probe": {
+        "move": "b2b9",
+        "score": {
+          "ev": 0.5542
+        },
+        "depth": 2,
+        "nodes": 2258
+      }
+    },
+    {
+      "deep": null,
+      "round": "8",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "e8c9",
+        "score": {
+          "ev": 0.4688
+        },
+        "depth": 3,
+        "nodes": 4415
+      },
+      "probe": {
+        "move": "e8c9",
+        "score": {
+          "ev": 0.4688
+        },
+        "depth": 3,
+        "nodes": 4415
+      }
+    },
+    {
+      "deep": null,
+      "round": "8",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "e3e4",
+        "score": {
+          "ev": 0.515
+        },
+        "depth": 4,
+        "nodes": 7142
+      },
+      "probe": {
+        "move": "e3e4",
+        "score": {
+          "ev": 0.5842
+        },
+        "depth": 3,
+        "nodes": 4058
+      }
+    },
+    {
+      "deep": null,
+      "round": "8",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e9d9",
+        "score": {
+          "ev": 0.384
+        },
+        "depth": 5,
+        "nodes": 5566
+      },
+      "probe": {
+        "move": "e9d9",
+        "score": {
+          "ev": 0.384
+        },
+        "depth": 5,
+        "nodes": 5566
+      }
+    },
+    {
+      "deep": null,
+      "round": "8",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "d7b7",
+        "score": {
+          "ev": 0.9825
+        },
+        "depth": 6,
+        "nodes": 7861
+      },
+      "probe": {
+        "move": "d7b7",
+        "score": {
+          "ev": 0.9721
+        },
+        "depth": 4,
+        "nodes": 2283
+      }
+    },
+    {
+      "deep": {
+        "move": "h9i7",
+        "score": {
+          "ev": 0.0372
+        },
+        "depth": 7,
+        "nodes": 55292
+      },
+      "round": "8",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a4b4",
+        "score": {
+          "ev": 0.0324
+        },
+        "depth": 5,
+        "nodes": 2982
+      },
+      "probe": {
+        "move": "d3e3",
+        "score": {
+          "ev": 0.0336
+        },
+        "depth": 4,
+        "nodes": 3240
+      }
+    },
+    {
+      "deep": null,
+      "round": "8",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f7f5",
+        "score": {
+          "ev": 0.9992
+        },
+        "depth": 5,
+        "nodes": 5052
+      },
+      "probe": {
+        "move": "f7f5",
+        "score": {
+          "ev": 0.9992
+        },
+        "depth": 4,
+        "nodes": 5690
+      }
+    },
+    {
+      "deep": null,
+      "round": "8",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e5c3",
+        "score": {
+          "ev": 0.004
+        },
+        "depth": 4,
+        "nodes": 2207
+      },
+      "probe": {
+        "move": "e5c3",
+        "score": {
+          "ev": 0.004
+        },
+        "depth": 4,
+        "nodes": 2207
+      }
+    },
+    {
+      "deep": null,
+      "round": "9",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g0e2",
+        "score": {
+          "ev": 0.4116
+        },
+        "depth": 2,
+        "nodes": 2599
+      },
+      "probe": {
+        "move": "g0e2",
+        "score": {
+          "ev": 0.4116
+        },
+        "depth": 2,
+        "nodes": 4897
+      }
+    },
+    {
+      "deep": {
+        "move": "c6c5",
+        "score": {
+          "ev": 0.6958
+        },
+        "depth": 4,
+        "nodes": 25235
+      },
+      "round": "9",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b7b0",
+        "score": {
+          "ev": 0.6942
+        },
+        "depth": 2,
+        "nodes": 799
+      },
+      "probe": {
+        "move": "c6c5",
+        "score": {
+          "ev": 0.6958
+        },
+        "depth": 2,
+        "nodes": 1860
+      }
+    },
+    {
+      "deep": null,
+      "round": "9",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h0f1",
+        "score": {
+          "ev": 0.093
+        },
+        "depth": 4,
+        "nodes": 3740
+      },
+      "probe": {
+        "move": "h0f1",
+        "score": {
+          "ev": 0.093
+        },
+        "depth": 3,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "9",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.9292
+        },
+        "depth": 4,
+        "nodes": 3640
+      },
+      "probe": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.9292
+        },
+        "depth": 4,
+        "nodes": 3640
+      }
+    },
+    {
+      "deep": null,
+      "round": "9",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "i5h5",
+        "score": {
+          "ev": 0.0002
+        },
+        "depth": 5,
+        "nodes": 4556
+      },
+      "probe": {
+        "move": "i5h5",
+        "score": {
+          "ev": 0.0006
+        },
+        "depth": 4,
+        "nodes": 3463
+      }
+    },
+    {
+      "deep": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.414
+        },
+        "depth": 4,
+        "nodes": 15228
+      },
+      "round": "10",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.4116
+        },
+        "depth": 3,
+        "nodes": 5921
+      },
+      "probe": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.3947
+        },
+        "depth": 2,
+        "nodes": 3319
+      }
+    },
+    {
+      "deep": null,
+      "round": "10",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.7858
+        },
+        "depth": 3,
+        "nodes": 3207
+      },
+      "probe": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.7858
+        },
+        "depth": 2,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": {
+        "move": "h2h5",
+        "score": {
+          "ev": 0.2479
+        },
+        "depth": 4,
+        "nodes": 13507
+      },
+      "round": "10",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h2h5",
+        "score": {
+          "ev": 0.2568
+        },
+        "depth": 3,
+        "nodes": 4904
+      },
+      "probe": {
+        "move": "b2b6",
+        "score": {
+          "ev": 0.2405
+        },
+        "depth": 2,
+        "nodes": 1488
+      }
+    },
+    {
+      "deep": null,
+      "round": "10",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b7b3",
+        "score": {
+          "ev": 0.6207
+        },
+        "depth": 4,
+        "nodes": 7399
+      },
+      "probe": {
+        "move": "b7b3",
+        "score": {
+          "ev": 0.6207
+        },
+        "depth": 4,
+        "nodes": 7399
+      }
+    },
+    {
+      "deep": null,
+      "round": "10",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c5c7",
+        "score": {
+          "ev": 0.6172
+        },
+        "depth": 4,
+        "nodes": 4053
+      },
+      "probe": {
+        "move": "c5c7",
+        "score": {
+          "ev": 0.6172
+        },
+        "depth": 4,
+        "nodes": 4053
+      }
+    },
+    {
+      "deep": null,
+      "round": "10",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "f6f4",
+        "score": {
+          "ev": 0.309
+        },
+        "depth": 4,
+        "nodes": 4274
+      },
+      "probe": {
+        "move": "f6f4",
+        "score": {
+          "ev": 0.309
+        },
+        "depth": 4,
+        "nodes": 4274
+      }
+    },
+    {
+      "deep": null,
+      "round": "10",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "i0f0",
+        "score": {
+          "ev": 0.6995
+        },
+        "depth": 4,
+        "nodes": 3973
+      },
+      "probe": {
+        "move": "i0f0",
+        "score": {
+          "ev": 0.6995
+        },
+        "depth": 4,
+        "nodes": 3973
+      }
+    },
+    {
+      "deep": null,
+      "round": "10",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g1f1",
+        "score": {
+          "ev": 0.2018
+        },
+        "depth": 5,
+        "nodes": 6169
+      },
+      "probe": {
+        "move": "g1f1",
+        "score": {
+          "ev": 0.2018
+        },
+        "depth": 5,
+        "nodes": 6169
+      }
+    },
+    {
+      "deep": null,
+      "round": "11",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b2b9",
+        "score": {
+          "ev": 0.5738
+        },
+        "depth": 3,
+        "nodes": 7204
+      },
+      "probe": {
+        "move": "b2b9",
+        "score": {
+          "ev": 0.5775
+        },
+        "depth": 2,
+        "nodes": 2362
+      }
+    },
+    {
+      "deep": {
+        "move": "i6i5",
+        "score": {
+          "ev": 0.3846
+        },
+        "depth": 4,
+        "nodes": 11026
+      },
+      "round": "11",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "i6i5",
+        "score": {
+          "ev": 0.4207
+        },
+        "depth": 3,
+        "nodes": 2377
+      },
+      "probe": {
+        "move": "a6a5",
+        "score": {
+          "ev": 0.4243
+        },
+        "depth": 3,
+        "nodes": 7749
+      }
+    },
+    {
+      "deep": null,
+      "round": "11",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "a3f3",
+        "score": {
+          "ev": 0.887
+        },
+        "depth": 5,
+        "nodes": 7474
+      },
+      "probe": {
+        "move": "a3f3",
+        "score": {
+          "ev": 0.9121
+        },
+        "depth": 4,
+        "nodes": 6187
+      }
+    },
+    {
+      "deep": null,
+      "round": "11",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "d4e3",
+        "score": {
+          "ev": 0.1146
+        },
+        "depth": 4,
+        "nodes": 4537
+      },
+      "probe": {
+        "move": "d4e3",
+        "score": {
+          "ev": 0.1146
+        },
+        "depth": 4,
+        "nodes": 4537
+      }
+    },
+    {
+      "deep": null,
+      "round": "11",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.9198
+        },
+        "depth": 3,
+        "nodes": 1875
+      },
+      "probe": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.9198
+        },
+        "depth": 3,
+        "nodes": 1875
+      }
+    },
+    {
+      "deep": null,
+      "round": "11",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c9a7",
+        "score": {
+          "ev": 0.1832
+        },
+        "depth": 3,
+        "nodes": 6179
+      },
+      "probe": {
+        "move": "c9a7",
+        "score": {
+          "ev": 0.1832
+        },
+        "depth": 3,
+        "nodes": 6179
+      }
+    },
+    {
+      "deep": null,
+      "round": "11",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "i4g6",
+        "score": {
+          "ev": 0.7846
+        },
+        "depth": 5,
+        "nodes": 7106
+      },
+      "probe": {
+        "move": "i4g6",
+        "score": {
+          "ev": 0.7799
+        },
+        "depth": 3,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "11",
+      "ply": 41,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g4f2",
+        "score": {
+          "ev": 0.317
+        },
+        "depth": 4,
+        "nodes": 1924
+      },
+      "probe": {
+        "move": "g4f2",
+        "score": {
+          "ev": 0.317
+        },
+        "depth": 4,
+        "nodes": 1924
+      }
+    },
+    {
+      "deep": null,
+      "round": "12",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g2d2",
+        "score": {
+          "ev": 0.7545
+        },
+        "depth": 4,
+        "nodes": 3814
+      },
+      "probe": {
+        "move": "g2d2",
+        "score": {
+          "ev": 0.7627
+        },
+        "depth": 3,
+        "nodes": 3642
+      }
+    },
+    {
+      "deep": null,
+      "round": "12",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c9a7",
+        "score": {
+          "ev": 0.5999
+        },
+        "depth": 4,
+        "nodes": 4012
+      },
+      "probe": {
+        "move": "c9a7",
+        "score": {
+          "ev": 0.5999
+        },
+        "depth": 4,
+        "nodes": 4012
+      }
+    },
+    {
+      "deep": null,
+      "round": "12",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e2e3",
+        "score": {
+          "ev": 0.4249
+        },
+        "depth": 4,
+        "nodes": 2859
+      },
+      "probe": {
+        "move": "e2e3",
+        "score": {
+          "ev": 0.4397
+        },
+        "depth": 4,
+        "nodes": 6164
+      }
+    },
+    {
+      "deep": null,
+      "round": "12",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b1b5",
+        "score": {
+          "ev": 0.288
+        },
+        "depth": 6,
+        "nodes": 7019
+      },
+      "probe": {
+        "move": "b1b5",
+        "score": {
+          "ev": 0.288
+        },
+        "depth": 6,
+        "nodes": 7019
+      }
+    },
+    {
+      "deep": null,
+      "round": "12",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a6a5",
+        "score": {
+          "ev": 0.9776
+        },
+        "depth": 6,
+        "nodes": 5310
+      },
+      "probe": {
+        "move": "a6a5",
+        "score": {
+          "ev": 0.9776
+        },
+        "depth": 6,
+        "nodes": 5310
+      }
+    },
+    {
+      "deep": {
+        "move": "c5d6",
+        "score": {
+          "ev": 0.0097
+        },
+        "depth": 8,
+        "nodes": 53036
+      },
+      "round": "12",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h3f4",
+        "score": {
+          "ev": 0.0109
+        },
+        "depth": 5,
+        "nodes": 6249
+      },
+      "probe": {
+        "move": "i9i0",
+        "score": {
+          "ev": 0.0126
+        },
+        "depth": 5,
+        "nodes": 5953
+      }
+    },
+    {
+      "deep": null,
+      "round": "12",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "d7b7",
+        "score": {
+          "ev": 0.997
+        },
+        "depth": 8,
+        "nodes": 5605
+      },
+      "probe": {
+        "move": "d7b7",
+        "score": {
+          "ev": 0.997
+        },
+        "depth": 8,
+        "nodes": 5605
+      }
+    },
+    {
+      "deep": null,
+      "round": "12",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e9e8",
+        "score": {
+          "ev": 0.0004
+        },
+        "depth": 8,
+        "nodes": 6628
+      },
+      "probe": {
+        "move": "e9e8",
+        "score": {
+          "ev": 0.0004
+        },
+        "depth": 8,
+        "nodes": 6628
+      }
+    },
+    {
+      "deep": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.4347
+        },
+        "depth": 3,
+        "nodes": 14488
+      },
+      "round": "13",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "e3e4",
+        "score": {
+          "ev": 0.4256
+        },
+        "depth": 2,
+        "nodes": 1286
+      },
+      "probe": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.4286
+        },
+        "depth": 2,
+        "nodes": 6867
+      }
+    },
+    {
+      "deep": null,
+      "round": "13",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c4b2",
+        "score": {
+          "ev": 0.6894
+        },
+        "depth": 2,
+        "nodes": 2553
+      },
+      "probe": {
+        "move": "c4b2",
+        "score": {
+          "ev": 0.6894
+        },
+        "depth": 2,
+        "nodes": 7274
+      }
+    },
+    {
+      "deep": null,
+      "round": "13",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g9d9",
+        "score": {
+          "ev": 0.3752
+        },
+        "depth": 4,
+        "nodes": 3580
+      },
+      "probe": {
+        "move": "g9d9",
+        "score": {
+          "ev": 0.3653
+        },
+        "depth": 3,
+        "nodes": 5568
+      }
+    },
+    {
+      "deep": null,
+      "round": "13",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f3g1",
+        "score": {
+          "ev": 0.8327
+        },
+        "depth": 4,
+        "nodes": 2448
+      },
+      "probe": {
+        "move": "f3g1",
+        "score": {
+          "ev": 0.8327
+        },
+        "depth": 4,
+        "nodes": 2448
+      }
+    },
+    {
+      "deep": null,
+      "round": "13",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.075
+        },
+        "depth": 5,
+        "nodes": 4241
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.075
+        },
+        "depth": 5,
+        "nodes": 4241
+      }
+    },
+    {
+      "deep": null,
+      "round": "13",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f8f6",
+        "score": {
+          "ev": 0.9757
+        },
+        "depth": 7,
+        "nodes": 6905
+      },
+      "probe": {
+        "move": "f8f6",
+        "score": {
+          "ev": 0.9757
+        },
+        "depth": 7,
+        "nodes": 6905
+      }
+    },
+    {
+      "deep": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.4347
+        },
+        "depth": 3,
+        "nodes": 14488
+      },
+      "round": "14",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "e3e4",
+        "score": {
+          "ev": 0.4256
+        },
+        "depth": 2,
+        "nodes": 1286
+      },
+      "probe": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.4286
+        },
+        "depth": 2,
+        "nodes": 6867
+      }
+    },
+    {
+      "deep": null,
+      "round": "14",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c4b2",
+        "score": {
+          "ev": 0.7489
+        },
+        "depth": 2,
+        "nodes": 2253
+      },
+      "probe": {
+        "move": "c4b2",
+        "score": {
+          "ev": 0.7489
+        },
+        "depth": 2,
+        "nodes": 3632
+      }
+    },
+    {
+      "deep": {
+        "move": "f0e1",
+        "score": {
+          "ev": 0.2455
+        },
+        "depth": 5,
+        "nodes": 17639
+      },
+      "round": "14",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "f0e1",
+        "score": {
+          "ev": 0.2346
+        },
+        "depth": 4,
+        "nodes": 7686
+      },
+      "probe": {
+        "move": "g0e2",
+        "score": {
+          "ev": 0.2262
+        },
+        "depth": 3,
+        "nodes": 3967
+      }
+    },
+    {
+      "deep": null,
+      "round": "14",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "c5f5",
+        "score": {
+          "ev": 0.9277
+        },
+        "depth": 5,
+        "nodes": 4449
+      },
+      "probe": {
+        "move": "c5f5",
+        "score": {
+          "ev": 0.9277
+        },
+        "depth": 5,
+        "nodes": 4449
+      }
+    },
+    {
+      "deep": null,
+      "round": "14",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h2d2",
+        "score": {
+          "ev": 0.2896
+        },
+        "depth": 5,
+        "nodes": 4386
+      },
+      "probe": {
+        "move": "h2d2",
+        "score": {
+          "ev": 0.2896
+        },
+        "depth": 5,
+        "nodes": 4386
+      }
+    },
+    {
+      "deep": null,
+      "round": "14",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "c3e5",
+        "score": {
+          "ev": 0.9943
+        },
+        "depth": 6,
+        "nodes": 6632
+      },
+      "probe": {
+        "move": "c3e5",
+        "score": {
+          "ev": 0.9943
+        },
+        "depth": 6,
+        "nodes": 6632
+      }
+    },
+    {
+      "deep": {
+        "move": "b2b7",
+        "score": {
+          "ev": 0.0063
+        },
+        "depth": 9,
+        "nodes": 49594
+      },
+      "round": "14",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "b2b7",
+        "score": {
+          "ev": 0.0079
+        },
+        "depth": 6,
+        "nodes": 3082
+      },
+      "probe": {
+        "move": "b2a2",
+        "score": {
+          "ev": 0.008
+        },
+        "depth": 6,
+        "nodes": 6654
+      }
+    },
+    {
+      "deep": null,
+      "round": "14",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b4b5",
+        "score": {
+          "ev": 0.9958
+        },
+        "depth": 7,
+        "nodes": 3979
+      },
+      "probe": {
+        "move": "b4b5",
+        "score": {
+          "ev": 0.9978
+        },
+        "depth": 6,
+        "nodes": 7079
+      }
+    },
+    {
+      "deep": null,
+      "round": "15",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.4458
+        },
+        "depth": 3,
+        "nodes": 5238
+      },
+      "probe": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.4384
+        },
+        "depth": 2,
+        "nodes": 1733
+      }
+    },
+    {
+      "deep": null,
+      "round": "15",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "c6c5",
+        "score": {
+          "ev": 0.754
+        },
+        "depth": 2,
+        "nodes": 1694
+      },
+      "probe": {
+        "move": "c6c5",
+        "score": {
+          "ev": 0.754
+        },
+        "depth": 2,
+        "nodes": 3677
+      }
+    },
+    {
+      "deep": {
+        "move": "e6e4",
+        "score": {
+          "ev": 0.1769
+        },
+        "depth": 5,
+        "nodes": 35352
+      },
+      "round": "15",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e6e3",
+        "score": {
+          "ev": 0.168
+        },
+        "depth": 4,
+        "nodes": 7890
+      },
+      "probe": {
+        "move": "e6e4",
+        "score": {
+          "ev": 0.1611
+        },
+        "depth": 3,
+        "nodes": 5276
+      }
+    },
+    {
+      "deep": null,
+      "round": "15",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g3g5",
+        "score": {
+          "ev": 0.8069
+        },
+        "depth": 4,
+        "nodes": 5640
+      },
+      "probe": {
+        "move": "g3g5",
+        "score": {
+          "ev": 0.8049
+        },
+        "depth": 3,
+        "nodes": 6883
+      }
+    },
+    {
+      "deep": {
+        "move": "i3i4",
+        "score": {
+          "ev": 0.1719
+        },
+        "depth": 7,
+        "nodes": 41374
+      },
+      "round": "15",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "i3i4",
+        "score": {
+          "ev": 0.1733
+        },
+        "depth": 4,
+        "nodes": 5574
+      },
+      "probe": {
+        "move": "e5e3",
+        "score": {
+          "ev": 0.1854
+        },
+        "depth": 3,
+        "nodes": 4253
+      }
+    },
+    {
+      "deep": {
+        "move": "d3d5",
+        "score": {
+          "ev": 0.9166
+        },
+        "depth": 8,
+        "nodes": 62684
+      },
+      "round": "15",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "d3d5",
+        "score": {
+          "ev": 0.9486
+        },
+        "depth": 5,
+        "nodes": 4533
+      },
+      "probe": {
+        "move": "g5g4",
+        "score": {
+          "ev": 0.9255
+        },
+        "depth": 4,
+        "nodes": 2870
+      }
+    },
+    {
+      "deep": null,
+      "round": "15",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b2b7",
+        "score": {
+          "ev": 0.1208
+        },
+        "depth": 4,
+        "nodes": 3493
+      },
+      "probe": {
+        "move": "b2b7",
+        "score": {
+          "ev": 0.1116
+        },
+        "depth": 3,
+        "nodes": 2623
+      }
+    },
+    {
+      "deep": {
+        "move": "g5g4",
+        "score": {
+          "ev": 0.9087
+        },
+        "depth": 7,
+        "nodes": 53932
+      },
+      "round": "15",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e8f7",
+        "score": {
+          "ev": 0.9942
+        },
+        "depth": 4,
+        "nodes": 943
+      },
+      "probe": {
+        "move": "g8f7",
+        "score": {
+          "ev": 0.9953
+        },
+        "depth": 4,
+        "nodes": 1701
+      }
+    },
+    {
+      "deep": null,
+      "round": "16",
+      "ply": 6,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.4025
+        },
+        "depth": 2,
+        "nodes": 646
+      },
+      "probe": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.4025
+        },
+        "depth": 2,
+        "nodes": 2107
+      }
+    },
+    {
+      "deep": {
+        "move": "e6e5",
+        "score": {
+          "ev": 0.6434
+        },
+        "depth": 4,
+        "nodes": 20198
+      },
+      "round": "16",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g6g5",
+        "score": {
+          "ev": 0.6382
+        },
+        "depth": 3,
+        "nodes": 3420
+      },
+      "probe": {
+        "move": "e6e5",
+        "score": {
+          "ev": 0.6388
+        },
+        "depth": 2,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": null,
+      "round": "16",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "c5e5",
+        "score": {
+          "ev": 0.8529
+        },
+        "depth": 3,
+        "nodes": 1826
+      },
+      "probe": {
+        "move": "c5e5",
+        "score": {
+          "ev": 0.8529
+        },
+        "depth": 3,
+        "nodes": 1826
+      }
+    },
+    {
+      "deep": null,
+      "round": "16",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "d9e8",
+        "score": {
+          "ev": 0.2694
+        },
+        "depth": 3,
+        "nodes": 6765
+      },
+      "probe": {
+        "move": "d9e8",
+        "score": {
+          "ev": 0.2694
+        },
+        "depth": 3,
+        "nodes": 7508
+      }
+    },
+    {
+      "deep": null,
+      "round": "16",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h7h3",
+        "score": {
+          "ev": 0.9984
+        },
+        "depth": 5,
+        "nodes": 4936
+      },
+      "probe": {
+        "move": "h7h3",
+        "score": {
+          "ev": 0.9993
+        },
+        "depth": 4,
+        "nodes": 1989
+      }
+    },
+    {
+      "deep": null,
+      "round": "16",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.0034
+        },
+        "depth": 4,
+        "nodes": 2275
+      },
+      "probe": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.0034
+        },
+        "depth": 3,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": {
+        "move": "f3f5",
+        "score": {
+          "ev": 1
+        },
+        "depth": 8,
+        "nodes": 68367
+      },
+      "round": "16",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g5e6",
+        "score": {
+          "ev": 0.9999
+        },
+        "depth": 4,
+        "nodes": 5767
+      },
+      "probe": {
+        "move": "g2i4",
+        "score": {
+          "ev": 0.9999
+        },
+        "depth": 3,
+        "nodes": 4853
+      }
+    },
+    {
+      "deep": null,
+      "round": "16",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.0001
+        },
+        "depth": 5,
+        "nodes": 4447
+      },
+      "probe": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.0001
+        },
+        "depth": 5,
+        "nodes": 4447
+      }
+    },
+    {
+      "deep": null,
+      "round": "17",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "i0i3",
+        "score": {
+          "ev": 0.4732
+        },
+        "depth": 3,
+        "nodes": 7997
+      },
+      "probe": {
+        "move": "i0i3",
+        "score": {
+          "ev": 0.4881
+        },
+        "depth": 2,
+        "nodes": 3378
+      }
+    },
+    {
+      "deep": null,
+      "round": "17",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.6974
+        },
+        "depth": 3,
+        "nodes": 4214
+      },
+      "probe": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.6857
+        },
+        "depth": 2,
+        "nodes": 3610
+      }
+    },
+    {
+      "deep": null,
+      "round": "17",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.5702
+        },
+        "depth": 3,
+        "nodes": 7774
+      },
+      "probe": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.5702
+        },
+        "depth": 3,
+        "nodes": 7774
+      }
+    },
+    {
+      "deep": {
+        "move": "c9e7",
+        "score": {
+          "ev": 0.2984
+        },
+        "depth": 6,
+        "nodes": 48426
+      },
+      "round": "17",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.3186
+        },
+        "depth": 4,
+        "nodes": 6918
+      },
+      "probe": {
+        "move": "c9e7",
+        "score": {
+          "ev": 0.3252
+        },
+        "depth": 3,
+        "nodes": 5163
+      }
+    },
+    {
+      "deep": null,
+      "round": "17",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e1c3",
+        "score": {
+          "ev": 0.5848
+        },
+        "depth": 5,
+        "nodes": 2559
+      },
+      "probe": {
+        "move": "e1c3",
+        "score": {
+          "ev": 0.5848
+        },
+        "depth": 5,
+        "nodes": 2559
+      }
+    },
+    {
+      "deep": {
+        "move": "c6c5",
+        "score": {
+          "ev": 0.49
+        },
+        "depth": 7,
+        "nodes": 72513
+      },
+      "round": "17",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c6c5",
+        "score": {
+          "ev": 0.51
+        },
+        "depth": 4,
+        "nodes": 3140
+      },
+      "probe": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.49
+        },
+        "depth": 4,
+        "nodes": 7784
+      }
+    },
+    {
+      "deep": null,
+      "round": "17",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b2a1",
+        "score": {
+          "ev": 0.5262
+        },
+        "depth": 6,
+        "nodes": 6436
+      },
+      "probe": {
+        "move": "b2a1",
+        "score": {
+          "ev": 0.5281
+        },
+        "depth": 5,
+        "nodes": 6057
+      }
+    },
+    {
+      "deep": null,
+      "round": "17",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b2g2",
+        "score": {
+          "ev": 0.8369
+        },
+        "depth": 7,
+        "nodes": 6125
+      },
+      "probe": {
+        "move": "b2g2",
+        "score": {
+          "ev": 0.8267
+        },
+        "depth": 6,
+        "nodes": 4867
+      }
+    },
+    {
+      "deep": null,
+      "round": "18",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.4465
+        },
+        "depth": 3,
+        "nodes": 2995
+      },
+      "probe": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.3971
+        },
+        "depth": 2,
+        "nodes": 2670
+      }
+    },
+    {
+      "deep": null,
+      "round": "18",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b7b0",
+        "score": {
+          "ev": 0.6474
+        },
+        "depth": 2,
+        "nodes": 996
+      },
+      "probe": {
+        "move": "b7b0",
+        "score": {
+          "ev": 0.6474
+        },
+        "depth": 2,
+        "nodes": 2970
+      }
+    },
+    {
+      "deep": null,
+      "round": "18",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h2b2",
+        "score": {
+          "ev": 0.6457
+        },
+        "depth": 3,
+        "nodes": 3223
+      },
+      "probe": {
+        "move": "h2b2",
+        "score": {
+          "ev": 0.6439
+        },
+        "depth": 3,
+        "nodes": 5080
+      }
+    },
+    {
+      "deep": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.1425
+        },
+        "depth": 7,
+        "nodes": 61718
+      },
+      "round": "18",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.1195
+        },
+        "depth": 4,
+        "nodes": 6518
+      },
+      "probe": {
+        "move": "c9a7",
+        "score": {
+          "ev": 0.1751
+        },
+        "depth": 3,
+        "nodes": 3325
+      }
+    },
+    {
+      "deep": null,
+      "round": "18",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f2f6",
+        "score": {
+          "ev": 1,
+          "kill": 1
+        },
+        "depth": 6,
+        "nodes": 203
+      },
+      "probe": {
+        "move": "f2f6",
+        "score": {
+          "ev": 1,
+          "kill": 1
+        },
+        "depth": 4,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "19",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.4744
+        },
+        "depth": 2,
+        "nodes": 1265
+      },
+      "probe": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.4744
+        },
+        "depth": 2,
+        "nodes": 2837
+      }
+    },
+    {
+      "deep": null,
+      "round": "19",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g6g5",
+        "score": {
+          "ev": 0.4458
+        },
+        "depth": 4,
+        "nodes": 7276
+      },
+      "probe": {
+        "move": "g6g5",
+        "score": {
+          "ev": 0.4274
+        },
+        "depth": 2,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": null,
+      "round": "19",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.5281
+        },
+        "depth": 3,
+        "nodes": 2813
+      },
+      "probe": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.5281
+        },
+        "depth": 3,
+        "nodes": 2813
+      }
+    },
+    {
+      "deep": null,
+      "round": "19",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g6g5",
+        "score": {
+          "ev": 0.8609
+        },
+        "depth": 4,
+        "nodes": 2980
+      },
+      "probe": {
+        "move": "g6g5",
+        "score": {
+          "ev": 0.8362
+        },
+        "depth": 3,
+        "nodes": 3266
+      }
+    },
+    {
+      "deep": {
+        "move": "g2g4",
+        "score": {
+          "ev": 0.0483
+        },
+        "depth": 8,
+        "nodes": 73399
+      },
+      "round": "19",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g2f2",
+        "score": {
+          "ev": 0.0688
+        },
+        "depth": 5,
+        "nodes": 2852
+      },
+      "probe": {
+        "move": "g2g4",
+        "score": {
+          "ev": 0.0759
+        },
+        "depth": 5,
+        "nodes": 3977
+      }
+    },
+    {
+      "deep": null,
+      "round": "19",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "i4h4",
+        "score": {
+          "ev": 0.9542
+        },
+        "depth": 6,
+        "nodes": 4869
+      },
+      "probe": {
+        "move": "i4h4",
+        "score": {
+          "ev": 0.9673
+        },
+        "depth": 5,
+        "nodes": 4843
+      }
+    },
+    {
+      "deep": null,
+      "round": "19",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f0g1",
+        "score": {
+          "ev": 0.0089
+        },
+        "depth": 8,
+        "nodes": 3335
+      },
+      "probe": {
+        "move": "f0g1",
+        "score": {
+          "ev": 0.0089
+        },
+        "depth": 8,
+        "nodes": 3335
+      }
+    },
+    {
+      "deep": null,
+      "round": "19",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "i1g0",
+        "score": {
+          "ev": 1,
+          "kill": 1
+        },
+        "depth": 6,
+        "nodes": 282
+      },
+      "probe": {
+        "move": "i1g0",
+        "score": {
+          "ev": 1,
+          "kill": 1
+        },
+        "depth": 6,
+        "nodes": 5844
+      }
+    },
+    {
+      "deep": null,
+      "round": "20",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "a0a9",
+        "score": {
+          "ev": 0.3805
+        },
+        "depth": 3,
+        "nodes": 3880
+      },
+      "probe": {
+        "move": "a0a9",
+        "score": {
+          "ev": 0.4013
+        },
+        "depth": 2,
+        "nodes": 2854
+      }
+    },
+    {
+      "deep": null,
+      "round": "20",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b2c1",
+        "score": {
+          "ev": 0.8022
+        },
+        "depth": 3,
+        "nodes": 2429
+      },
+      "probe": {
+        "move": "b2c1",
+        "score": {
+          "ev": 0.8022
+        },
+        "depth": 2,
+        "nodes": 1832
+      }
+    },
+    {
+      "deep": null,
+      "round": "20",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.2616
+        },
+        "depth": 3,
+        "nodes": 7492
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.2521
+        },
+        "depth": 2,
+        "nodes": 1868
+      }
+    },
+    {
+      "deep": {
+        "move": "e6g5",
+        "score": {
+          "ev": 0.81
+        },
+        "depth": 6,
+        "nodes": 35515
+      },
+      "round": "20",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g6g5",
+        "score": {
+          "ev": 0.8299
+        },
+        "depth": 4,
+        "nodes": 7543
+      },
+      "probe": {
+        "move": "e6g5",
+        "score": {
+          "ev": 0.8409
+        },
+        "depth": 3,
+        "nodes": 5048
+      }
+    },
+    {
+      "deep": null,
+      "round": "20",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f2f6",
+        "score": {
+          "ev": 0.2129
+        },
+        "depth": 5,
+        "nodes": 6649
+      },
+      "probe": {
+        "move": "f2f6",
+        "score": {
+          "ev": 0.2488
+        },
+        "depth": 4,
+        "nodes": 5294
+      }
+    },
+    {
+      "deep": null,
+      "round": "20",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e9d9",
+        "score": {
+          "ev": 0.9234
+        },
+        "depth": 9,
+        "nodes": 6009
+      },
+      "probe": {
+        "move": "e9d9",
+        "score": {
+          "ev": 0.9234
+        },
+        "depth": 9,
+        "nodes": 6009
+      }
+    },
+    {
+      "deep": null,
+      "round": "20",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e4f6",
+        "score": {
+          "ev": 0.174
+        },
+        "depth": 7,
+        "nodes": 6226
+      },
+      "probe": {
+        "move": "e4f6",
+        "score": {
+          "ev": 0.174
+        },
+        "depth": 7,
+        "nodes": 6226
+      }
+    },
+    {
+      "deep": null,
+      "round": "20",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e8f8",
+        "score": {
+          "ev": 0.5231
+        },
+        "depth": 5,
+        "nodes": 4272
+      },
+      "probe": {
+        "move": "e8f8",
+        "score": {
+          "ev": 0.5231
+        },
+        "depth": 5,
+        "nodes": 4272
+      }
+    },
+    {
+      "deep": null,
+      "round": "21",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g4f2",
+        "score": {
+          "ev": 0.5646
+        },
+        "depth": 3,
+        "nodes": 6889
+      },
+      "probe": {
+        "move": "g4f2",
+        "score": {
+          "ev": 0.5628
+        },
+        "depth": 2,
+        "nodes": 2479
+      }
+    },
+    {
+      "deep": null,
+      "round": "21",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "e6e5",
+        "score": {
+          "ev": 0.4869
+        },
+        "depth": 3,
+        "nodes": 5930
+      },
+      "probe": {
+        "move": "e6e5",
+        "score": {
+          "ev": 0.47
+        },
+        "depth": 2,
+        "nodes": 4305
+      }
+    },
+    {
+      "deep": {
+        "move": "c6c4",
+        "score": {
+          "ev": 0.7595
+        },
+        "depth": 5,
+        "nodes": 18975
+      },
+      "round": "21",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "c6c4",
+        "score": {
+          "ev": 0.7115
+        },
+        "depth": 3,
+        "nodes": 5947
+      },
+      "probe": {
+        "move": "h8h5",
+        "score": {
+          "ev": 0.714
+        },
+        "depth": 2,
+        "nodes": 1524
+      }
+    },
+    {
+      "deep": null,
+      "round": "21",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "b7b3",
+        "score": {
+          "ev": 0.457
+        },
+        "depth": 3,
+        "nodes": 3051
+      },
+      "probe": {
+        "move": "b7b3",
+        "score": {
+          "ev": 0.457
+        },
+        "depth": 3,
+        "nodes": 3051
+      }
+    },
+    {
+      "deep": {
+        "move": "a0b0",
+        "score": {
+          "ev": 0.8635
+        },
+        "depth": 7,
+        "nodes": 63468
+      },
+      "round": "21",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "a0b0",
+        "score": {
+          "ev": 0.8501
+        },
+        "depth": 4,
+        "nodes": 2772
+      },
+      "probe": {
+        "move": "g2d2",
+        "score": {
+          "ev": 0.8732
+        },
+        "depth": 4,
+        "nodes": 6158
+      }
+    },
+    {
+      "deep": null,
+      "round": "21",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "d3c1",
+        "score": {
+          "ev": 0.0414
+        },
+        "depth": 6,
+        "nodes": 6499
+      },
+      "probe": {
+        "move": "d3c1",
+        "score": {
+          "ev": 0.0414
+        },
+        "depth": 6,
+        "nodes": 6499
+      }
+    },
+    {
+      "deep": null,
+      "round": "21",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g2a2",
+        "score": {
+          "ev": 0.9694
+        },
+        "depth": 5,
+        "nodes": 2907
+      },
+      "probe": {
+        "move": "g2a2",
+        "score": {
+          "ev": 0.9735
+        },
+        "depth": 5,
+        "nodes": 6907
+      }
+    },
+    {
+      "deep": null,
+      "round": "21",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c8b9",
+        "score": {
+          "ev": 0.5
+        },
+        "depth": 11,
+        "nodes": 5816
+      },
+      "probe": {
+        "move": "c8b9",
+        "score": {
+          "ev": 0.5
+        },
+        "depth": 11,
+        "nodes": 5816
+      }
+    },
+    {
+      "deep": null,
+      "round": "22",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "e1d3",
+        "score": {
+          "ev": 0.5449
+        },
+        "depth": 3,
+        "nodes": 7636
+      },
+      "probe": {
+        "move": "e1d3",
+        "score": {
+          "ev": 0.5443
+        },
+        "depth": 2,
+        "nodes": 2781
+      }
+    },
+    {
+      "deep": null,
+      "round": "22",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.4825
+        },
+        "depth": 2,
+        "nodes": 1497
+      },
+      "probe": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.4825
+        },
+        "depth": 2,
+        "nodes": 1497
+      }
+    },
+    {
+      "deep": null,
+      "round": "22",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g2e2",
+        "score": {
+          "ev": 0.2432
+        },
+        "depth": 3,
+        "nodes": 2015
+      },
+      "probe": {
+        "move": "g2e2",
+        "score": {
+          "ev": 0.2432
+        },
+        "depth": 3,
+        "nodes": 2015
+      }
+    },
+    {
+      "deep": null,
+      "round": "22",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b7c7",
+        "score": {
+          "ev": 0.7618
+        },
+        "depth": 4,
+        "nodes": 1895
+      },
+      "probe": {
+        "move": "b7c7",
+        "score": {
+          "ev": 0.7618
+        },
+        "depth": 4,
+        "nodes": 1895
+      }
+    },
+    {
+      "deep": null,
+      "round": "22",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c3c4",
+        "score": {
+          "ev": 0.4825
+        },
+        "depth": 4,
+        "nodes": 3195
+      },
+      "probe": {
+        "move": "c3c4",
+        "score": {
+          "ev": 0.4888
+        },
+        "depth": 3,
+        "nodes": 3455
+      }
+    },
+    {
+      "deep": null,
+      "round": "22",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e9d9",
+        "score": {
+          "ev": 0.1931
+        },
+        "depth": 8,
+        "nodes": 6127
+      },
+      "probe": {
+        "move": "e9d9",
+        "score": {
+          "ev": 0.1931
+        },
+        "depth": 8,
+        "nodes": 6127
+      }
+    },
+    {
+      "deep": null,
+      "round": "22",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c4d5",
+        "score": {
+          "ev": 1,
+          "kill": 3
+        },
+        "depth": 8,
+        "nodes": 6104
+      },
+      "probe": {
+        "move": "c4d5",
+        "score": {
+          "ev": 1,
+          "kill": 3
+        },
+        "depth": 8,
+        "nodes": 6104
+      }
+    },
+    {
+      "deep": null,
+      "round": "23",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.5012
+        },
+        "depth": 2,
+        "nodes": 1008
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.5012
+        },
+        "depth": 2,
+        "nodes": 2709
+      }
+    },
+    {
+      "deep": null,
+      "round": "23",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g6g5",
+        "score": {
+          "ev": 0.6468
+        },
+        "depth": 3,
+        "nodes": 7226
+      },
+      "probe": {
+        "move": "g6g5",
+        "score": {
+          "ev": 0.6726
+        },
+        "depth": 2,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "23",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "f0e1",
+        "score": {
+          "ev": 0.3407
+        },
+        "depth": 3,
+        "nodes": 6117
+      },
+      "probe": {
+        "move": "f0e1",
+        "score": {
+          "ev": 0.3532
+        },
+        "depth": 2,
+        "nodes": 2280
+      }
+    },
+    {
+      "deep": null,
+      "round": "23",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.6365
+        },
+        "depth": 4,
+        "nodes": 7052
+      },
+      "probe": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.6353
+        },
+        "depth": 3,
+        "nodes": 4889
+      }
+    },
+    {
+      "deep": null,
+      "round": "23",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "c6d5",
+        "score": {
+          "ev": 0.5119
+        },
+        "depth": 4,
+        "nodes": 2861
+      },
+      "probe": {
+        "move": "c6d5",
+        "score": {
+          "ev": 0.5119
+        },
+        "depth": 4,
+        "nodes": 2861
+      }
+    },
+    {
+      "deep": null,
+      "round": "23",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.7271
+        },
+        "depth": 4,
+        "nodes": 5982
+      },
+      "probe": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.7271
+        },
+        "depth": 4,
+        "nodes": 5982
+      }
+    },
+    {
+      "deep": null,
+      "round": "23",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "c4c5",
+        "score": {
+          "ev": 0.4409
+        },
+        "depth": 4,
+        "nodes": 5228
+      },
+      "probe": {
+        "move": "c4c5",
+        "score": {
+          "ev": 0.4409
+        },
+        "depth": 4,
+        "nodes": 5228
+      }
+    },
+    {
+      "deep": null,
+      "round": "23",
+      "ply": 41,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.5726
+        },
+        "depth": 5,
+        "nodes": 5834
+      },
+      "probe": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.5726
+        },
+        "depth": 5,
+        "nodes": 5834
+      }
+    },
+    {
+      "deep": null,
+      "round": "24",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g3g4",
+        "score": {
+          "ev": 0.5702
+        },
+        "depth": 2,
+        "nodes": 1196
+      },
+      "probe": {
+        "move": "g3g4",
+        "score": {
+          "ev": 0.5702
+        },
+        "depth": 2,
+        "nodes": 3342
+      }
+    },
+    {
+      "deep": null,
+      "round": "24",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g5g4",
+        "score": {
+          "ev": 0.4576
+        },
+        "depth": 4,
+        "nodes": 7678
+      },
+      "probe": {
+        "move": "g5g4",
+        "score": {
+          "ev": 0.4483
+        },
+        "depth": 2,
+        "nodes": 1796
+      }
+    },
+    {
+      "deep": null,
+      "round": "24",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.4452
+        },
+        "depth": 2,
+        "nodes": 1263
+      },
+      "probe": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.4452
+        },
+        "depth": 2,
+        "nodes": 3046
+      }
+    },
+    {
+      "deep": null,
+      "round": "24",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e7f7",
+        "score": {
+          "ev": 0.7384
+        },
+        "depth": 5,
+        "nodes": 3629
+      },
+      "probe": {
+        "move": "e7f7",
+        "score": {
+          "ev": 0.7384
+        },
+        "depth": 5,
+        "nodes": 3629
+      }
+    },
+    {
+      "deep": null,
+      "round": "24",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e1c3",
+        "score": {
+          "ev": 0.4675
+        },
+        "depth": 4,
+        "nodes": 3240
+      },
+      "probe": {
+        "move": "e1c3",
+        "score": {
+          "ev": 0.4675
+        },
+        "depth": 4,
+        "nodes": 3240
+      }
+    },
+    {
+      "deep": null,
+      "round": "24",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c7d6",
+        "score": {
+          "ev": 0.4237
+        },
+        "depth": 5,
+        "nodes": 5189
+      },
+      "probe": {
+        "move": "c7d6",
+        "score": {
+          "ev": 0.4237
+        },
+        "depth": 5,
+        "nodes": 5189
+      }
+    },
+    {
+      "deep": null,
+      "round": "24",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "d1d6",
+        "score": {
+          "ev": 0.9002
+        },
+        "depth": 6,
+        "nodes": 6602
+      },
+      "probe": {
+        "move": "d1d6",
+        "score": {
+          "ev": 0.9002
+        },
+        "depth": 6,
+        "nodes": 6602
+      }
+    },
+    {
+      "deep": null,
+      "round": "24",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a8i8",
+        "score": {
+          "ev": 0.1256
+        },
+        "depth": 6,
+        "nodes": 5142
+      },
+      "probe": {
+        "move": "a8i8",
+        "score": {
+          "ev": 0.1256
+        },
+        "depth": 6,
+        "nodes": 5142
+      }
+    },
+    {
+      "deep": null,
+      "round": "25",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g3g4",
+        "score": {
+          "ev": 0.7521
+        },
+        "depth": 2,
+        "nodes": 1014
+      },
+      "probe": {
+        "move": "g3g4",
+        "score": {
+          "ev": 0.7521
+        },
+        "depth": 2,
+        "nodes": 3890
+      }
+    },
+    {
+      "deep": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.266
+        },
+        "depth": 5,
+        "nodes": 45703
+      },
+      "round": "25",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.2709
+        },
+        "depth": 3,
+        "nodes": 6867
+      },
+      "probe": {
+        "move": "g5f4",
+        "score": {
+          "ev": 0.2891
+        },
+        "depth": 2,
+        "nodes": 1224
+      }
+    },
+    {
+      "deep": null,
+      "round": "25",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g7g6",
+        "score": {
+          "ev": 0.7369
+        },
+        "depth": 3,
+        "nodes": 2437
+      },
+      "probe": {
+        "move": "g7g6",
+        "score": {
+          "ev": 0.7369
+        },
+        "depth": 3,
+        "nodes": 2437
+      }
+    },
+    {
+      "deep": null,
+      "round": "25",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c5c4",
+        "score": {
+          "ev": 0.832
+        },
+        "depth": 4,
+        "nodes": 7055
+      },
+      "probe": {
+        "move": "c5c4",
+        "score": {
+          "ev": 0.8077
+        },
+        "depth": 3,
+        "nodes": 5964
+      }
+    },
+    {
+      "deep": null,
+      "round": "25",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.1509
+        },
+        "depth": 4,
+        "nodes": 7160
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.1509
+        },
+        "depth": 4,
+        "nodes": 7160
+      }
+    },
+    {
+      "deep": null,
+      "round": "25",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "d4c4",
+        "score": {
+          "ev": 0.9364
+        },
+        "depth": 4,
+        "nodes": 2957
+      },
+      "probe": {
+        "move": "d4c4",
+        "score": {
+          "ev": 0.9364
+        },
+        "depth": 4,
+        "nodes": 5437
+      }
+    },
+    {
+      "deep": null,
+      "round": "25",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b2b5",
+        "score": {
+          "ev": 0.0817
+        },
+        "depth": 4,
+        "nodes": 2877
+      },
+      "probe": {
+        "move": "b2b5",
+        "score": {
+          "ev": 0.0817
+        },
+        "depth": 4,
+        "nodes": 2877
+      }
+    },
+    {
+      "deep": null,
+      "round": "25",
+      "ply": 41,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "a9a5",
+        "score": {
+          "ev": 0.9803
+        },
+        "depth": 5,
+        "nodes": 5544
+      },
+      "probe": {
+        "move": "a9a5",
+        "score": {
+          "ev": 0.9758
+        },
+        "depth": 4,
+        "nodes": 6161
+      }
+    },
+    {
+      "deep": null,
+      "round": "26",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c4e4",
+        "score": {
+          "ev": 0.7769
+        },
+        "depth": 3,
+        "nodes": 5126
+      },
+      "probe": {
+        "move": "c4e4",
+        "score": {
+          "ev": 0.7769
+        },
+        "depth": 3,
+        "nodes": 7601
+      }
+    },
+    {
+      "deep": null,
+      "round": "26",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "d9e8",
+        "score": {
+          "ev": 0.1802
+        },
+        "depth": 3,
+        "nodes": 6504
+      },
+      "probe": {
+        "move": "d9e8",
+        "score": {
+          "ev": 0.1802
+        },
+        "depth": 2,
+        "nodes": 8012
+      }
+    },
+    {
+      "deep": {
+        "move": "e5b5",
+        "score": {
+          "ev": 0.9777
+        },
+        "depth": 7,
+        "nodes": 58842
+      },
+      "round": "26",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "e5b5",
+        "score": {
+          "ev": 0.9727
+        },
+        "depth": 5,
+        "nodes": 6842
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.9705
+        },
+        "depth": 3,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "26",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c6c5",
+        "score": {
+          "ev": 0.0033
+        },
+        "depth": 4,
+        "nodes": 3777
+      },
+      "probe": {
+        "move": "c6c5",
+        "score": {
+          "ev": 0.0033
+        },
+        "depth": 3,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": null,
+      "round": "26",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "d4b4",
+        "score": {
+          "ev": 0.9954
+        },
+        "depth": 4,
+        "nodes": 2356
+      },
+      "probe": {
+        "move": "d4b4",
+        "score": {
+          "ev": 0.9954
+        },
+        "depth": 3,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": {
+        "move": "a3b2",
+        "score": {
+          "ev": 0.0015
+        },
+        "depth": 7,
+        "nodes": 56897
+      },
+      "round": "26",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "d9e9",
+        "score": {
+          "ev": 0.0019
+        },
+        "depth": 4,
+        "nodes": 3943
+      },
+      "probe": {
+        "move": "a3b2",
+        "score": {
+          "ev": 0.0022
+        },
+        "depth": 4,
+        "nodes": 5738
+      }
+    },
+    {
+      "deep": null,
+      "round": "26",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "d4d6",
+        "score": {
+          "ev": 1,
+          "kill": 2
+        },
+        "depth": 7,
+        "nodes": 774
+      },
+      "probe": {
+        "move": "d4d6",
+        "score": {
+          "ev": 1,
+          "kill": 2
+        },
+        "depth": 7,
+        "nodes": 774
+      }
+    },
+    {
+      "deep": null,
+      "round": "27",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "a4c6",
+        "score": {
+          "ev": 0.5025
+        },
+        "depth": 2,
+        "nodes": 1052
+      },
+      "probe": {
+        "move": "a4c6",
+        "score": {
+          "ev": 0.5025
+        },
+        "depth": 2,
+        "nodes": 2229
+      }
+    },
+    {
+      "deep": null,
+      "round": "27",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g7h7",
+        "score": {
+          "ev": 0.2002
+        },
+        "depth": 5,
+        "nodes": 6463
+      },
+      "probe": {
+        "move": "g7h7",
+        "score": {
+          "ev": 0.2002
+        },
+        "depth": 3,
+        "nodes": 3950
+      }
+    },
+    {
+      "deep": null,
+      "round": "27",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "e6f6",
+        "score": {
+          "ev": 0.9378
+        },
+        "depth": 5,
+        "nodes": 4845
+      },
+      "probe": {
+        "move": "e6f6",
+        "score": {
+          "ev": 0.9409
+        },
+        "depth": 4,
+        "nodes": 3757
+      }
+    },
+    {
+      "deep": null,
+      "round": "27",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "e9f9",
+        "score": {
+          "ev": 0.0493
+        },
+        "depth": 4,
+        "nodes": 2815
+      },
+      "probe": {
+        "move": "e9f9",
+        "score": {
+          "ev": 0.0493
+        },
+        "depth": 4,
+        "nodes": 2815
+      }
+    },
+    {
+      "deep": null,
+      "round": "27",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b8d7",
+        "score": {
+          "ev": 0.9877
+        },
+        "depth": 6,
+        "nodes": 5618
+      },
+      "probe": {
+        "move": "b8d7",
+        "score": {
+          "ev": 0.9921
+        },
+        "depth": 4,
+        "nodes": 4250
+      }
+    },
+    {
+      "deep": null,
+      "round": "27",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "a9b9",
+        "score": {
+          "ev": 0.0936
+        },
+        "depth": 4,
+        "nodes": 4898
+      },
+      "probe": {
+        "move": "a9b9",
+        "score": {
+          "ev": 0.0936
+        },
+        "depth": 4,
+        "nodes": 4898
+      }
+    },
+    {
+      "deep": null,
+      "round": "27",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "e0f0",
+        "score": {
+          "ev": 0.9825
+        },
+        "depth": 7,
+        "nodes": 7508
+      },
+      "probe": {
+        "move": "e0f0",
+        "score": {
+          "ev": 0.9825
+        },
+        "depth": 7,
+        "nodes": 7508
+      }
+    },
+    {
+      "deep": null,
+      "round": "27",
+      "ply": 41,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "a9c9",
+        "score": {
+          "ev": 0.1347
+        },
+        "depth": 5,
+        "nodes": 7163
+      },
+      "probe": {
+        "move": "a9c9",
+        "score": {
+          "ev": 0.1347
+        },
+        "depth": 5,
+        "nodes": 7163
+      }
+    },
+    {
+      "deep": null,
+      "round": "28",
+      "ply": 6,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "a4c6",
+        "score": {
+          "ev": 0.7913
+        },
+        "depth": 3,
+        "nodes": 4349
+      },
+      "probe": {
+        "move": "a4c6",
+        "score": {
+          "ev": 0.7883
+        },
+        "depth": 2,
+        "nodes": 1700
+      }
+    },
+    {
+      "deep": null,
+      "round": "28",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.5757
+        },
+        "depth": 4,
+        "nodes": 7091
+      },
+      "probe": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.6195
+        },
+        "depth": 2,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "28",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g6h6",
+        "score": {
+          "ev": 0.856
+        },
+        "depth": 5,
+        "nodes": 4036
+      },
+      "probe": {
+        "move": "g6h6",
+        "score": {
+          "ev": 0.856
+        },
+        "depth": 5,
+        "nodes": 4036
+      }
+    },
+    {
+      "deep": null,
+      "round": "28",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "f5f4",
+        "score": {
+          "ev": 0.2694
+        },
+        "depth": 3,
+        "nodes": 2050
+      },
+      "probe": {
+        "move": "f5f4",
+        "score": {
+          "ev": 0.2694
+        },
+        "depth": 3,
+        "nodes": 3078
+      }
+    },
+    {
+      "deep": null,
+      "round": "28",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "e4b4",
+        "score": {
+          "ev": 0.9984
+        },
+        "depth": 7,
+        "nodes": 6620
+      },
+      "probe": {
+        "move": "e4b4",
+        "score": {
+          "ev": 0.9984
+        },
+        "depth": 7,
+        "nodes": 6620
+      }
+    },
+    {
+      "deep": null,
+      "round": "28",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "f5f4",
+        "score": {
+          "ev": 0.0002
+        },
+        "depth": 5,
+        "nodes": 3205
+      },
+      "probe": {
+        "move": "f5f4",
+        "score": {
+          "ev": 0.0002
+        },
+        "depth": 5,
+        "nodes": 5342
+      }
+    },
+    {
+      "deep": null,
+      "round": "28",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "h8d8",
+        "score": {
+          "ev": 1,
+          "kill": 3
+        },
+        "depth": 6,
+        "nodes": 6285
+      },
+      "probe": {
+        "move": "h8d8",
+        "score": {
+          "ev": 1,
+          "kill": 3
+        },
+        "depth": 6,
+        "nodes": 6285
+      }
+    },
+    {
+      "deep": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.6324
+        },
+        "depth": 4,
+        "nodes": 39353
+      },
+      "round": "29",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "a4e4",
+        "score": {
+          "ev": 0.6411
+        },
+        "depth": 2,
+        "nodes": 2176
+      },
+      "probe": {
+        "move": "e3e4",
+        "score": {
+          "ev": 0.6242
+        },
+        "depth": 2,
+        "nodes": 3120
+      }
+    },
+    {
+      "deep": null,
+      "round": "29",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b7b2",
+        "score": {
+          "ev": 0.3589
+        },
+        "depth": 3,
+        "nodes": 3275
+      },
+      "probe": {
+        "move": "b7b2",
+        "score": {
+          "ev": 0.3758
+        },
+        "depth": 2,
+        "nodes": 2424
+      }
+    },
+    {
+      "deep": null,
+      "round": "29",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g4i6",
+        "score": {
+          "ev": 0.4134
+        },
+        "depth": 3,
+        "nodes": 4247
+      },
+      "probe": {
+        "move": "g4i6",
+        "score": {
+          "ev": 0.4134
+        },
+        "depth": 3,
+        "nodes": 4247
+      }
+    },
+    {
+      "deep": null,
+      "round": "29",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g0g3",
+        "score": {
+          "ev": 0.9609
+        },
+        "depth": 4,
+        "nodes": 2137
+      },
+      "probe": {
+        "move": "g0g3",
+        "score": {
+          "ev": 0.9609
+        },
+        "depth": 4,
+        "nodes": 5440
+      }
+    },
+    {
+      "deep": null,
+      "round": "29",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.0442
+        },
+        "depth": 3,
+        "nodes": 3900
+      },
+      "probe": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.0442
+        },
+        "depth": 3,
+        "nodes": 5948
+      }
+    },
+    {
+      "deep": null,
+      "round": "29",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "e0d0",
+        "score": {
+          "ev": 0.9985
+        },
+        "depth": 6,
+        "nodes": 4578
+      },
+      "probe": {
+        "move": "e0d0",
+        "score": {
+          "ev": 0.9983
+        },
+        "depth": 5,
+        "nodes": 6796
+      }
+    },
+    {
+      "deep": null,
+      "round": "29",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "e1f1",
+        "score": {
+          "ev": 0.0062
+        },
+        "depth": 6,
+        "nodes": 5405
+      },
+      "probe": {
+        "move": "e1f1",
+        "score": {
+          "ev": 0.0062
+        },
+        "depth": 6,
+        "nodes": 5405
+      }
+    },
+    {
+      "deep": null,
+      "round": "29",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g0g1",
+        "score": {
+          "ev": 0.9997
+        },
+        "depth": 7,
+        "nodes": 4454
+      },
+      "probe": {
+        "move": "g0g1",
+        "score": {
+          "ev": 0.9997
+        },
+        "depth": 7,
+        "nodes": 4454
+      }
+    },
+    {
+      "deep": null,
+      "round": "30",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.5609
+        },
+        "depth": 3,
+        "nodes": 6374
+      },
+      "probe": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.5535
+        },
+        "depth": 2,
+        "nodes": 2391
+      }
+    },
+    {
+      "deep": null,
+      "round": "30",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c7e7",
+        "score": {
+          "ev": 0.5665
+        },
+        "depth": 3,
+        "nodes": 2770
+      },
+      "probe": {
+        "move": "c7e7",
+        "score": {
+          "ev": 0.5665
+        },
+        "depth": 3,
+        "nodes": 7633
+      }
+    },
+    {
+      "deep": null,
+      "round": "30",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.3971
+        },
+        "depth": 3,
+        "nodes": 4375
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.3971
+        },
+        "depth": 3,
+        "nodes": 4375
+      }
+    },
+    {
+      "deep": null,
+      "round": "30",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "a5a4",
+        "score": {
+          "ev": 0.7047
+        },
+        "depth": 3,
+        "nodes": 2791
+      },
+      "probe": {
+        "move": "a5a4",
+        "score": {
+          "ev": 0.7047
+        },
+        "depth": 3,
+        "nodes": 4883
+      }
+    },
+    {
+      "deep": null,
+      "round": "30",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h0h1",
+        "score": {
+          "ev": 0.586
+        },
+        "depth": 4,
+        "nodes": 3991
+      },
+      "probe": {
+        "move": "h0h1",
+        "score": {
+          "ev": 0.586
+        },
+        "depth": 4,
+        "nodes": 3991
+      }
+    },
+    {
+      "deep": null,
+      "round": "30",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "d9e8",
+        "score": {
+          "ev": 0.3219
+        },
+        "depth": 5,
+        "nodes": 7435
+      },
+      "probe": {
+        "move": "d9e8",
+        "score": {
+          "ev": 0.3357
+        },
+        "depth": 4,
+        "nodes": 7193
+      }
+    },
+    {
+      "deep": null,
+      "round": "30",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c6c9",
+        "score": {
+          "ev": 1,
+          "kill": 1
+        },
+        "depth": 6,
+        "nodes": 187
+      },
+      "probe": {
+        "move": "c6c9",
+        "score": {
+          "ev": 1,
+          "kill": 1
+        },
+        "depth": 6,
+        "nodes": 187
+      }
+    },
+    {
+      "deep": null,
+      "round": "31",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.4317
+        },
+        "depth": 2,
+        "nodes": 1389
+      },
+      "probe": {
+        "move": "d0e1",
+        "score": {
+          "ev": 0.4317
+        },
+        "depth": 2,
+        "nodes": 4671
+      }
+    },
+    {
+      "deep": null,
+      "round": "31",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c5c3",
+        "score": {
+          "ev": 0.8662
+        },
+        "depth": 3,
+        "nodes": 6193
+      },
+      "probe": {
+        "move": "c5c3",
+        "score": {
+          "ev": 0.8749
+        },
+        "depth": 2,
+        "nodes": 3151
+      }
+    },
+    {
+      "deep": null,
+      "round": "31",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g0i2",
+        "score": {
+          "ev": 0.0556
+        },
+        "depth": 3,
+        "nodes": 3007
+      },
+      "probe": {
+        "move": "g0i2",
+        "score": {
+          "ev": 0.0556
+        },
+        "depth": 3,
+        "nodes": 5691
+      }
+    },
+    {
+      "deep": null,
+      "round": "31",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g4f4",
+        "score": {
+          "ev": 0.754
+        },
+        "depth": 5,
+        "nodes": 5355
+      },
+      "probe": {
+        "move": "g4f4",
+        "score": {
+          "ev": 0.7786
+        },
+        "depth": 4,
+        "nodes": 3399
+      }
+    },
+    {
+      "deep": null,
+      "round": "32",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.3959
+        },
+        "depth": 3,
+        "nodes": 3477
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.3959
+        },
+        "depth": 2,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": null,
+      "round": "32",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.6682
+        },
+        "depth": 3,
+        "nodes": 718
+      },
+      "probe": {
+        "move": "g9e7",
+        "score": {
+          "ev": 0.6682
+        },
+        "depth": 3,
+        "nodes": 718
+      }
+    },
+    {
+      "deep": null,
+      "round": "32",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g4g7",
+        "score": {
+          "ev": 0.2455
+        },
+        "depth": 4,
+        "nodes": 2829
+      },
+      "probe": {
+        "move": "g4g7",
+        "score": {
+          "ev": 0.2455
+        },
+        "depth": 4,
+        "nodes": 5152
+      }
+    },
+    {
+      "deep": null,
+      "round": "32",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g7g4",
+        "score": {
+          "ev": 0.8541
+        },
+        "depth": 4,
+        "nodes": 3041
+      },
+      "probe": {
+        "move": "g7g4",
+        "score": {
+          "ev": 0.8541
+        },
+        "depth": 4,
+        "nodes": 3041
+      }
+    },
+    {
+      "deep": null,
+      "round": "32",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c2e1",
+        "score": {
+          "ev": 0.1835
+        },
+        "depth": 5,
+        "nodes": 6629
+      },
+      "probe": {
+        "move": "c2e1",
+        "score": {
+          "ev": 0.1832
+        },
+        "depth": 4,
+        "nodes": 3879
+      }
+    },
+    {
+      "deep": null,
+      "round": "32",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.8042
+        },
+        "depth": 4,
+        "nodes": 3738
+      },
+      "probe": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.8042
+        },
+        "depth": 4,
+        "nodes": 3738
+      }
+    },
+    {
+      "deep": null,
+      "round": "32",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a0a3",
+        "score": {
+          "ev": 0.1551
+        },
+        "depth": 5,
+        "nodes": 5243
+      },
+      "probe": {
+        "move": "a0a3",
+        "score": {
+          "ev": 0.1551
+        },
+        "depth": 5,
+        "nodes": 5243
+      }
+    },
+    {
+      "deep": null,
+      "round": "32",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f3d3",
+        "score": {
+          "ev": 0.9947
+        },
+        "depth": 7,
+        "nodes": 2871
+      },
+      "probe": {
+        "move": "f3d3",
+        "score": {
+          "ev": 0.9947
+        },
+        "depth": 7,
+        "nodes": 2871
+      }
+    },
+    {
+      "deep": null,
+      "round": "33",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.4963
+        },
+        "depth": 3,
+        "nodes": 6879
+      },
+      "probe": {
+        "move": "b0c2",
+        "score": {
+          "ev": 0.4881
+        },
+        "depth": 2,
+        "nodes": 1799
+      }
+    },
+    {
+      "deep": null,
+      "round": "33",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.6846
+        },
+        "depth": 2,
+        "nodes": 1334
+      },
+      "probe": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.6846
+        },
+        "depth": 2,
+        "nodes": 3382
+      }
+    },
+    {
+      "deep": null,
+      "round": "33",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "b0b1",
+        "score": {
+          "ev": 0.1974
+        },
+        "depth": 4,
+        "nodes": 7056
+      },
+      "probe": {
+        "move": "b0b1",
+        "score": {
+          "ev": 0.1892
+        },
+        "depth": 3,
+        "nodes": 4809
+      }
+    },
+    {
+      "deep": null,
+      "round": "33",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.7883
+        },
+        "depth": 2,
+        "nodes": 1066
+      },
+      "probe": {
+        "move": "h7h0",
+        "score": {
+          "ev": 0.7883
+        },
+        "depth": 2,
+        "nodes": 2652
+      }
+    },
+    {
+      "deep": null,
+      "round": "33",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "i4g6",
+        "score": {
+          "ev": 0.19
+        },
+        "depth": 4,
+        "nodes": 3948
+      },
+      "probe": {
+        "move": "i4g6",
+        "score": {
+          "ev": 0.19
+        },
+        "depth": 4,
+        "nodes": 5894
+      }
+    },
+    {
+      "deep": {
+        "move": "d9e8",
+        "score": {
+          "ev": 0.9869
+        },
+        "depth": 8,
+        "nodes": 60178
+      },
+      "round": "33",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "d9e8",
+        "score": {
+          "ev": 0.9813
+        },
+        "depth": 5,
+        "nodes": 5127
+      },
+      "probe": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.977
+        },
+        "depth": 4,
+        "nodes": 6899
+      }
+    },
+    {
+      "deep": null,
+      "round": "33",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "e0e1",
+        "score": {
+          "ev": 0.0007
+        },
+        "depth": 8,
+        "nodes": 7940
+      },
+      "probe": {
+        "move": "e0e1",
+        "score": {
+          "ev": 0.0007
+        },
+        "depth": 8,
+        "nodes": 7940
+      }
+    },
+    {
+      "deep": null,
+      "round": "33",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "i6i5",
+        "score": {
+          "ev": 0.9998
+        },
+        "depth": 4,
+        "nodes": 5825
+      },
+      "probe": {
+        "move": "i6i5",
+        "score": {
+          "ev": 0.9998
+        },
+        "depth": 4,
+        "nodes": 5825
+      }
+    },
+    {
+      "deep": {
+        "move": "g3g4",
+        "score": {
+          "ev": 0.4341
+        },
+        "depth": 4,
+        "nodes": 16013
+      },
+      "round": "34",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "g3g4",
+        "score": {
+          "ev": 0.4256
+        },
+        "depth": 3,
+        "nodes": 7037
+      },
+      "probe": {
+        "move": "f0e1",
+        "score": {
+          "ev": 0.4128
+        },
+        "depth": 2,
+        "nodes": 2558
+      }
+    },
+    {
+      "deep": null,
+      "round": "34",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c7e7",
+        "score": {
+          "ev": 0.6017
+        },
+        "depth": 3,
+        "nodes": 3691
+      },
+      "probe": {
+        "move": "c7e7",
+        "score": {
+          "ev": 0.6017
+        },
+        "depth": 3,
+        "nodes": 7073
+      }
+    },
+    {
+      "deep": null,
+      "round": "34",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "h2h6",
+        "score": {
+          "ev": 0.6118
+        },
+        "depth": 4,
+        "nodes": 7068
+      },
+      "probe": {
+        "move": "h2h6",
+        "score": {
+          "ev": 0.6118
+        },
+        "depth": 4,
+        "nodes": 7068
+      }
+    },
+    {
+      "deep": null,
+      "round": "34",
+      "ply": 21,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "e8c7",
+        "score": {
+          "ev": 0.1243
+        },
+        "depth": 3,
+        "nodes": 3514
+      },
+      "probe": {
+        "move": "e8c7",
+        "score": {
+          "ev": 0.1243
+        },
+        "depth": 3,
+        "nodes": 4985
+      }
+    },
+    {
+      "deep": null,
+      "round": "34",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g0e2",
+        "score": {
+          "ev": 0.9535
+        },
+        "depth": 5,
+        "nodes": 3611
+      },
+      "probe": {
+        "move": "g0e2",
+        "score": {
+          "ev": 0.9535
+        },
+        "depth": 5,
+        "nodes": 3611
+      }
+    },
+    {
+      "deep": null,
+      "round": "34",
+      "ply": 31,
+      "view": "black",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.1982
+        },
+        "depth": 5,
+        "nodes": 5268
+      },
+      "probe": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.1982
+        },
+        "depth": 5,
+        "nodes": 5268
+      }
+    },
+    {
+      "deep": null,
+      "round": "34",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "b7c7",
+        "score": {
+          "ev": 0.9999
+        },
+        "depth": 6,
+        "nodes": 6377
+      },
+      "probe": {
+        "move": "b7c7",
+        "score": {
+          "ev": 0.9999
+        },
+        "depth": 6,
+        "nodes": 6377
+      }
+    },
+    {
+      "deep": null,
+      "round": "35",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.5517
+        },
+        "depth": 2,
+        "nodes": 1343
+      },
+      "probe": {
+        "move": "h0g2",
+        "score": {
+          "ev": 0.5517
+        },
+        "depth": 2,
+        "nodes": 2924
+      }
+    },
+    {
+      "deep": null,
+      "round": "35",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "b7b2",
+        "score": {
+          "ev": 0.495
+        },
+        "depth": 4,
+        "nodes": 5345
+      },
+      "probe": {
+        "move": "b7b2",
+        "score": {
+          "ev": 0.4869
+        },
+        "depth": 2,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "35",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.3876
+        },
+        "depth": 4,
+        "nodes": 3282
+      },
+      "probe": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.3876
+        },
+        "depth": 3,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "35",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "f7f1",
+        "score": {
+          "ev": 0.8134
+        },
+        "depth": 3,
+        "nodes": 1439
+      },
+      "probe": {
+        "move": "f7f1",
+        "score": {
+          "ev": 0.8134
+        },
+        "depth": 3,
+        "nodes": 2953
+      }
+    },
+    {
+      "deep": null,
+      "round": "35",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e0e1",
+        "score": {
+          "ev": 0,
+          "kill": -1
+        },
+        "depth": 6,
+        "nodes": 28
+      },
+      "probe": {
+        "move": "e0e1",
+        "score": {
+          "ev": 0,
+          "kill": -1
+        },
+        "depth": 6,
+        "nodes": 28
+      }
+    },
+    {
+      "deep": {
+        "move": "i4i9",
+        "score": {
+          "ev": 0.6142
+        },
+        "depth": 4,
+        "nodes": 13306
+      },
+      "round": "36",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "i4i9",
+        "score": {
+          "ev": 0.5939
+        },
+        "depth": 3,
+        "nodes": 7352
+      },
+      "probe": {
+        "move": "c3c4",
+        "score": {
+          "ev": 0.6023
+        },
+        "depth": 2,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": null,
+      "round": "36",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e6e5",
+        "score": {
+          "ev": 0.1496
+        },
+        "depth": 2,
+        "nodes": 2107
+      },
+      "probe": {
+        "move": "e6e5",
+        "score": {
+          "ev": 0.1496
+        },
+        "depth": 2,
+        "nodes": 2107
+      }
+    },
+    {
+      "deep": null,
+      "round": "36",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "g3f3",
+        "score": {
+          "ev": 0.9878
+        },
+        "depth": 6,
+        "nodes": 7164
+      },
+      "probe": {
+        "move": "g3f3",
+        "score": {
+          "ev": 0.9798
+        },
+        "depth": 3,
+        "nodes": 8001
+      }
+    },
+    {
+      "deep": null,
+      "round": "36",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e8f8",
+        "score": {
+          "ev": 0.0238
+        },
+        "depth": 7,
+        "nodes": 6188
+      },
+      "probe": {
+        "move": "e8f8",
+        "score": {
+          "ev": 0.0238
+        },
+        "depth": 7,
+        "nodes": 6188
+      }
+    },
+    {
+      "deep": null,
+      "round": "36",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a0a5",
+        "score": {
+          "ev": 0.9994
+        },
+        "depth": 5,
+        "nodes": 3829
+      },
+      "probe": {
+        "move": "a0a5",
+        "score": {
+          "ev": 0.9991
+        },
+        "depth": 4,
+        "nodes": 5627
+      }
+    },
+    {
+      "deep": null,
+      "round": "36",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b2b1",
+        "score": {
+          "ev": 0.0001
+        },
+        "depth": 4,
+        "nodes": 3591
+      },
+      "probe": {
+        "move": "b2b1",
+        "score": {
+          "ev": 0.0001
+        },
+        "depth": 4,
+        "nodes": 3591
+      }
+    },
+    {
+      "deep": null,
+      "round": "36",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e8a8",
+        "score": {
+          "ev": 1
+        },
+        "depth": 7,
+        "nodes": 7527
+      },
+      "probe": {
+        "move": "e8a8",
+        "score": {
+          "ev": 1
+        },
+        "depth": 7,
+        "nodes": 7527
+      }
+    },
+    {
+      "deep": null,
+      "round": "36",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "a7c9",
+        "score": {
+          "ev": 0
+        },
+        "depth": 6,
+        "nodes": 6438
+      },
+      "probe": {
+        "move": "a7c9",
+        "score": {
+          "ev": 0
+        },
+        "depth": 6,
+        "nodes": 6438
+      }
+    },
+    {
+      "deep": null,
+      "round": "37",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "a4c6",
+        "score": {
+          "ev": 0.6189
+        },
+        "depth": 2,
+        "nodes": 889
+      },
+      "probe": {
+        "move": "a4c6",
+        "score": {
+          "ev": 0.6189
+        },
+        "depth": 2,
+        "nodes": 3416
+      }
+    },
+    {
+      "deep": null,
+      "round": "37",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "g3e3",
+        "score": {
+          "ev": 0.6496
+        },
+        "depth": 4,
+        "nodes": 6369
+      },
+      "probe": {
+        "move": "g3e3",
+        "score": {
+          "ev": 0.6347
+        },
+        "depth": 2,
+        "nodes": 2957
+      }
+    },
+    {
+      "deep": {
+        "move": "c2e2",
+        "score": {
+          "ev": 0.3589
+        },
+        "depth": 5,
+        "nodes": 58863
+      },
+      "round": "37",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c2e2",
+        "score": {
+          "ev": 0.3864
+        },
+        "depth": 3,
+        "nodes": 4583
+      },
+      "probe": {
+        "move": "e4a4",
+        "score": {
+          "ev": 0.3452
+        },
+        "depth": 2,
+        "nodes": 1597
+      }
+    },
+    {
+      "deep": null,
+      "round": "37",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e9d9",
+        "score": {
+          "ev": 0.7558
+        },
+        "depth": 5,
+        "nodes": 4972
+      },
+      "probe": {
+        "move": "e9d9",
+        "score": {
+          "ev": 0.7795
+        },
+        "depth": 3,
+        "nodes": 3442
+      }
+    },
+    {
+      "deep": null,
+      "round": "37",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h5h6",
+        "score": {
+          "ev": 0.3084
+        },
+        "depth": 3,
+        "nodes": 3262
+      },
+      "probe": {
+        "move": "h5h6",
+        "score": {
+          "ev": 0.3084
+        },
+        "depth": 3,
+        "nodes": 4982
+      }
+    },
+    {
+      "deep": null,
+      "round": "37",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e8d7",
+        "score": {
+          "ev": 0.6786
+        },
+        "depth": 4,
+        "nodes": 2660
+      },
+      "probe": {
+        "move": "e8d7",
+        "score": {
+          "ev": 0.6786
+        },
+        "depth": 4,
+        "nodes": 2660
+      }
+    },
+    {
+      "deep": null,
+      "round": "37",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "e1b1",
+        "score": {
+          "ev": 0.6142
+        },
+        "depth": 3,
+        "nodes": 1252
+      },
+      "probe": {
+        "move": "e1b1",
+        "score": {
+          "ev": 0.6047
+        },
+        "depth": 3,
+        "nodes": 4067
+      }
+    },
+    {
+      "deep": null,
+      "round": "37",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c8e8",
+        "score": {
+          "ev": 0.8676
+        },
+        "depth": 5,
+        "nodes": 4258
+      },
+      "probe": {
+        "move": "c8e8",
+        "score": {
+          "ev": 0.8676
+        },
+        "depth": 5,
+        "nodes": 4258
+      }
+    },
+    {
+      "deep": null,
+      "round": "38",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "i4i9",
+        "score": {
+          "ev": 0.515
+        },
+        "depth": 4,
+        "nodes": 4526
+      },
+      "probe": {
+        "move": "i4i9",
+        "score": {
+          "ev": 0.5212
+        },
+        "depth": 3,
+        "nodes": 6387
+      }
+    },
+    {
+      "deep": null,
+      "round": "38",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b7b0",
+        "score": {
+          "ev": 0.4152
+        },
+        "depth": 2,
+        "nodes": 1264
+      },
+      "probe": {
+        "move": "b7b0",
+        "score": {
+          "ev": 0.4152
+        },
+        "depth": 2,
+        "nodes": 4902
+      }
+    },
+    {
+      "deep": {
+        "move": "g0i2",
+        "score": {
+          "ev": 0.5866
+        },
+        "depth": 5,
+        "nodes": 62502
+      },
+      "round": "38",
+      "ply": 16,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "i6h8",
+        "score": {
+          "ev": 0.5842
+        },
+        "depth": 4,
+        "nodes": 4147
+      },
+      "probe": {
+        "move": "g0i2",
+        "score": {
+          "ev": 0.6124
+        },
+        "depth": 3,
+        "nodes": 5237
+      }
+    },
+    {
+      "deep": null,
+      "round": "38",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c0d0",
+        "score": {
+          "ev": 0.8842
+        },
+        "depth": 4,
+        "nodes": 2777
+      },
+      "probe": {
+        "move": "c0d0",
+        "score": {
+          "ev": 0.8842
+        },
+        "depth": 4,
+        "nodes": 3607
+      }
+    },
+    {
+      "deep": null,
+      "round": "38",
+      "ply": 26,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "h2f2",
+        "score": {
+          "ev": 0.1904
+        },
+        "depth": 5,
+        "nodes": 4879
+      },
+      "probe": {
+        "move": "h2f2",
+        "score": {
+          "ev": 0.1904
+        },
+        "depth": 5,
+        "nodes": 4879
+      }
+    },
+    {
+      "deep": null,
+      "round": "38",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c6i6",
+        "score": {
+          "ev": 0.9998
+        },
+        "depth": 6,
+        "nodes": 7396
+      },
+      "probe": {
+        "move": "c6i6",
+        "score": {
+          "ev": 0.9998
+        },
+        "depth": 6,
+        "nodes": 7396
+      }
+    },
+    {
+      "deep": null,
+      "round": "38",
+      "ply": 36,
+      "view": "red",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "c2c9",
+        "score": {
+          "ev": 0.0003
+        },
+        "depth": 6,
+        "nodes": 5434
+      },
+      "probe": {
+        "move": "c2c9",
+        "score": {
+          "ev": 0.0003
+        },
+        "depth": 4,
+        "nodes": 1901
+      }
+    },
+    {
+      "deep": null,
+      "round": "38",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "b2c4",
+        "score": {
+          "ev": 0.9998
+        },
+        "depth": 5,
+        "nodes": 6345
+      },
+      "probe": {
+        "move": "b2c4",
+        "score": {
+          "ev": 0.9998
+        },
+        "depth": 5,
+        "nodes": 6345
+      }
+    },
+    {
+      "deep": null,
+      "round": "39",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "g3g4",
+        "score": {
+          "ev": 0.3357
+        },
+        "depth": 3,
+        "nodes": 5054
+      },
+      "probe": {
+        "move": "g3g4",
+        "score": {
+          "ev": 0.3274
+        },
+        "depth": 2,
+        "nodes": 3126
+      }
+    },
+    {
+      "deep": {
+        "move": "b9c7",
+        "score": {
+          "ev": 0.5987
+        },
+        "depth": 4,
+        "nodes": 29557
+      },
+      "round": "39",
+      "ply": 11,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "f9e8",
+        "score": {
+          "ev": 0.6017
+        },
+        "depth": 3,
+        "nodes": 7778
+      },
+      "probe": {
+        "move": "h9g7",
+        "score": {
+          "ev": 0.6059
+        },
+        "depth": 2,
+        "nodes": 2338
+      }
+    },
+    {
+      "deep": null,
+      "round": "39",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "f2e4",
+        "score": {
+          "ev": 0.2051
+        },
+        "depth": 3,
+        "nodes": 2678
+      },
+      "probe": {
+        "move": "f2e4",
+        "score": {
+          "ev": 0.2051
+        },
+        "depth": 3,
+        "nodes": 5537
+      }
+    },
+    {
+      "deep": null,
+      "round": "39",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "h2h0",
+        "score": {
+          "ev": 0.9218
+        },
+        "depth": 5,
+        "nodes": 3524
+      },
+      "probe": {
+        "move": "h2h0",
+        "score": {
+          "ev": 0.9
+        },
+        "depth": 4,
+        "nodes": 2755
+      }
+    },
+    {
+      "deep": null,
+      "round": "39",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "e1d1",
+        "score": {
+          "ev": 0,
+          "kill": -2
+        },
+        "depth": 7,
+        "nodes": 299
+      },
+      "probe": {
+        "move": "e1d1",
+        "score": {
+          "ev": 0,
+          "kill": -2
+        },
+        "depth": 7,
+        "nodes": 299
+      }
+    },
+    {
+      "deep": null,
+      "round": "40",
+      "ply": 6,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c3c4",
+        "score": {
+          "ev": 0.6548
+        },
+        "depth": 3,
+        "nodes": 4977
+      },
+      "probe": {
+        "move": "c3c4",
+        "score": {
+          "ev": 0.6548
+        },
+        "depth": 2,
+        "nodes": 8000
+      }
+    },
+    {
+      "deep": null,
+      "round": "40",
+      "ply": 11,
+      "view": "black",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "f5f4",
+        "score": {
+          "ev": 0.6485
+        },
+        "depth": 4,
+        "nodes": 4012
+      },
+      "probe": {
+        "move": "f5f4",
+        "score": {
+          "ev": 0.6676
+        },
+        "depth": 2,
+        "nodes": 1461
+      }
+    },
+    {
+      "deep": null,
+      "round": "40",
+      "ply": 16,
+      "view": "red",
+      "private": false,
+      "hidden": false,
+      "base": {
+        "move": "c4c5",
+        "score": {
+          "ev": 0.4533
+        },
+        "depth": 3,
+        "nodes": 4154
+      },
+      "probe": {
+        "move": "c4c5",
+        "score": {
+          "ev": 0.4533
+        },
+        "depth": 3,
+        "nodes": 4154
+      }
+    },
+    {
+      "deep": null,
+      "round": "40",
+      "ply": 21,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "f4f5",
+        "score": {
+          "ev": 0.6905
+        },
+        "depth": 4,
+        "nodes": 2406
+      },
+      "probe": {
+        "move": "f4f5",
+        "score": {
+          "ev": 0.6905
+        },
+        "depth": 4,
+        "nodes": 5788
+      }
+    },
+    {
+      "deep": null,
+      "round": "40",
+      "ply": 26,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.3624
+        },
+        "depth": 5,
+        "nodes": 4506
+      },
+      "probe": {
+        "move": "c0e2",
+        "score": {
+          "ev": 0.3441
+        },
+        "depth": 3,
+        "nodes": 5421
+      }
+    },
+    {
+      "deep": null,
+      "round": "40",
+      "ply": 31,
+      "view": "black",
+      "private": true,
+      "hidden": false,
+      "base": {
+        "move": "i2h2",
+        "score": {
+          "ev": 0.7479
+        },
+        "depth": 5,
+        "nodes": 6859
+      },
+      "probe": {
+        "move": "i2h2",
+        "score": {
+          "ev": 0.7479
+        },
+        "depth": 5,
+        "nodes": 6859
+      }
+    },
+    {
+      "deep": null,
+      "round": "40",
+      "ply": 36,
+      "view": "red",
+      "private": false,
+      "hidden": true,
+      "base": {
+        "move": "h6g6",
+        "score": {
+          "ev": 0.3894
+        },
+        "depth": 3,
+        "nodes": 2721
+      },
+      "probe": {
+        "move": "h6g6",
+        "score": {
+          "ev": 0.3894
+        },
+        "depth": 3,
+        "nodes": 3365
+      }
+    },
+    {
+      "deep": null,
+      "round": "40",
+      "ply": 41,
+      "view": "black",
+      "private": true,
+      "hidden": true,
+      "base": {
+        "move": "i3g2",
+        "score": {
+          "ev": 0.7622
+        },
+        "depth": 6,
+        "nodes": 6274
+      },
+      "probe": {
+        "move": "i3g2",
+        "score": {
+          "ev": 0.7622
+        },
+        "depth": 6,
+        "nodes": 6274
+      }
+    }
+  ]
+}

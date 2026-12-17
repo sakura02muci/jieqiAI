@@ -27,16 +27,18 @@ const nets = {
 };
 function engine(name) {
   let spec;
+  const variant=['fish-off','fish-sham','fish-v11'].includes(name);
+  const base=variant?'jieqifish':name;
   if (modes.includes(name)||name==='expert') spec={command:process.execPath,args:[resolve(root,'src/jep-ismcts.mjs'),name],cwd:root,env:{...process.env,JIEQI_STATS:resolve(dir,'usage-'+name+'.jsonl')}};
   else if (name==='baseline') spec={command:process.execPath,args:[resolve(vendor,'standard/reference/engine/baseline.js')],cwd:vendor};
-  else if (Object.hasOwn(nets,name)) {
-    const [ext,digest]=nets[name], model=resolve(root,'external',name+'.'+ext);
+  else if (Object.hasOwn(nets,base)) {
+    const [ext,digest]=nets[base], model=resolve(root,'external',base+'.'+ext);
     if (createHash('sha256').update(readFileSync(model)).digest('hex')!==digest) throw new Error('invalid model');
-    const command=resolve(root,'external',name+(process.platform==='win32'?'.exe':''));
+    const command=resolve(root,'external',(variant?'fish-belief':name)+(process.platform==='win32'?'.exe':''));
     if(!existsSync(command)) throw new Error('missing '+command);
-    spec={command,args:[],cwd:resolve(root,'external'),env:{...process.env,JIEQI_NET:model}};
+    spec={command,args:[],cwd:resolve(root,'external'),env:{...process.env,JIEQI_NET:model,...(variant?{BELIEF_MODE:name.slice(5),BELIEF_TRACE:resolve(dir,name+'.jsonl')}:{})}};
   } else throw new Error('unknown engine '+name);
-  return {name,id:name,spec,options:Object.hasOwn(nets,name)?{threads:1,move_overhead_ms:2,hash_mb:32}:{}};
+  return {name,id:name,spec,options:Object.hasOwn(nets,base)?{threads:1,move_overhead_ms:2,hash_mb:32}:{}};
 }
 const engines=[engine(opt('a','v5')),engine(opt('b','v2'))];
 if(existsSync(dir)) throw new Error('choose a new output directory');
@@ -65,6 +67,17 @@ summary.usage=engines.map(({name})=>{
   return {name,reports:rows.length,maxRSSKiB:Math.max(...rows.map(r=>r.rssKiB)),
     ...Object.fromEntries(['decisions','rounds','localMoves','alphaBeta','immediate','prior','changed'].map(k=>[k,rows.reduce((a,r)=>a+r[k],0)]))};
 });
+for (const [index,{name}] of engines.entries()) {
+  const file=resolve(dir,name+'.jsonl');
+  if (!existsSync(file)) continue;
+  const rows=readFileSync(file,'utf8').trim().split('\n').map(x=>JSON.parse(x));
+  if(rows.length!==summary.timing[index].count) throw Error('incomplete trace');
+  const complete=rows.filter(r=>r.complete);
+  (summary.belief??={})[name]={moves:rows.length,eligible:rows.filter(r=>r.eligible).length,
+    attempted:rows.filter(r=>r.attempted).length,complete:complete.length,
+    positive:complete.filter(r=>Math.max(...r.gain)>1e-9).length,
+    maxGain:Math.max(0,...complete.flatMap(r=>r.gain)),changed:rows.filter(r=>r.pick!==r.base).length};
+}
 console.log(JSON.stringify(summary));
 writeFileSync(resolve(dir,'summary.json'),JSON.stringify(summary,null,2)+'\n');
 if(match.error || r.length!==games || summary.verified!==games || summary.errors.length || summary.reasons.forfeit || summary.reasons.time) process.exitCode=1;

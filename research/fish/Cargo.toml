@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "fish-belief"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+jieqi-core = { path = "../../external/jieqi-0.1.0/core", default-features = false }
+jieqi-engine-kit = { path = "../../external/jieqi-0.1.0/engine/kit" }
+jieqifish = { path = "../../external/jieqi-0.1.0/engine/jieqifish" }
+serde_json = "1"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
