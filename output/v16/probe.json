@@ -1,0 +1,90 @@
+{
+  "input": "output/fish15-validation/rows.jsonl",
+  "count": 417,
+  "prior": {
+    "hits": [
+      128,
+      220,
+      348
+    ],
+    "covered": 417,
+    "probes": 0
+  },
+  "residual": {
+    "hits": [
+      125,
+      227,
+      351
+    ],
+    "covered": 417,
+    "probes": 0
+  },
+  "focus": {
+    "hits": [
+      161,
+      260,
+      358
+    ],
+    "covered": 417,
+    "probes": 0
+  },
+  "focusResidual": {
+    "hits": [
+      165,
+      270,
+      365
+    ],
+    "covered": 417,
+    "probes": 0
+  },
+  "v9": {
+    "hits": [
+      137,
+      218,
+      304
+    ],
+    "covered": 355,
+    "probes": 0,
+    "meanMs": 24.996
+  },
+  "v16s": {
+    "hits": [
+      136,
+      220,
+      303
+    ],
+    "covered": 354,
+    "probes": 13672,
+    "meanMs": 36.919
+  },
+  "v16b": {
+    "hits": [
+      135,
+      220,
+      303
+    ],
+    "covered": 354,
+    "probes": 13688,
+    "meanMs": 36.658
+  },
+  "prior-to-residual": {
+    "changed": 96,
+    "gained": 14,
+    "lost": 17
+  },
+  "focus-to-focusResidual": {
+    "changed": 162,
+    "gained": 35,
+    "lost": 31
+  },
+  "v9-to-v16b": {
+    "changed": 14,
+    "gained": 0,
+    "lost": 2
+  },
+  "v16s-to-v16b": {
+    "changed": 13,
+    "gained": 1,
+    "lost": 2
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "engines": [
+    "v16p",
+    "v10"
+  ],
+  "games": 40,
+  "seed": "v16-policy",
+  "timeMs": 20,
+  "maxMoves": 260,
+  "graceMs": 1500,
+  "wins": 20,
+  "draws": 5,
+  "losses": 15,
+  "pairs": 20,
+  "score": 0.5625,
+  "approx95": [
+    0.43494634771780816,
+    0.6900536522821918
+  ],
+  "reasons": {
+    "kill": 35,
+    "repetition": 4,
+    "move-limit": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1630,
+      "mean": 19.347852760736195,
+      "p95": 25
+    },
+    {
+      "count": 1626,
+      "mean": 18.896063960639605,
+      "p95": 24
+    }
+  ],
+  "usage": [
+    {
+      "name": "v16p",
+      "reports": 40,
+      "maxRSSKiB": 210672,
+      "decisions": 1630,
+      "rounds": 2652,
+      "localMoves": 690,
+      "alphaBeta": 0,
+      "immediate": 20,
+      "prior": 0,
+      "changed": 42
+    },
+    {
+      "name": "v10",
+      "reports": 40,
+      "maxRSSKiB": 203420,
+      "decisions": 1626,
+      "rounds": 2843,
+      "localMoves": 712,
+      "alphaBeta": 0,
+      "immediate": 15,
+      "prior": 0,
+      "changed": 27
+    }
+  ]
+}

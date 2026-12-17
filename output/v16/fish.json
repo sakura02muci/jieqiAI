@@ -1,0 +1,30 @@
+{
+  "0": {
+    "positions": 121,
+    "searches": 121,
+    "different": 0,
+    "meanNodes": 8000.429752066116,
+    "singleHits": 74,
+    "expectedSingleHits": 74,
+    "meanSingleNodes": 8000.429752066116,
+    "splitHits": 74,
+    "meanSplitNodes": 8000.429752066116,
+    "weightedHits": 74,
+    "trueViewHits": 74,
+    "weightedMatchesTrueView": 121
+  },
+  "1": {
+    "positions": 78,
+    "searches": 308,
+    "different": 34,
+    "meanNodes": 31591.20512820513,
+    "singleHits": 49,
+    "expectedSingleHits": 46.19761904761905,
+    "meanSingleNodes": 8000.331106856109,
+    "splitHits": 49,
+    "meanSplitNodes": 8000.923076923077,
+    "weightedHits": 47,
+    "trueViewHits": 46,
+    "weightedMatchesTrueView": 68
+  }
+}

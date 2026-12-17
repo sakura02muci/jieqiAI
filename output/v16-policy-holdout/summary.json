@@ -1,0 +1,66 @@
+{
+  "engines": [
+    "v16p",
+    "v10"
+  ],
+  "games": 160,
+  "seed": "v16-policy-holdout",
+  "timeMs": 20,
+  "maxMoves": 260,
+  "graceMs": 1500,
+  "wins": 80,
+  "draws": 12,
+  "losses": 68,
+  "pairs": 80,
+  "score": 0.5375,
+  "approx95": [
+    0.4645187079633296,
+    0.6104812920366703
+  ],
+  "reasons": {
+    "kill": 148,
+    "repetition": 10,
+    "adjudication": 2
+  },
+  "verified": 160,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 6785,
+      "mean": 19.078850405305822,
+      "p95": 25
+    },
+    {
+      "count": 6777,
+      "mean": 19.274752840489892,
+      "p95": 25
+    }
+  ],
+  "usage": [
+    {
+      "name": "v16p",
+      "reports": 160,
+      "maxRSSKiB": 211540,
+      "decisions": 6785,
+      "rounds": 11975,
+      "localMoves": 3036,
+      "alphaBeta": 0,
+      "immediate": 79,
+      "prior": 0,
+      "changed": 130
+    },
+    {
+      "name": "v10",
+      "reports": 160,
+      "maxRSSKiB": 210596,
+      "decisions": 6777,
+      "rounds": 12355,
+      "localMoves": 3038,
+      "alphaBeta": 0,
+      "immediate": 67,
+      "prior": 0,
+      "changed": 157
+    }
+  ]
+}

@@ -7,11 +7,29 @@ import {context,describe} from './policy-features.mjs';
 const weights=new Float32Array(JSON.parse(readFileSync(new URL('./policy-v8.json',import.meta.url),'utf8')));
 if(weights.length!==5101 || !weights.every(Number.isFinite)) throw Error('invalid policy weights');
 
-export function prior(pos,moves) {
+let residual;
+function policyCorrection(ids) {
+  if(!residual) {
+    const w=Float32Array.from(JSON.parse(readFileSync(new URL('./policy-v16.json',import.meta.url),'utf8')));
+    if(w.length!==5102*16||!w.every(Number.isFinite)) throw Error('invalid residual weights');
+    residual=w;
+  }
+  let output=0;
+  for(let j=0;j<16;j++){
+    let sum=0;
+    for(const id of ids) sum+=residual[id*16+j];
+    output+=Math.max(0,sum)*residual[5101*16+j];
+  }
+  return output;
+}
+
+export function prior(pos,moves,useResidual=false) {
   const attacked=context(pos);
   const rows=moves.map(m=>{
     let logit=0;
-    for(const id of describe(pos,m,attacked)) logit+=weights[id];
+    const ids=describe(pos,m,attacked);
+    for(const id of ids) logit+=weights[id];
+    if(useResidual) logit+=policyCorrection(ids);
     return {m,logit,n:0,value:0};
   }).sort((a,c)=>c.logit-a.logit);
   let sum=0;
@@ -40,7 +58,7 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
   if(pos.layout) throw Error('player view required');
   const legal=game.legalMoves(), win=immediate(pos,legal);
   if(win!==null) return {move:decisionCode(win),algorithm:'immediate',depth:1,simulations:0,score:1,root:[]};
-  const root={n:0,value:neural(pos),rows:prior(pos,legal)};
+  const root={n:0,value:neural(pos),rows:prior(pos,legal,mode==='v16p')};
   let nodes=0,depth=0,chances=0;
   const path=game._keys.slice();
   const flat=mode==='v8flat';
@@ -63,7 +81,7 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
       if(immediate(pos,moves)!==null) {
         node.value=1; node.final=true; node.n++; return;
       }
-      node.rows=prior(pos,moves);
+      node.rows=prior(pos,moves,mode==='v16p');
     }
     let edge,high=-Infinity;
     const u=1.45*Math.sqrt(node.n+1);

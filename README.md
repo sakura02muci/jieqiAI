@@ -1,5 +1,7 @@
 # 揭棋 AI
 
+[v16 策略网络与信念搜索](output/v16研究报告.md) · [研究计划](docs/plans/2026-12-17-v16.md) · [160 局复测](output/v16-policy-holdout/summary.json) · [Jieqifish 应手复核](output/v16/fish-replication.json)。研究版 v16p 对 v10 得分率 53.75%，尚未确认优势。网页默认仍为 v10。
+
 [v15 搜索预算与独立复核](output/v15研究报告.md) · [442 题主验证](output/fish15-validation/analysis.json) · [590 题新布局复核](output/fish15-replication/analysis.json)。目前未确认棋力提升，默认版本不变。
 
 [v14 对手视角、节点分配与整局计时研究](output/v14研究报告.md) · [复核数据](output/fish14-validation/analysis.json) · [120 局实战](output/fish14-clock/summary.json)

@@ -21,7 +21,7 @@ import {Expert} from './expert.mjs';
 import {neural} from './neural.mjs';
 import {focusSearch,prior} from './focus.mjs';
 import {searchV9} from './ismcts-v9.mjs';
-export const modes = ['v10','v9','v8','v8flat','v7','v7lite','v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
+export const modes = ['v10','v16p','v16b','v16s','v9','v8','v8flat','v7','v7lite','v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
 const VALUE = [0, 0, 230, 230, 420, 900, 450, 100, 0];
 
 function rngFor(seed) {
@@ -203,12 +203,15 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
   const side=base.turn;
   const start=Date.now();
   const stop=()=>shouldStop() || Date.now()>=deadline;
-  if(mode==='v9') return searchV9(base,observedMoves,{stop,limit:simulations,maxPlies,seed,determinize,viewOf,informationKey});
+  if(['v9','v16b','v16s'].includes(mode)) return searchV9(base,observedMoves,{
+    stop,limit:simulations,maxPlies,seed,determinize,viewOf,informationKey,
+    beliefState:mode==='v16b'?'resample':mode==='v16s'?'sham':false,
+  });
   if(mode.startsWith('v8')) return focusSearch(base,{mode,stop,limit:simulations,maxPlies});
   if(mode.startsWith('v7')) return chanceSearch(base,{mode,stop,limit:simulations,maxPlies});
   const rng=rngFor(seed);
   const sample=()=>determinize(base,observedMoves,rng.nextUint32());
-  if(mode==='v10') {
+  if(mode==='v10'||mode==='v16p') {
     const hidden=base.position.board.includes(DARK)||base.position.board.includes(-DARK);
     if(!hidden) return chanceSearch(base,{mode,stop,limit:simulations,maxPlies});
     const cut=start+0.82*(deadline-start);
@@ -340,7 +343,7 @@ async function protocol(mode='v10') {
   const expert=mode==='expert'?new Expert():null;
   if(expert) await expert.open();
   if (!expert && !modes.includes(mode)) throw new Error('invalid engine version');
-  const defaultNodes=/^v(7|8|9|10)/.test(mode)?100000:1500;
+  const defaultNodes=/^v(7|8|9|10|16)/.test(mode)?100000:1500;
   const state = { start: null, moves: [], rules: 'jieqi', view: 'public', options: { simulations: defaultNodes, max_plies: 8 }, searching: null };
   const send = (message) => stdout.write(JSON.stringify(message) + '\n');
   const fail = (code, message) => send({ type: 'error', code, message });

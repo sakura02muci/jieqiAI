@@ -1,0 +1,66 @@
+{
+  "engines": [
+    "v16b",
+    "v16s"
+  ],
+  "games": 40,
+  "seed": "v16-belief",
+  "timeMs": 20,
+  "maxMoves": 260,
+  "graceMs": 1500,
+  "wins": 19,
+  "draws": 1,
+  "losses": 20,
+  "pairs": 20,
+  "score": 0.4875,
+  "approx95": [
+    0.34321140943088724,
+    0.6317885905691127
+  ],
+  "reasons": {
+    "kill": 35,
+    "trap": 4,
+    "repetition": 1
+  },
+  "verified": 40,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 1247,
+      "mean": 21.160384923817162,
+      "p95": 25
+    },
+    {
+      "count": 1248,
+      "mean": 21.223557692307693,
+      "p95": 25
+    }
+  ],
+  "usage": [
+    {
+      "name": "v16b",
+      "reports": 40,
+      "maxRSSKiB": 121716,
+      "decisions": 1247,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 19,
+      "prior": 0,
+      "changed": 0
+    },
+    {
+      "name": "v16s",
+      "reports": 40,
+      "maxRSSKiB": 93512,
+      "decisions": 1248,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 20,
+      "prior": 0,
+      "changed": 0
+    }
+  ]
+}
