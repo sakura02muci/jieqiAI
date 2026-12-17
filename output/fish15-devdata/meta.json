@@ -1,0 +1,13 @@
+{
+  "source": "output/fish15-develop",
+  "games": 80,
+  "seed": "fish15-develop",
+  "pairs": 40,
+  "priorLayouts": 160,
+  "counts": {
+    "dark": 139,
+    "other": 20,
+    "quiet": 119
+  },
+  "timeout": []
+}

@@ -16,25 +16,26 @@ use std::{
     sync::Arc,
 };
 
-fn projected(line: &str, review: bool) -> Result<Game, String> {
+fn projected(line: &str, task: &str) -> Result<Game, String> {
     let codes: Vec<String> = serde_json::from_str(line).map_err(|e| e.to_string())?;
     let mut g = Game::new(Position::start(), Ruleset::JIEQI);
     for s in codes {
         g.play(s.parse().map_err(|_| "bad code")?)
             .map_err(|e| e.to_string())?;
     }
-    let holder = if review {
+    let holder = if task != "predict" {
         g.turn()
     } else {
         g.turn().opponent()
     };
-    if g.result().is_some()
-        || g.moves().last().is_none_or(|m| m.code.disclosure.is_none())
+    if g.moves().is_empty()
+        || g.result().is_some()
+        || (task != "trajectory" && g.moves().last().is_none_or(|m| m.code.disclosure.is_none()))
         || g.moves()
             .iter()
             .any(|m| m.code.disclosure.is_some() && (m.side == holder) != m.code.told().is_some())
     {
-        return Err("need a live, correctly redacted post-capture history".into());
+        return Err("need a live, correctly redacted history for this task".into());
     }
     Ok(g)
 }
@@ -81,19 +82,33 @@ fn run(
 ) -> Value {
     // Capture resets the reversible stretch. All calls use the same cold search.
     assert_eq!(p.limit_count(), 0);
+    run_with_history(pool, p, depth, nodes, history, policy, &[])
+}
+
+fn run_with_history(
+    pool: &mut Pool,
+    p: &Position,
+    depth: Option<i32>,
+    nodes: Option<u64>,
+    history: bool,
+    policy: Option<Stop>,
+    stretch: &[jieqi_core::Undo],
+) -> Value {
     let root = Root {
         position: p,
         view: View::of(p.turn()),
         game: None,
         layout: None,
-        stretch: &[],
+        stretch,
     };
     pool.clear();
     pool.reset_stop();
     let mut steps = vec![];
     let mut gate = Gate::default();
     let control = pool.stop_flag();
+    let mut completed = 0;
     let found=pool.search(&root,Limits{depth,nodes,..Limits::default()},&mut |it,count,_|{
+        completed=count;
         if let Some(stop) = policy {
             let stable=gate.observe(count,3000,it.moves[0].mv);
             if stable || (matches!(stop,Stop::Always) && count>=3000){
@@ -113,6 +128,8 @@ fn run(
     });
     let it = found.iteration.expect("nonterminal");
     let mut value = json!({"mv":it.moves[0].mv.to_string(),"d":it.depth,"nodes":found.nodes});
+    value["kill"] = json!(jieqifish::score::kill_moves(it.moves[0].score));
+    value["completedNodes"] = json!(completed);
     if matches!(policy, Some(Stop::Stable)) {
         value["stop"] = json!(gate.decision);
     }
@@ -168,13 +185,21 @@ fn predict(pool: &mut Pool, local: &mut Local, g: &Game) -> Value {
 pub fn batch(command: &str, net: Arc<Network>) -> Result<(), String> {
     let limit = command
         .strip_prefix("uniform-")
+        .or_else(|| command.strip_prefix("v15-"))
         .and_then(|n| n.parse::<u64>().ok())
         .filter(|n| (1..=80000).contains(n));
-    let review = match command {
-        "predict" => false,
-        "review" | "adaptive" | "controls" => true,
-        _ if limit.is_some() => true,
-        _ => return Err("expected predict, review, adaptive, controls or uniform-N".into()),
+    let task = match command {
+        "predict" => "predict",
+        "review" | "adaptive" | "controls" => "review",
+        "trajectory" => "trajectory",
+        _ if limit.is_some() && command.starts_with("v15-") => "trajectory",
+        _ if limit.is_some() => "review",
+        _ => {
+            return Err(
+                "expected predict, review, adaptive, controls, trajectory, v15-N or uniform-N"
+                    .into(),
+            );
+        }
     };
     let mut pool = Pool::new(net.clone(), 1, 32);
     let mut stack = AccumulatorStack::new();
@@ -185,9 +210,62 @@ pub fn batch(command: &str, net: Arc<Network>) -> Result<(), String> {
         cases: None,
     };
     for line in io::stdin().lock().lines() {
-        let g = projected(&line.map_err(|e| e.to_string())?, review)?;
+        let g = projected(&line.map_err(|e| e.to_string())?, task)?;
+        let mut probe = |n, trace, stop| {
+            run_with_history(
+                &mut pool,
+                g.position(),
+                None,
+                Some(n),
+                trace,
+                stop,
+                g.stretch(),
+            )
+        };
         let row = if let Some(n) = limit {
-            search(&mut pool, g.position(), None, Some(n), false)
+            if task == "trajectory" {
+                probe(n, false, None)
+            } else {
+                search(&mut pool, g.position(), None, Some(n), false)
+            }
+        } else if command == "trajectory" {
+            let p = g.position();
+            let pool_counts = [
+                p.pool(jieqi_core::Side::Red).size(),
+                p.pool(jieqi_core::Side::Black).size(),
+            ];
+            let dark_counts = [
+                p.dark_count(jieqi_core::Side::Red),
+                p.dark_count(jieqi_core::Side::Black),
+            ];
+            let current = p.turn().index();
+            let entropy = |side: jieqi_core::Side| {
+                let pool = p.pool(side);
+                let total = pool.size() as f64;
+                if total == 0. {
+                    0.
+                } else {
+                    -pool
+                        .iter()
+                        .map(|(_, n)| {
+                            let q = n as f64 / total;
+                            q * q.ln()
+                        })
+                        .sum::<f64>()
+                }
+            };
+            let own = entropy(p.turn());
+            let opp = entropy(p.turn().opponent());
+            json!({"darkCapture":g.moves().last().unwrap().code.disclosure.is_some(),
+                "capture":g.moves().last().unwrap().captured.is_some(),
+                "poolSize":pool_counts[current],"darkCount":dark_counts[current],
+                "oppPoolSize":pool_counts[1-current],"oppDarkCount":dark_counts[1-current],
+                "ownEntropy":own,"oppEntropy":opp,
+                "unknownLosses":pool_counts[current]-dark_counts[current],
+                "short":probe(16000,false,Some(Stop::Always)),
+                "fixed":probe(8000,false,None),
+                "trajectory":probe(16000,true,None),
+                "reference":probe(80000,false,None)})
         } else if command == "adaptive" {
             run(
                 &mut pool,
@@ -200,7 +278,7 @@ pub fn batch(command: &str, net: Arc<Network>) -> Result<(), String> {
         } else if command == "controls" {
             json!({"short":run(&mut pool,g.position(),None,Some(16000),false,Some(Stop::Always)),
                    "long":search(&mut pool,g.position(),None,Some(16000),false)})
-        } else if review {
+        } else if task != "predict" {
             json!({"fixed":search(&mut pool,g.position(),None,Some(8000),true),
                 "deep":search(&mut pool,g.position(),None,Some(80000),false)})
         } else {
@@ -231,21 +309,34 @@ mod tests {
     fn tasks_require_different_histories() {
         let prev = r#"["b2b9=R:?","h7h0=C:S"]"#;
         let next = r#"["b2b9=R:S","h7h0=C:?"]"#;
-        assert!(projected(prev, false).is_ok() && projected(prev, true).is_err());
-        assert!(projected(next, true).is_ok() && projected(next, false).is_err());
+        assert!(projected(prev, "predict").is_ok() && projected(prev, "review").is_err());
+        assert!(projected(next, "review").is_ok() && projected(next, "predict").is_err());
         for invalid in [
             r#"["b2b9=R:S","h7h0=C:S"]"#,
             r#"["a3a4=S"]"#,
             r#"{"layout":"x"}"#,
             "[]",
         ] {
-            assert!(projected(invalid, false).is_err() && projected(invalid, true).is_err());
+            assert!(
+                projected(invalid, "predict").is_err() && projected(invalid, "review").is_err()
+            );
         }
     }
     #[test]
+    fn trajectory_accepts_quiet_history_but_rejects_leaks() {
+        for bad in ["[]", r#"["b2b9=R:H"]"#, r#"{"layout":"x"}"#] {
+            assert!(projected(bad, "trajectory").is_err());
+        }
+        let g = projected(r#"["a3a4=S","a6a5=S","e0e1"]"#, "trajectory").unwrap();
+        assert_eq!(g.stretch().len(), 1);
+        let g = projected(r#"["b2b9=R:?"]"#, "trajectory").unwrap();
+        let p = g.position();
+        assert_eq!(p.pool(p.turn()).size() - p.dark_count(p.turn()), 1);
+    }
+    #[test]
     fn private_capture_cannot_change_opponent_sample() {
-        let a = projected(r#"["b2b9=R:?","h7h0=C:S"]"#, false).unwrap();
-        let b = projected(r#"["b2b9=R:?","h7h0=C:H"]"#, false).unwrap();
+        let a = projected(r#"["b2b9=R:?","h7h0=C:S"]"#, "predict").unwrap();
+        let b = projected(r#"["b2b9=R:?","h7h0=C:H"]"#, "predict").unwrap();
         for seed in 0..16 {
             let sample = |g: &Game| sampled_opponent(g, &Pos::new(g.position()), seed);
             assert!(sample(&a) == sample(&b));

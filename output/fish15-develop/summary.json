@@ -1,0 +1,43 @@
+{
+  "engines": [
+    "fish-off",
+    "jieqifish"
+  ],
+  "games": 80,
+  "seed": "fish15-develop",
+  "timeMs": 40,
+  "maxMoves": 260,
+  "graceMs": 150,
+  "wins": 34,
+  "draws": 0,
+  "losses": 46,
+  "pairs": 40,
+  "score": 0.425,
+  "approx95": [
+    0.3285833028610734,
+    0.5214166971389266
+  ],
+  "reasons": {
+    "kill": 77,
+    "trap": 3
+  },
+  "verified": 80,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 3638,
+      "mean": 31.83397471137988,
+      "p95": 41
+    },
+    {
+      "count": 3644,
+      "mean": 31.87266739846323,
+      "p95": 41
+    }
+  ],
+  "usage": [
+    null,
+    null
+  ]
+}
