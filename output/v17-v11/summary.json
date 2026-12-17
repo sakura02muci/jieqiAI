@@ -1,0 +1,65 @@
+{
+  "engines": [
+    "fish-v17",
+    "fish-v11"
+  ],
+  "games": 120,
+  "seed": "v17-v11",
+  "timeMs": 25,
+  "maxMoves": 260,
+  "graceMs": 1500,
+  "wins": 61,
+  "draws": 4,
+  "losses": 55,
+  "pairs": 60,
+  "score": 0.525,
+  "approx95": [
+    0.45161543905349893,
+    0.5983845609465012
+  ],
+  "reasons": {
+    "kill": 111,
+    "repetition": 2,
+    "adjudication": 2,
+    "trap": 5
+  },
+  "verified": 120,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 5323,
+      "mean": 18.84407289122675,
+      "p95": 25
+    },
+    {
+      "count": 5320,
+      "mean": 19.256203007518796,
+      "p95": 25
+    }
+  ],
+  "usage": [
+    null,
+    null
+  ],
+  "belief": {
+    "fish-v17": {
+      "moves": 5323,
+      "eligible": 1933,
+      "attempted": 150,
+      "complete": 91,
+      "positive": 16,
+      "maxGain": 0.00546526349290033,
+      "changed": 3
+    },
+    "fish-v11": {
+      "moves": 5320,
+      "eligible": 1987,
+      "attempted": 140,
+      "complete": 60,
+      "positive": 11,
+      "maxGain": 0.015347897801630705,
+      "changed": 1
+    }
+  }
+}

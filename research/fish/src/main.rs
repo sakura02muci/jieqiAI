@@ -20,6 +20,11 @@ use std::{
     time::{Duration, Instant},
 };
 
+fn adaptive_reserve(hard_ms: u64, uncertainty: f64) -> u64 {
+    ((hard_ms as f64 * (0.08 + 0.12 * uncertainty.clamp(0., 1.))).round() as u64)
+        .clamp(2, (hard_ms / 3).max(2))
+}
+
 struct Experiment {
     base: Jieqifish,
     net: Arc<Network>,
@@ -106,6 +111,7 @@ impl Engine for Experiment {
             return Some(best);
         }
         let probe = self.mode == "probe";
+        let adaptive = self.mode == "v17" || self.mode == "v17-sham";
         let p = root.position;
         let hard = limits.hard_ms.unwrap_or_default();
         let eligible = (probe || (limits.fixed_time && hard >= 18 && !limits.infinite))
@@ -114,12 +120,40 @@ impl Engine for Experiment {
                 .legal_moves()
                 .iter()
                 .any(|m| p.board().is_dark(m.to()));
+        let mut uncertainty = 0.;
+        let mut reserve = 0;
+        if eligible {
+            let pool = p.pool(p.turn().opponent());
+            let total = pool.size() as f64;
+            let entropy = pool
+                .odds()
+                .map(|o| {
+                    let q = o.probability();
+                    -q * q.ln()
+                })
+                .sum::<f64>();
+            let dark_targets = p
+                .board()
+                .legal_moves()
+                .iter()
+                .filter(|m| p.board().is_dark(m.to()))
+                .count();
+            uncertainty = if total > 0. {
+                (entropy / 6_f64.ln()) * (dark_targets.min(2) as f64 / 2.)
+            } else {
+                0.
+            };
+            reserve = if adaptive {
+                adaptive_reserve(hard, uncertainty)
+            } else {
+                (hard / 10).clamp(2, 5)
+            };
+        }
         if eligible {
             limits.candidates = limits.candidates.max(2);
             if !probe {
-                let reserve = (hard / 10).clamp(2, 5);
-                limits.hard_ms = Some(hard - reserve);
-                limits.soft_ms = Some((hard - reserve) * 55 / 100);
+                limits.hard_ms = Some(hard.saturating_sub(reserve));
+                limits.soft_ms = Some(hard.saturating_sub(reserve) * 55 / 100);
             }
         }
         let mut top = vec![];
@@ -168,7 +202,7 @@ impl Engine for Experiment {
             // Preserve the base search when observations are incomplete or tied.
             if complete
                 && close
-                && self.mode != "sham"
+                && !matches!(self.mode.as_str(), "sham" | "v17-sham")
                 && bonuses[1] - bonuses[0] > gap.max(0.) + 1e-9
             {
                 pick = top[1];
@@ -177,7 +211,8 @@ impl Engine for Experiment {
         if let Some(f) = &mut self.trace {
             let row = json!({"eligible":eligible,"attempted":attempted,"complete":complete,"close":close,
                 "gain":bonuses,"gap":gap,"depth":depth,"base":best.0.to_string(),
-                "pick":pick.0.to_string(),"us":start.elapsed().as_micros(),"cases":local.cases});
+                "pick":pick.0.to_string(),"us":start.elapsed().as_micros(),"reserveMs":reserve,
+                "uncertainty":uncertainty,"cases":local.cases});
             f.write_all(format!("{row}\n").as_bytes())
                 .expect("write research trace");
         }
@@ -185,9 +220,23 @@ impl Engine for Experiment {
     }
 }
 
+#[cfg(test)]
+mod tests {
+    use super::adaptive_reserve;
+
+    #[test]
+    fn reserve_grows_with_uncertainty_and_respects_time_cap() {
+        assert_eq!(adaptive_reserve(25, 0.), 2);
+        assert_eq!(adaptive_reserve(25, 1.), 5);
+        assert_eq!(adaptive_reserve(18, 1.), 4);
+        assert_eq!(adaptive_reserve(6, 1.), 2);
+        assert_eq!(adaptive_reserve(0, 1.), 2);
+    }
+}
+
 fn main() -> Result<(), String> {
     let mode = env::var("BELIEF_MODE").unwrap_or("off".into());
-    if !matches!(mode.as_str(), "off" | "sham" | "v11" | "probe" | "v14") {
+    if !matches!(mode.as_str(), "off" | "sham" | "v11" | "probe" | "v14" | "v17" | "v17-sham") {
         return Err("bad mode".into());
     }
     let net = Arc::new(

@@ -1,6 +1,6 @@
 # 揭棋 AI
 
-[v17 信念分支自适应预算实验](output/v17研究报告.md) · [v17 计划](docs/plans/2026-12-18-v17.md)。预算切分与应手分歧启发式均未超过单样本搜索，Fish 默认模式未更改。
+[v17 信念分支预算实验](output/v17研究报告.md) · [v17 Fish 实战对照](output/v17-match-report.md)。候选收益重排尚无棋力提升证据，默认版本未更改。
 
 [v16 策略网络与信念搜索](output/v16研究报告.md) · [研究计划](docs/plans/2026-12-17-v16.md) · [160 局复测](output/v16-policy-holdout/summary.json) · [Jieqifish 应手复核](output/v16/fish-replication.json)。研究版 v16p 对 v10 得分率 53.75%，尚未确认优势。网页默认仍为 v10。
 

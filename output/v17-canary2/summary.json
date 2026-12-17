@@ -1,0 +1,59 @@
+{
+  "engines": [
+    "fish-v17",
+    "fish-v17-sham"
+  ],
+  "games": 4,
+  "seed": "v17-canary2",
+  "timeMs": 25,
+  "maxMoves": 260,
+  "graceMs": 1500,
+  "wins": 2,
+  "draws": 0,
+  "losses": 2,
+  "pairs": 2,
+  "score": 0.5,
+  "approx95": null,
+  "reasons": {
+    "kill": 4
+  },
+  "verified": 4,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 192,
+      "mean": 19.104166666666668,
+      "p95": 25
+    },
+    {
+      "count": 192,
+      "mean": 18.973958333333332,
+      "p95": 25
+    }
+  ],
+  "usage": [
+    null,
+    null
+  ],
+  "belief": {
+    "fish-v17": {
+      "moves": 192,
+      "eligible": 61,
+      "attempted": 6,
+      "complete": 5,
+      "positive": 1,
+      "maxGain": 0.00010692272765466804,
+      "changed": 0
+    },
+    "fish-v17-sham": {
+      "moves": 192,
+      "eligible": 70,
+      "attempted": 4,
+      "complete": 4,
+      "positive": 2,
+      "maxGain": 0.002370258566475436,
+      "changed": 0
+    }
+  }
+}

@@ -27,7 +27,7 @@ const nets = {
 };
 function engine(name) {
   let spec;
-  const variant=['fish-off','fish-sham','fish-v11','fish-v14'].includes(name);
+  const variant=['fish-off','fish-sham','fish-v11','fish-v14','fish-v17','fish-v17-sham'].includes(name);
   const base=variant?'jieqifish':name;
   if (modes.includes(name)||name==='expert') spec={command:process.execPath,args:[resolve(root,'src/jep-ismcts.mjs'),name],cwd:root,env:{...process.env,JIEQI_STATS:resolve(dir,'usage-'+name+'.jsonl')}};
   else if (name==='baseline') spec={command:process.execPath,args:[resolve(vendor,'standard/reference/engine/baseline.js')],cwd:vendor};
