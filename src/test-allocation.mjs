@@ -76,3 +76,23 @@ test('one draw per chance visit, with repeatable draws under a fixed seed',async
   assert.ok(r.revisits>0);
   for(const row of r.root) assert.ok(Math.abs(row.value)<=1.0000001);
 });
+
+test('tree priors affect visits, root priors only affect final scores',async()=>{
+  const g=new Game();
+  const run=mode=>search(g,[],{mode,evalCap:256});
+  const [full,uniform,noExp,noFinal]=await Promise.all(
+    ['v8','v8uniform','v8noexp','v8nofinal'].map(run));
+  const tree=r=>r.root.map(({move,visits,value,searchPrior})=>({move,visits,value,searchPrior}))
+    .sort((a,b)=>a.move.localeCompare(b.move));
+  for(const report of [full,uniform,noExp,noFinal])assert.equal(report.evaluations,256);
+  assert.deepEqual(tree(full),tree(noFinal));
+  assert.deepEqual(tree(uniform),tree(noExp));
+  assert.notDeepEqual(tree(full),tree(noExp));
+  const flat=1/g.legalMoves().length;
+  for(const row of noExp.root)assert.equal(row.searchPrior,flat);
+  for(const row of noFinal.root)assert.equal(row.prior,flat);
+  for(const r of full.root)assert.equal(r.searchPrior,r.prior);
+  const visible=new Map(noExp.root.map(r=>[r.move,r.prior]));
+  for(const r of full.root)if(visible.has(r.move))assert.equal(r.prior,visible.get(r.move));
+  assert.ok(full.root.some(r=>r.merit!==noFinal.root.find(x=>x.move===r.move).merit));
+});

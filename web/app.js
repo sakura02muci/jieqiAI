@@ -13,7 +13,7 @@ const versions=await fetch('/modes').then(r=>r.ok?r.json():[]).catch(()=>[]);
 for(const [mode,label] of Object.entries(extraModes).reverse()){
   if(versions.includes(mode)) $('mode').prepend(new Option(label,mode));
 }
-if(versions.includes('v10')) $('mode').value='v10';else if(versions.includes('v6')) $('mode').value='v6';
+if(versions.includes('v8')) $('mode').value='v8';else if(versions.includes('v10')) $('mode').value='v10';else if(versions.includes('v6')) $('mode').value='v6';
 
 function describe(stats) {
   if (!stats) return '暗子首次移动后揭晓，棋背小字提示首步走法。';

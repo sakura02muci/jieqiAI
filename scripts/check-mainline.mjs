@@ -85,5 +85,13 @@ for(const control of ['time','cap']){
     check(['alloc',control,a,b].join('-'),['reveal',kind,control].join('-'),[a,b],120,cap?2000:25,cap,true);
   }
 }
+for(const control of ['time','cap']){
+  const cap=control==='cap'?256:0, time=cap?2000:25;
+  for(const mode of ['v8noexp','v8nofinal'])
+    check(['prior-split',control,mode].join('-'),['prior-split',control].join('-'),['v8',mode],120,time,cap,true);
+}
+for(const time of [100,200])
+  for(const b of ['v7','v9'])
+    check(['main-long',time,b].join('-'),'main-long-paired',['v8',b],40,time);
 check('main-confirm-50','main-confirm-50',['v8','v7'],200,50);
 console.log(total,'games verified,',all.size,'distinct layouts in',bySeed.size,'seed groups');

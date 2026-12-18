@@ -93,7 +93,12 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies,evalCap=Infinit
   function candidates(moves) {
     const rows=prior(pos,moves,mode==='v16p');
     // Preserve learned tie order and model computation in the probability ablation.
-    if(mode==='v8uniform') for(const row of rows) row.p=1/rows.length;
+    const uniformSearch=mode==='v8uniform'||mode==='v8noexp';
+    const uniformChoice=mode==='v8uniform'||mode==='v8nofinal';
+    for(const row of rows) {
+      row.searchP=uniformSearch?1/rows.length:row.p;
+      row.finalP=uniformChoice?1/rows.length:row.p;
+    }
     return rows;
   }
   const root={n:0,value:neural(pos),rows:candidates(legal)};
@@ -132,7 +137,7 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies,evalCap=Infinit
     const u=1.45*Math.sqrt(node.n+1);
     for(const row of node.rows) {
       if(row.final) continue;
-      const score=(row.n?row.value:node.value-0.12)+u*row.p/(1+row.n);
+      const score=(row.n?row.value:node.value-0.12)+u*row.searchP/(1+row.n);
       if(score>high) {edge=row;high=score;}
     }
     if(!edge) { node.final=true;return; }
@@ -203,9 +208,10 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies,evalCap=Infinit
     if(root.n%128===0) await new Promise(r=>setImmediate(r));
   }
   const rows=root.rows.filter(r=>r.n).map(r=>({
-    move:decisionCode(r.m),visits:r.n,value:r.value,prior:r.p,
+    move:decisionCode(r.m),visits:r.n,value:r.value,
     ...(verify?{mean:r.mean,exposure:r.exposure}:{}),
-    merit:r.value+(r.final?0:(1-r.value**2)*(0.045*Math.log(r.p+0.005)-0.1/Math.sqrt(r.n))),
+    merit:r.value+(r.final?0:(1-r.value**2)*(0.045*Math.log(r.finalP+0.005)-0.1/Math.sqrt(r.n))),
+    prior:r.finalP,searchPrior:r.searchP,
   })).sort((a,c)=>c.merit-a.merit);
   return {move:rows[0]?.move??decisionCode(root.rows[0].m),score:rows[0]?.value??root.value,
     depth,simulations:nodes,root:rows,chances,evaluations,revisits,algorithm:verify?'reply-check':'focus'};

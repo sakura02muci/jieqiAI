@@ -21,7 +21,7 @@ import {Expert} from './expert.mjs';
 import {neural} from './neural.mjs';
 import {focusSearch,prior} from './focus.mjs';
 import {searchV9} from './ismcts-v9.mjs';
-export const modes = ['v10','v18','v16p','v16b','v16s','v9','v8','v8flat','v8delta','v8uniform','v8sample','v7','v7lite','v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
+export const modes = ['v10','v18','v16p','v16b','v16s','v9','v8','v8flat','v8delta','v8uniform','v8noexp','v8nofinal','v8sample','v7','v7lite','v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
 const VALUE = [0, 0, 230, 230, 420, 900, 450, 100, 0];
 
 function rngFor(seed) {

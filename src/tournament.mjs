@@ -22,7 +22,7 @@ if(!Number.isSafeInteger(graceMs)||graceMs<0||graceMs>600000) throw Error('inval
 const seed=opt('seed','course-1216'), id=opt('output','output/run-'+Date.now());
 const evalCap=+opt('eval-cap',0);
 if(args.includes('--eval-cap')&&(!Number.isSafeInteger(evalCap)||evalCap<1||
-    args.includes('--clock')||!['a','b'].every(k=>['v8','v8flat','v8delta','v8uniform','v8sample'].includes(opt(k,'')))))
+    args.includes('--clock')||!['a','b'].every(k=>['v8','v8flat','v8delta','v8uniform','v8noexp','v8nofinal','v8sample'].includes(opt(k,'')))))
   throw Error('Use a positive evaluation limit and two v8 search variants in time mode.');
 const dir=resolve(root,id);
 const nets = {
