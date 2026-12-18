@@ -1,0 +1,67 @@
+{
+  "engines": [
+    "v18",
+    "v10"
+  ],
+  "games": 100,
+  "seed": "self18-main",
+  "timeMs": 25,
+  "maxMoves": 260,
+  "graceMs": 1500,
+  "wins": 55,
+  "draws": 7,
+  "losses": 38,
+  "pairs": 50,
+  "score": 0.585,
+  "approx95": [
+    0.4980082762557264,
+    0.6719917237442735
+  ],
+  "reasons": {
+    "kill": 91,
+    "trap": 2,
+    "repetition": 6,
+    "adjudication": 1
+  },
+  "verified": 100,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 4233,
+      "mean": 24.26789510985117,
+      "p95": 30
+    },
+    {
+      "count": 4223,
+      "mean": 23.43949798721288,
+      "p95": 30
+    }
+  ],
+  "usage": [
+    {
+      "name": "v18",
+      "reports": 100,
+      "maxRSSKiB": 217624,
+      "decisions": 4233,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 53,
+      "prior": 0,
+      "changed": 0
+    },
+    {
+      "name": "v10",
+      "reports": 100,
+      "maxRSSKiB": 214236,
+      "decisions": 4223,
+      "rounds": 9765,
+      "localMoves": 2051,
+      "alphaBeta": 0,
+      "immediate": 38,
+      "prior": 0,
+      "changed": 154
+    }
+  ]
+}

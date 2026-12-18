@@ -1,0 +1,66 @@
+{
+  "engines": [
+    "v8",
+    "v8flat"
+  ],
+  "games": 100,
+  "seed": "self18-main",
+  "timeMs": 25,
+  "maxMoves": 260,
+  "graceMs": 1500,
+  "wins": 42,
+  "draws": 5,
+  "losses": 53,
+  "pairs": 50,
+  "score": 0.445,
+  "approx95": [
+    0.3774364003327235,
+    0.5125635996672765
+  ],
+  "reasons": {
+    "kill": 93,
+    "trap": 2,
+    "repetition": 5
+  },
+  "verified": 100,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 3380,
+      "mean": 24.626923076923077,
+      "p95": 29
+    },
+    {
+      "count": 3385,
+      "mean": 24.53530280649926,
+      "p95": 29
+    }
+  ],
+  "usage": [
+    {
+      "name": "v8",
+      "reports": 100,
+      "maxRSSKiB": 211480,
+      "decisions": 3380,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 42,
+      "prior": 0,
+      "changed": 0
+    },
+    {
+      "name": "v8flat",
+      "reports": 100,
+      "maxRSSKiB": 214616,
+      "decisions": 3385,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 53,
+      "prior": 0,
+      "changed": 0
+    }
+  ]
+}

@@ -51,6 +51,26 @@ export function outcomes(pos,m) {
   return list;
 }
 
+// V18. After an attractive reveal, check a reply before trusting the static
+// estimate. A finished branch needs no check. Probability mass is always
+// preserved in the expectation, even for branches not yet checked.
+export function replyExposure(list) {
+  let mass=0;
+  for(const {p,child} of list) {
+    if(!child.final && child.n===1) mass+=p*(1-child.value*child.value);
+  }
+  return mass;
+}
+export function revealPriority(item,mode) {
+  const {p,child}=item;
+  if(mode==='v8flat') return p/child.n;
+  const u=1-child.value**2;
+  // child.value is in the responder's perspective. High mover upside
+  // means the optimistic branch may account for much of a move's appeal.
+  const verify=mode==='v18' && child.n===1 ? 2*(1-child.value) : 0;
+  return p*(0.25+u+verify)/child.n;
+}
+
 // Search on a projected board. The root uses the official legal decision
 // set. Within the tree a repeated position is approximated as a draw.
 export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
@@ -61,7 +81,7 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
   const root={n:0,value:neural(pos),rows:prior(pos,legal,mode==='v16p')};
   let nodes=0,depth=0,chances=0;
   const path=game._keys.slice();
-  const flat=mode==='v8flat';
+  const verify=mode==='v18';
   function makeChild(m,item,ply) {
     const undo=pos.makeMove(m,item.type);
     const key=pos.key();
@@ -99,9 +119,7 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
       let chosen,priority=-1;
       for(const item of edge.list) {
         if(item.child.final) continue;
-        const uncertainty=1-item.child.value**2;
-        const weight=flat?item.p:item.p*(0.25+uncertainty);
-        const merit=weight/item.child.n;
+        const merit=revealPriority(item,mode);
         if(merit>priority) {chosen=item;priority=merit;}
       }
       const undo=pos.makeMove(edge.m,chosen.type);
@@ -116,6 +134,13 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
     for(const item of edge.list) {
       edge.value-=item.p*item.child.value;
       if(!item.child.final) edge.final=false;
+    }
+    // Conservative backup only while some public outcomes have no reply.
+    // Keep the unadjusted mean for diagnostics. Never discount proven results.
+    if(verify){
+      edge.mean=edge.value;
+      edge.exposure=replyExposure(edge.list);
+      edge.value=Math.max(-1,edge.mean-0.12*edge.exposure);
     }
     node.n++;
     let best=-2;
@@ -133,8 +158,9 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
   }
   const rows=root.rows.filter(r=>r.n).map(r=>({
     move:decisionCode(r.m),visits:r.n,value:r.value,prior:r.p,
+    ...(verify?{mean:r.mean,exposure:r.exposure}:{}),
     merit:r.value+(r.final?0:(1-r.value**2)*(0.045*Math.log(r.p+0.005)-0.1/Math.sqrt(r.n))),
   })).sort((a,c)=>c.merit-a.merit);
   return {move:rows[0]?.move??decisionCode(root.rows[0].m),score:rows[0]?.value??root.value,
-    depth,simulations:nodes,root:rows,chances,algorithm:'focus'};
+    depth,simulations:nodes,root:rows,chances,algorithm:verify?'reply-check':'focus'};
 }
