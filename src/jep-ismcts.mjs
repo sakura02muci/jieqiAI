@@ -21,7 +21,7 @@ import {Expert} from './expert.mjs';
 import {neural} from './neural.mjs';
 import {focusSearch,prior} from './focus.mjs';
 import {searchV9} from './ismcts-v9.mjs';
-export const modes = ['v10','v18','v16p','v16b','v16s','v9','v8','v8flat','v7','v7lite','v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
+export const modes = ['v10','v18','v16p','v16b','v16s','v9','v8','v8flat','v8delta','v8uniform','v8sample','v7','v7lite','v2','v3','v4','v5','v5d','v6','v6plain','v6always','v6eval','v6mate'];
 const VALUE = [0, 0, 230, 230, 420, 900, 450, 100, 0];
 
 function rngFor(seed) {
@@ -196,7 +196,7 @@ async function solvedBoard(game,stop,limit,assess=value) {
   return {move:best,score,depth,simulations:nodes,informationSets:0,root:[],algorithm:'alpha-beta'};
 }
 
-export async function search(base,observedMoves,{mode='v3',simulations=1500,maxPlies=8,
+export async function search(base,observedMoves,{mode='v3',simulations=1500,maxPlies=8,evalCap=Infinity,
   seed=randomInt(1,0x7fffffff),deadline=Infinity,shouldStop=()=>false}={}) {
   if (base.result) return null;
   if (base.position.layout || base.start.layout || !modes.includes(mode)) throw new Error('invalid view or mode');
@@ -207,7 +207,11 @@ export async function search(base,observedMoves,{mode='v3',simulations=1500,maxP
     stop,limit:simulations,maxPlies,seed,determinize,viewOf,informationKey,
     beliefState:mode==='v16b'?'resample':mode==='v16s'?'sham':false,
   });
-  if(mode==='v18'||mode.startsWith('v8')) return focusSearch(base,{mode,stop,limit:simulations,maxPlies});
+  if(mode==='v8sample'){
+    const rng=rngFor(seed);
+    return focusSearch(base,{mode,stop,limit:simulations,maxPlies,evalCap,random:()=>rng.nextUint32()/4294967296});
+  }
+  if(mode==='v18'||mode.startsWith('v8')) return focusSearch(base,{mode,stop,limit:simulations,maxPlies,evalCap});
   if(mode.startsWith('v7')) return chanceSearch(base,{mode,stop,limit:simulations,maxPlies});
   const rng=rngFor(seed);
   const sample=()=>determinize(base,observedMoves,rng.nextUint32());
@@ -348,6 +352,8 @@ async function protocol(mode='v10') {
   const send = (message) => stdout.write(JSON.stringify(message) + '\n');
   const fail = (code, message) => send({ type: 'error', code, message });
   const stats={decisions:0,localMoves:0,rounds:0,alphaBeta:0,immediate:0,prior:0,changed:0};
+  const evalCap=Number(process.env.JIEQI_EVAL_CAP||Infinity);
+  if(mode.startsWith('v8')) Object.assign(stats,{evaluations:0,revisits:0,capped:0,maxEvaluations:0});
   const handlers = {
     hello() {
       send({ type: 'hello', protocol: 'jep', engine: { name: ENGINE+'-'+mode, author: 'Course project', version: mode },
@@ -414,11 +420,18 @@ async function protocol(mode='v10') {
       const maxPlies = limits.depth
         ? Math.min(state.options.max_plies, Math.max(4, limits.depth * 2)) : state.options.max_plies;
       const started = Date.now();
-      (expert?expert.think(base,timeMs,limits):search(base, state.moves, { mode, simulations, maxPlies, deadline, shouldStop: () => token.stop }))
+      (expert?expert.think(base,timeMs,limits):search(base, state.moves, { mode, simulations, maxPlies, evalCap, deadline, shouldStop: () => token.stop }))
         .then((result) => {
           state.searching = null;
           if (!result) return send({ type: 'resign', ...(id === undefined ? {} : { id }) });
           stats.decisions++;
+          if(mode.startsWith('v8')) {
+            const n=result.evaluations??0;
+            stats.evaluations+=n;
+            stats.revisits+=result.revisits??0;
+            if(n===evalCap) stats.capped++;
+            stats.maxEvaluations=Math.max(stats.maxEvaluations,n);
+          }
           if (result.algorithm==='immediate') stats.immediate++;
           if (result.algorithm==='prior') stats.prior++;
           if (result.changed) stats.changed++;

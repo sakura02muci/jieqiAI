@@ -1,14 +1,12 @@
 # 揭棋 AI
 
-本项目研究有限思考时间下的揭棋决策。我们自行实现多种搜索算法，用同一裁判、同一暗子布局、双方换色的整局对战检验棋力。成熟引擎上的迁移实验收在附录。
+[主实验报告与复现](output/mainline.md) · [研究计划](docs/plans/2026-12-18-selfplay.md) · [逐局核验](scripts/check-mainline.mjs)
 
-**主方法 v8** 用走法先验筛选值得深入的候选，展开一手暗子时枚举所有可能身份，按剩余数量计算期望，再选择分支继续推演。每步 25 ms 的本地测试中，v8 对自研 v7 机会节点 Alpha-Beta 得分率为 70%，对 v9 信息集蒙特卡洛树搜索为 90%，各 100 局。两组对手都使用相同的局面估值模型。v18 新增应手验证，暂未显示超过 v8 的优势。
+课程研究聚焦两种基础方法和一套主方法。先用[带机会节点的极大极小搜索](src/chance.mjs)计算揭子期望，再用[信息集蒙特卡洛树搜索](src/ismcts-v9.mjs)研究隐藏布局抽样，最后用[策略引导的揭子期望搜索](src/focus.mjs)选择走法并枚举可能身份。代码入口依次为 v7、v9、v8。
 
-[主实验报告](output/self18-report.md) · [自研研究计划](docs/plans/2026-12-18-selfplay.md) · [主搜索代码](src/focus.mjs) · [v7](src/chance.mjs) · [v9](src/ismcts-v9.mjs) · [逐局核验](scripts/check-self18.mjs)
+每步 25 ms 时，主方法对两种基线分别得 70% 和 90%。50 ms 对极大极小的 200 局独立复验得 63.50%。同一框架的消融实验支持走法先验和枚举揭子结果，仍未确认额外分支加权的收益。正文使用 1,880 局配对实战，早期各版本仅供追溯。
 
-全盘引擎使用本项目训练的模型。早期训练样本来自 Jieqifish 的 6,000 局自对弈，详见下方训练记录。上述对战只运行自研搜索和随附模型。
-
-[v10 发布与实测](output/v10评测.md) · [v7–v9 训练记录](output/v9实验记录.md) · [v6 棋力与消融实验](output/v6评测.md) · [战术估值与筛选](src/tactics.mjs) · [v5 全盘评测与 v0 对照](output/全盘评测.md) · [搜索引擎](src/jep-ismcts.mjs) · [局部遗憾匹配](src/regret.mjs) · [网页服务](src/server.mjs)
+模型由本项目用 Jieqifish 的 6,000 局自对弈数据训练。三种方法均在本地独立运行。详见[训练记录](output/v9实验记录.md)。
 
 ## 本地对弈
 
@@ -26,6 +24,7 @@ npm test
 npm run conformance
 npm run test:rules
 node scripts/check-records.mjs
+node scripts/check-mainline.mjs
 node scripts/check-self18.mjs
 npm run match -- --a v8 --b v7 --games 100 --time 25 --jobs 8 --seed self18-main --grace 1500 --output output/replay-v8-v7
 python -B src/compare_local.py --output output/adaptive-replay.json
@@ -41,6 +40,10 @@ node scripts/audit.mjs q6-main-v6-v5 q6-main-v6-v6always q6-main-v6-v6plain
 ## 来源
 
 [上游 jieqi v0.1.0](https://github.com/jun-cui/jieqi/tree/v0.1.0) 的 JavaScript 规则、JEP、裁判、附加界面和测试保留于 vendor/jieqi。未改动所选上游文件的实现。代码沿用 [MIT](vendor/jieqi/LICENSE) 及 [标准实现许可](vendor/jieqi/standard/LICENSE)，规范文档与 schema 按 [CC BY 4.0](vendor/jieqi/standard/LICENSE-DOCS.md) 署名。自研部分包括 src 中的搜索、遗憾更新、试验与服务，web 中的中文对弈页和 scripts 中的启动与核验程序。
+
+## 附录 · 早期自研版本
+
+[旧自研报告](output/self18-report.md) · [v10 局部求解](output/v10评测.md) · [v6 棋力与消融](output/v6评测.md) · [v5 全盘评测](output/全盘评测.md) · [局部遗憾匹配](src/regret.mjs)
 
 ## v1 与 v0 对局
 

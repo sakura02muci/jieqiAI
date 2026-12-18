@@ -20,6 +20,10 @@ if (![games,timeMs,concurrency,maxMoves].every(n=>Number.isSafeInteger(n)&&n>0) 
 const graceMs=+opt('grace',1000);
 if(!Number.isSafeInteger(graceMs)||graceMs<0||graceMs>600000) throw Error('invalid grace period');
 const seed=opt('seed','course-1216'), id=opt('output','output/run-'+Date.now());
+const evalCap=+opt('eval-cap',0);
+if(args.includes('--eval-cap')&&(!Number.isSafeInteger(evalCap)||evalCap<1||
+    args.includes('--clock')||!['a','b'].every(k=>['v8','v8flat','v8delta','v8uniform','v8sample'].includes(opt(k,'')))))
+  throw Error('Use a positive evaluation limit and two v8 search variants in time mode.');
 const dir=resolve(root,id);
 const nets = {
   jieqifish:['jnn','afe73992685888515c6b7c1f66d03225ddb8ae417b0c6cdc201cb132d0f2f722'],
@@ -29,7 +33,7 @@ function engine(name) {
   let spec;
   const variant=['fish-off','fish-sham','fish-v11','fish-v14','fish-v17','fish-v17-sham'].includes(name);
   const base=variant?'jieqifish':name;
-  if (modes.includes(name)||name==='expert') spec={command:process.execPath,args:[resolve(root,'src/jep-ismcts.mjs'),name],cwd:root,env:{...process.env,JIEQI_STATS:resolve(dir,'usage-'+name+'.jsonl')}};
+  if (modes.includes(name)||name==='expert') spec={command:process.execPath,args:[resolve(root,'src/jep-ismcts.mjs'),name],cwd:root,env:{...process.env,JIEQI_EVAL_CAP:evalCap?String(evalCap):'',JIEQI_STATS:resolve(dir,'usage-'+name+'.jsonl')}};
   else if (name==='baseline') spec={command:process.execPath,args:[resolve(vendor,'standard/reference/engine/baseline.js')],cwd:vendor};
   else if (Object.hasOwn(nets,base)) {
     const [ext,digest]=nets[base], model=resolve(root,'external',base+'.'+ext);
@@ -58,7 +62,7 @@ for (const g of r) pairs.set(g.pair,(pairs.get(g.pair)??0)+g.scoreA/2);
 const scores=[...pairs.values()],n=scores.length;
 const mean=scores.reduce((a,b)=>a+b,0)/n;
 const se=Math.sqrt(scores.reduce((a,b)=>a+(b-mean)**2,0)/(n*(n-1)));
-const summary={engines:engines.map(e=>e.name),games:r.length,seed,...(limits.kind==='clock'?{clock:limits}:{timeMs}),maxMoves,graceMs,
+const summary={...(evalCap?{evalCap}:{}),engines:engines.map(e=>e.name),games:r.length,seed,...(limits.kind==='clock'?{clock:limits}:{timeMs}),maxMoves,graceMs,
   wins:r.filter(g=>g.winner==='A').length,draws:r.filter(g=>!g.winner).length,losses:r.filter(g=>g.winner==='B').length,
   pairs:n,score:mean,approx95:n>=20?[Math.max(0,mean-1.96*se),Math.min(1,mean+1.96*se)]:null,
   reasons:r.reduce((a,g)=>{a[g.reason]=(a[g.reason]??0)+1;return a},{}),
@@ -68,7 +72,13 @@ summary.usage=engines.map(({name})=>{
   const file=resolve(dir,'usage-'+name+'.jsonl');
   if(!existsSync(file)) return null;
   const rows=readFileSync(file,'utf8').trim().split('\n').map(s=>JSON.parse(s));
-  return {name,reports:rows.length,maxRSSKiB:Math.max(...rows.map(r=>r.rssKiB)),
+  const metrics=name.startsWith('v8')?{
+    evaluations:rows.reduce((n,r)=>n+r.evaluations,0),
+    revisits:rows.reduce((n,r)=>n+r.revisits,0),
+    capped:rows.reduce((n,r)=>n+r.capped,0),
+    maxEvaluations:Math.max(...rows.map(r=>r.maxEvaluations)),
+  }:{};
+  return {...metrics,name,reports:rows.length,maxRSSKiB:Math.max(...rows.map(r=>r.rssKiB)),
     ...Object.fromEntries(['decisions','rounds','localMoves','alphaBeta','immediate','prior','changed'].map(k=>[k,rows.reduce((a,r)=>a+r[k],0)]))};
 });
 for (const [index,{name}] of engines.entries()) {

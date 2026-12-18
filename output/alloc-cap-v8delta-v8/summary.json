@@ -1,0 +1,76 @@
+{
+  "evalCap": 256,
+  "engines": [
+    "v8delta",
+    "v8"
+  ],
+  "games": 120,
+  "seed": "reveal-alloc-cap",
+  "timeMs": 2000,
+  "maxMoves": 260,
+  "graceMs": 1500,
+  "wins": 52,
+  "draws": 8,
+  "losses": 60,
+  "pairs": 60,
+  "score": 0.4666666666666667,
+  "approx95": [
+    0.39537611505195974,
+    0.5379572182813737
+  ],
+  "reasons": {
+    "kill": 108,
+    "adjudication": 3,
+    "trap": 4,
+    "repetition": 5
+  },
+  "verified": 120,
+  "error": null,
+  "errors": [],
+  "timing": [
+    {
+      "count": 5027,
+      "mean": 18.04674756315894,
+      "p95": 32
+    },
+    {
+      "count": 5031,
+      "mean": 18.159610415424368,
+      "p95": 33
+    }
+  ],
+  "usage": [
+    {
+      "evaluations": 1198461,
+      "revisits": 191505,
+      "capped": 4559,
+      "maxEvaluations": 256,
+      "name": "v8delta",
+      "reports": 120,
+      "maxRSSKiB": 202988,
+      "decisions": 5027,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 51,
+      "prior": 0,
+      "changed": 0
+    },
+    {
+      "evaluations": 1200638,
+      "revisits": 193896,
+      "capped": 4568,
+      "maxEvaluations": 256,
+      "name": "v8",
+      "reports": 120,
+      "maxRSSKiB": 200848,
+      "decisions": 5031,
+      "rounds": 0,
+      "localMoves": 0,
+      "alphaBeta": 0,
+      "immediate": 60,
+      "prior": 0,
+      "changed": 0
+    }
+  ]
+}

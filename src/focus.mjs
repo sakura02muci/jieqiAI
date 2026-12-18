@@ -63,6 +63,7 @@ export function replyExposure(list) {
 }
 export function revealPriority(item,mode) {
   const {p,child}=item;
+  if(mode==='v8delta') return p*(1+2*(item.delta??0))/child.n;
   if(mode==='v8flat') return p/child.n;
   const u=1-child.value**2;
   // child.value is in the responder's perspective. High mover upside
@@ -71,15 +72,33 @@ export function revealPriority(item,mode) {
   return p*(0.25+u+verify)/child.n;
 }
 
+// Independent draws with replacement from the remaining identity pool.
+export function drawReveal(list,u) {
+  for(const item of list) {
+    u-=item.p;
+    if(u<0) return item;
+  }
+  return list.at(-1);
+}
+
 // Search on a projected board. The root uses the official legal decision
 // set. Within the tree a repeated position is approximated as a draw.
-export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
+export async function focusSearch(game,{mode,stop,limit,maxPlies,evalCap=Infinity,random}) {
   const pos=game.position.clone();
   if(pos.layout) throw Error('player view required');
   const legal=game.legalMoves(), win=immediate(pos,legal);
   if(win!==null) return {move:decisionCode(win),algorithm:'immediate',depth:1,simulations:0,score:1,root:[]};
-  const root={n:0,value:neural(pos),rows:prior(pos,legal,mode==='v16p')};
+  if(evalCap!==Infinity&&(!Number.isSafeInteger(evalCap)||evalCap<1)) throw Error('invalid evaluation budget');
+  let evaluations=1,revisits=0;
+  function candidates(moves) {
+    const rows=prior(pos,moves,mode==='v16p');
+    // Preserve learned tie order and model computation in the probability ablation.
+    if(mode==='v8uniform') for(const row of rows) row.p=1/rows.length;
+    return rows;
+  }
+  const root={n:0,value:neural(pos),rows:candidates(legal)};
   let nodes=0,depth=0,chances=0;
+  const sampled=mode==='v8sample';
   const path=game._keys.slice();
   const verify=mode==='v18';
   function makeChild(m,item,ply) {
@@ -88,11 +107,17 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
     const lost=!hasLegalMove(pos);
     const draw=!lost && (pos.limitCount>=120 || pos.board.every(v=>Math.abs(v)<=1)
       || (!undo.target && !item.type && path.indexOf(key)!==-1 && (ply>1 || path.indexOf(key)!==path.lastIndexOf(key))));
+    // Keep an expansion atomic. A partial reveal set must never reach the backup.
+    if(!lost&&!draw) {
+      if(evaluations>=evalCap) {pos.unmakeMove(undo);return false;}
+      evaluations++;
+    }
     const value=lost?-1:draw?0:neural(pos);
     item.child={key,n:1,value,final:lost||draw};
     nodes++;
     depth=Math.max(depth,ply);
     pos.unmakeMove(undo);
+    return true;
   }
   function walk(node,ply) {
     if(node.final || ply>=maxPlies) {node.n++;node.final=true;return;}
@@ -101,7 +126,7 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
       if(immediate(pos,moves)!==null) {
         node.value=1; node.final=true; node.n++; return;
       }
-      node.rows=prior(pos,moves,mode==='v16p');
+      node.rows=candidates(moves);
     }
     let edge,high=-Infinity;
     const u=1.45*Math.sqrt(node.n+1);
@@ -111,29 +136,50 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
       if(score>high) {edge=row;high=score;}
     }
     if(!edge) { node.final=true;return; }
-    if(!edge.list) {
-      edge.list=outcomes(pos,edge.m);
-      if(edge.list.length>1) chances++;
-      for(const item of edge.list) makeChild(edge.m,item,ply+1);
+    let chosen;
+    if(sampled && (edge.list?.length>1 || (!edge.list && Math.abs(pos.board[moveFrom(edge.m)])===DARK))) {
+      edge.list??=outcomes(pos,edge.m);
+      if(edge.list.length>1){
+        if(!edge.n) chances++;
+        const draw=drawReveal(edge.list,random());
+        if(!draw.child) {
+          if(!makeChild(edge.m,draw,ply+1)) return false;
+        } else if(!draw.child.final) chosen=draw;
+        draw.count=(draw.count??0)+1;
+      } else if(!edge.n && !makeChild(edge.m,edge.list[0],ply+1)) return false;
+    } else if(!edge.list) {
+      const list=outcomes(pos,edge.m);
+      for(const item of list) if(!makeChild(edge.m,item,ply+1)) return false;
+      edge.list=list;
+      if(list.length>1) chances++;
     } else {
-      let chosen,priority=-1;
+      let priority=-1;
       for(const item of edge.list) {
         if(item.child.final) continue;
         const merit=revealPriority(item,mode);
         if(merit>priority) {chosen=item;priority=merit;}
       }
+    }
+    if(chosen) {
       const undo=pos.makeMove(edge.m,chosen.type);
       path.push(chosen.child.key);
-      walk(chosen.child,ply+1);
+      const before=chosen.child.value;
+      const complete=walk(chosen.child,ply+1);
       path.pop();
       pos.unmakeMove(undo);
+      if(complete===false) return false;
+      if(edge.list.length>1) {
+        revisits++;
+        if(mode==='v8delta') chosen.delta=0.5*((chosen.delta??0)+Math.abs(chosen.child.value-before));
+      }
     }
     edge.n++;
     edge.value=0;
-    edge.final=true;
+    edge.final=edge.list.every(item=>item.child?.final);
+    const empirical=sampled && !edge.final && edge.list.length>1;
     for(const item of edge.list) {
-      edge.value-=item.p*item.child.value;
-      if(!item.child.final) edge.final=false;
+      if(!item.child) continue;
+      edge.value-=(empirical?item.count/edge.n:item.p)*item.child.value;
     }
     // Conservative backup only while some public outcomes have no reply.
     // Keep the unadjusted mean for diagnostics. Never discount proven results.
@@ -150,10 +196,10 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
       if(!row.final) node.final=false;
     }
     node.value=best;
-    if(best>=1) node.final=true;
+    if(best>=1 && (!sampled || node.rows.some(r=>r.final&&r.value>=1))) node.final=true;
   }
   while(!root.final && nodes<limit && !stop() && root.n<limit) {
-    walk(root,0);
+    if(evaluations>=evalCap||walk(root,0)===false) break;
     if(root.n%128===0) await new Promise(r=>setImmediate(r));
   }
   const rows=root.rows.filter(r=>r.n).map(r=>({
@@ -162,5 +208,5 @@ export async function focusSearch(game,{mode,stop,limit,maxPlies}) {
     merit:r.value+(r.final?0:(1-r.value**2)*(0.045*Math.log(r.p+0.005)-0.1/Math.sqrt(r.n))),
   })).sort((a,c)=>c.merit-a.merit);
   return {move:rows[0]?.move??decisionCode(root.rows[0].m),score:rows[0]?.value??root.value,
-    depth,simulations:nodes,root:rows,chances,algorithm:verify?'reply-check':'focus'};
+    depth,simulations:nodes,root:rows,chances,evaluations,revisits,algorithm:verify?'reply-check':'focus'};
 }
